@@ -1,32 +1,23 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { useNavigate } from "react-router-dom";
 import {
   MessageCircle,
   X,
   Send,
   Sparkles,
   Bot,
-  User,
-  ExternalLink,
-  ChevronRight,
   RotateCcw,
-  Minimize2,
   Check,
   Copy,
   Flame,
-  ArrowRight
-} from 'lucide-react';
-import {
-  TOEATO_KNOWLEDGE_BASE,
-  STARTER_PROMPTS,
-  matchKnowledge,
-  KnowledgeTopic
-} from '../data/toeatoKnowledge';
+  ArrowRight,
+} from "lucide-react";
+import { TOEATO_KNOWLEDGE_BASE, matchKnowledge } from "../data/toeatoKnowledge";
 
 interface ChatMessage {
   id: string;
-  role: 'user' | 'assistant';
+  role: "user" | "assistant";
   content: string;
   timestamp: string;
   action?: {
@@ -38,20 +29,23 @@ interface ChatMessage {
 }
 
 const INITIAL_GREETING: ChatMessage = {
-  id: 'msg-welcome',
-  role: 'assistant',
+  id: "msg-welcome",
+  role: "assistant",
   content: `Namaste! 🙏 I'm your **Toeato AI Assistant**.\n\nI can answer anything about Toeato — our mission, leadership team, customer mobile app, Kitchen Order Ticketing (KOT), courier fleet, admin telemetry, and partner registration!\n\nPick a topic below or type any question:`,
-  timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+  timestamp: new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  }),
   action: {
-    text: 'Explore Platform Features',
-    link: '/product',
+    text: "Explore Platform Features",
+    link: "/product",
   },
 };
 
 export const ChatbotWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_GREETING]);
-  const [inputText, setInputText] = useState('');
+  const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -61,7 +55,7 @@ export const ChatbotWidget: React.FC = () => {
   const navigate = useNavigate();
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   useEffect(() => {
@@ -78,13 +72,16 @@ export const ChatbotWidget: React.FC = () => {
 
     const userMessage: ChatMessage = {
       id: `user-${Date.now()}`,
-      role: 'user',
+      role: "user",
       content: query,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
     };
 
     setMessages((prev) => [...prev, userMessage]);
-    setInputText('');
+    setInputText("");
     setIsLoading(true);
 
     // 1. Try server-side Gemini API (/api/chat)
@@ -94,9 +91,9 @@ export const ChatbotWidget: React.FC = () => {
         content: m.content,
       }));
 
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         signal: AbortSignal.timeout(4000),
         body: JSON.stringify({
           message: query,
@@ -112,9 +109,12 @@ export const ChatbotWidget: React.FC = () => {
 
           const botMessage: ChatMessage = {
             id: `assistant-${Date.now()}`,
-            role: 'assistant',
+            role: "assistant",
             content: data.reply,
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            timestamp: new Date().toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
             action: matched?.action,
             source: data.source,
           };
@@ -124,13 +124,16 @@ export const ChatbotWidget: React.FC = () => {
         }
       }
     } catch (err) {
-      console.warn('Server chat API unreachable, utilizing local knowledge engine:', err);
+      console.warn(
+        "Server chat API unreachable, utilizing local knowledge engine:",
+        err,
+      );
     }
 
     // 2. Fallback to rich local knowledge base engine
     const matched = matchKnowledge(query);
 
-    let replyText = '';
+    let replyText = "";
     let action = matched?.action;
 
     if (matched) {
@@ -139,27 +142,34 @@ export const ChatbotWidget: React.FC = () => {
       // General comprehensive response
       replyText = `Thank you for asking about **"${query}"**!\n\nToeato is Nepal’s premier food delivery platform and restaurant software ecosystem based in **Birgunj-10, Nepal**.\n\nHere are some of the most requested topics I can help you with right away:\n• **Rider Registration**: Requirements, per-trip rates, and weekly eSewa payouts.\n• **Restaurant Onboarding**: 0% listing fee, free menu digitization, and KOT tablet setups.\n• **Leadership & Team**: Our Birgunj operations hub and company mission.\n• **App Download**: Available on Google Play Store & iOS.\n\nClick any topic below or ask for more specific details!`;
       action = {
-        text: 'View Partner Portal',
-        link: '/register',
+        text: "View Partner Portal",
+        link: "/register",
       };
     }
 
     const fallbackBotMessage: ChatMessage = {
       id: `assistant-${Date.now()}`,
-      role: 'assistant',
+      role: "assistant",
       content: replyText,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
       action,
-      source: 'knowledge-base',
+      source: "knowledge-base",
     };
 
     setMessages((prev) => [...prev, fallbackBotMessage]);
     setIsLoading(false);
   };
 
-  const handleActionClick = (action: { text: string; link: string; isExternal?: boolean }) => {
+  const handleActionClick = (action: {
+    text: string;
+    link: string;
+    isExternal?: boolean;
+  }) => {
     if (action.isExternal) {
-      window.open(action.link, '_blank', 'noopener,noreferrer');
+      window.open(action.link, "_blank", "noopener,noreferrer");
     } else {
       navigate(action.link);
       setIsOpen(false);
@@ -196,7 +206,8 @@ export const ChatbotWidget: React.FC = () => {
                   <span>Ask Toeato AI</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-snug">
-                  Have questions about our team, KOT, or partner registration? Chat now!
+                  Have questions about our team, KOT, or partner registration?
+                  Chat now!
                 </p>
                 <div className="absolute right-6 -bottom-1.5 w-3 h-3 bg-white border-r border-b border-slate-200 transform rotate-45" />
               </motion.div>
@@ -207,7 +218,9 @@ export const ChatbotWidget: React.FC = () => {
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
             className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#fe3c5b] hover:bg-[#e02847] text-white shadow-lg shadow-rose-600/35 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-hidden focus:ring-4 focus:ring-rose-500/20"
-            aria-label={isOpen ? "Close Toeato AI Chatbot" : "Open Toeato AI Chatbot"}
+            aria-label={
+              isOpen ? "Close Toeato AI Chatbot" : "Open Toeato AI Chatbot"
+            }
             id="chatbot-launcher-btn"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -263,10 +276,14 @@ export const ChatbotWidget: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-sm font-bold text-white font-display">Toeato AI Guide</h3>
+                    <h3 className="text-sm font-bold text-white font-display">
+                      Toeato AI Guide
+                    </h3>
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   </div>
-                  <p className="text-[11px] text-slate-400 font-mono">Birgunj Hub • Instant Q&A</p>
+                  <p className="text-[11px] text-slate-400 font-mono">
+                    Birgunj Hub • Instant Q&A
+                  </p>
                 </div>
               </div>
 
@@ -313,12 +330,12 @@ export const ChatbotWidget: React.FC = () => {
             {/* Messages Scroll Area */}
             <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-gradient-to-b from-slate-50/50 to-white text-xs">
               {messages.map((msg) => {
-                const isUser = msg.role === 'user';
+                const isUser = msg.role === "user";
 
                 return (
                   <div
                     key={msg.id}
-                    className={`flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
+                    className={`flex items-start gap-2.5 ${isUser ? "flex-row-reverse" : "flex-row"}`}
                   >
                     {!isUser && (
                       <div className="w-7 h-7 rounded-lg bg-rose-50 text-[#fe3c5b] border border-rose-200 flex items-center justify-center shrink-0 mt-0.5">
@@ -329,27 +346,36 @@ export const ChatbotWidget: React.FC = () => {
                     <div
                       className={`max-w-[85%] rounded-2xl p-3.5 shadow-2xs relative group ${
                         isUser
-                          ? 'bg-slate-900 text-white rounded-tr-xs'
-                          : 'bg-white text-slate-800 border border-slate-200/80 rounded-tl-xs'
+                          ? "bg-slate-900 text-white rounded-tr-xs"
+                          : "bg-white text-slate-800 border border-slate-200/80 rounded-tl-xs"
                       }`}
                     >
                       {/* Markdown-like formatting helper */}
                       <div className="leading-relaxed whitespace-pre-wrap space-y-1 text-xs">
-                        {msg.content.split('\n\n').map((paragraph, pIdx) => {
+                        {msg.content.split("\n\n").map((paragraph, pIdx) => {
                           // Handle markdown bolding
-                          const formatted = paragraph.split(/(\*\*.*?\*\*)/g).map((chunk, cIdx) => {
-                            if (chunk.startsWith('**') && chunk.endsWith('**')) {
-                              return (
-                                <strong
-                                  key={cIdx}
-                                  className={isUser ? 'text-rose-200' : 'text-slate-950 font-bold'}
-                                >
-                                  {chunk.slice(2, -2)}
-                                </strong>
-                              );
-                            }
-                            return chunk;
-                          });
+                          const formatted = paragraph
+                            .split(/(\*\*.*?\*\*)/g)
+                            .map((chunk, cIdx) => {
+                              if (
+                                chunk.startsWith("**") &&
+                                chunk.endsWith("**")
+                              ) {
+                                return (
+                                  <strong
+                                    key={cIdx}
+                                    className={
+                                      isUser
+                                        ? "text-rose-200"
+                                        : "text-slate-950 font-bold"
+                                    }
+                                  >
+                                    {chunk.slice(2, -2)}
+                                  </strong>
+                                );
+                              }
+                              return chunk;
+                            });
 
                           return <p key={pIdx}>{formatted}</p>;
                         })}
@@ -438,17 +464,6 @@ export const ChatbotWidget: React.FC = () => {
                   <Send className="w-4 h-4" />
                 </button>
               </form>
-
-              <div className="flex items-center justify-between text-[10px] text-slate-400 px-1 font-mono">
-                <span>Official Toeato Intelligence</span>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('How do I register as a partner?')}
-                  className="hover:text-[#fe3c5b] transition-colors"
-                >
-                  Quick: How to register?
-                </button>
-              </div>
             </div>
           </motion.div>
         )}

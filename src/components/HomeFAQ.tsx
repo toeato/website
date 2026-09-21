@@ -1,7 +1,15 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, HelpCircle, CheckCircle2, Smartphone, Store, Bike, ShieldCheck } from 'lucide-react';
-import { TOEATO_INFO } from '../data/mockData';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import {
+  ChevronDown,
+  HelpCircle,
+  CheckCircle2,
+  Smartphone,
+  Store,
+  Bike,
+  ShieldCheck,
+} from "lucide-react";
+import { TOEATO_INFO } from "../data/mockData";
 
 export interface FAQItem {
   question: string;
@@ -11,40 +19,45 @@ export interface FAQItem {
 
 export const HOME_FAQ_DATA: FAQItem[] = [
   {
-    question: 'What is Toeato and what platforms are supported for each user role?',
+    question:
+      "What is Toeato and what platforms are supported for each user role?",
     answer:
-      'Toeato is an end-to-end food delivery software and restaurant management platform. Platform availability is tailored for each stakeholder:\n• Customer App & Web: Available on Android, iOS, and Web (app.toeato.com), providing instant food discovery, live courier tracking, and Cash on Delivery.\n• Delivery Rider App: Available for Android, optimized for low battery usage, proximity dispatch, turn-by-turn navigation, and masked customer calling.\n• Restaurant Suite: Available on Web (dashboard.toeato.com) and Android tablets, offering acoustic kitchen order ticketing (KOT), prep-time dials, and real-time 86 stock toggles.',
-    category: 'Platforms & Apps',
+      "Toeato is an end-to-end food delivery software and restaurant management platform. Platform availability is tailored for each stakeholder:\n• Customer App & Web: Available on Android, iOS, and Web (app.toeato.com), providing instant food discovery, live courier tracking, and Cash on Delivery.\n• Delivery Rider App: Available for Android, optimized for low battery usage, proximity dispatch, turn-by-turn navigation, and masked customer calling.\n• Restaurant Suite: Available on Web (dashboard.toeato.com) and Android tablets, offering acoustic kitchen order ticketing (KOT), prep-time dials, and real-time 86 stock toggles.",
+    category: "Platforms & Apps",
   },
   {
-    question: 'How do restaurants receive and manage orders through Kitchen Order Ticketing (KOT)?',
+    question:
+      "How do restaurants receive and manage orders through Kitchen Order Ticketing (KOT)?",
     answer:
-      'Restaurant partners use our dedicated kitchen tablet app (Android) or web portal. When a customer places an order, the terminal emits a loud acoustic chime. Chefs confirm orders with one tap, choose preparation times (15, 20, or 35 minutes), and instantly 86 (mark sold-out) ingredients when supplies run low. There are zero paper slips to lose.',
-    category: 'Kitchen Management',
+      "Restaurant partners use our dedicated kitchen tablet app (Android) or web portal. When a customer places an order, the terminal emits a loud acoustic chime. Chefs confirm orders with one tap, choose preparation times (15, 20, or 35 minutes), and instantly 86 (mark sold-out) ingredients when supplies run low. There are zero paper slips to lose.",
+    category: "Kitchen Management",
   },
   {
-    question: 'How does the courier proximity dispatch algorithm work?',
+    question: "How does the courier proximity dispatch algorithm work?",
     answer:
-      'Toeato uses an automated geospatial dispatch algorithm instead of broadcasting orders to every courier. It synchronizes the estimated stove completion time with rider GPS coordinates, assigning the closest active delivery courier just as the food is boxed. This ensures meals arrive piping hot and eliminates idle waiting.',
-    category: 'Logistics',
+      "Toeato uses an automated geospatial dispatch algorithm instead of broadcasting orders to every courier. It synchronizes the estimated stove completion time with rider GPS coordinates, assigning the closest active delivery courier just as the food is boxed. This ensures meals arrive piping hot and eliminates idle waiting.",
+    category: "Logistics",
   },
   {
-    question: 'Does Toeato support Cash on Delivery (COD) in Nepal and how is cash reconciled?',
+    question:
+      "Does Toeato support Cash on Delivery (COD) in Nepal and how is cash reconciled?",
     answer:
-      'Yes, Cash on Delivery (COD) is natively supported alongside digital payment options. Couriers collect cash at the customer doorstep, and all amounts are logged in real-time in the central operations database. Doorstep collections are audited systematically against our SalaryPayments module with zero cash disputes.',
-    category: 'Payments',
+      "Yes, Cash on Delivery (COD) is natively supported alongside digital payment options. Couriers collect cash at the customer doorstep, and all amounts are logged in real-time in the central operations database. Doorstep collections are audited systematically against our SalaryPayments module with zero cash disputes.",
+    category: "Payments",
   },
   {
-    question: 'How can a restaurant or cloud kitchen partner with Toeato in Birgunj and Madhesh Province?',
+    question:
+      "How can a restaurant or cloud kitchen partner with Toeato in Birgunj and Madhesh Province?",
     answer:
-      'Restaurants can apply through our online partner portal or contact our local operations office in Birgunj. Our team helps photograph menus, configure Veg/Non-veg dietary tags, provide tablet training, and launch your kitchen on the platform with zero hardware lock-in.',
-    category: 'Partnerships',
+      "Restaurants can apply through our online partner portal or contact our local operations office in Birgunj. Our team helps photograph menus, configure Veg/Non-veg dietary tags, provide tablet training, and launch your kitchen on the platform with zero hardware lock-in.",
+    category: "Partnerships",
   },
   {
-    question: 'How are delivery couriers paid and what safety protections exist?',
+    question:
+      "How are delivery couriers paid and what safety protections exist?",
     answer:
-      'Delivery partners earn transparent kilometer rates plus delivery incentives. All earnings and tip pass-throughs are tracked in the rider app and settled on time. Couriers also benefit from automated phone call masking (protecting personal phone numbers) and dedicated dispatch phone support.',
-    category: 'Riders',
+      "Delivery partners earn transparent kilometer rates plus delivery incentives. All earnings and tip pass-throughs are tracked in the rider app and settled on time. Couriers also benefit from automated phone call masking (protecting personal phone numbers) and dedicated dispatch phone support.",
+    category: "Riders",
   },
 ];
 
@@ -52,9 +65,11 @@ export const HomeFAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-20 md:py-28 bg-white border-t border-slate-100 relative" id="faq">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section
+      className="py-20 md:py-28 bg-white border-t border-slate-100 relative"
+      id="faq"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-[#FE3C5B] text-xs font-bold uppercase tracking-wider mb-3 border border-rose-500/20 font-mono">
@@ -67,7 +82,8 @@ export const HomeFAQ: React.FC = () => {
           </h2>
 
           <p className="mt-3 text-base text-slate-600 max-w-2xl mx-auto">
-            Clear answers about app availability, kitchen order ticketing, proximity courier dispatch, and cash reconciliation.
+            Clear answers about app availability, kitchen order ticketing,
+            proximity courier dispatch, and cash reconciliation.
           </p>
         </div>
 
@@ -122,9 +138,13 @@ export const HomeFAQ: React.FC = () => {
                   <span className="font-bold text-slate-900 text-sm sm:text-base font-display">
                     {faq.question}
                   </span>
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                    isOpen ? 'bg-rose-500/10 text-[#FE3C5B] rotate-180' : 'bg-slate-100 text-slate-500'
-                  }`}>
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                      isOpen
+                        ? "bg-rose-500/10 text-[#FE3C5B] rotate-180"
+                        : "bg-slate-100 text-slate-500"
+                    }`}
+                  >
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </button>
@@ -133,9 +153,12 @@ export const HomeFAQ: React.FC = () => {
                   {isOpen && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
+                      animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: [0.04, 0.62, 0.23, 0.98] }}
+                      transition={{
+                        duration: 0.28,
+                        ease: [0.04, 0.62, 0.23, 0.98],
+                      }}
                       className="overflow-hidden"
                     >
                       <div className="px-5 sm:px-6 pb-6 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 bg-slate-50/40 whitespace-pre-line">
@@ -159,7 +182,6 @@ export const HomeFAQ: React.FC = () => {
             Contact our operations team in Birgunj
           </a>
         </div>
-
       </div>
     </section>
   );

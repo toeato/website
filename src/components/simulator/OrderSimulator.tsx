@@ -1,14 +1,17 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
 import {
   SIMULATION_SCENARIOS,
   SimulationScenario,
   OrderStage,
   ORDER_STAGES,
   STAGES_CONFIG,
-} from '../../data/orderSimulatorData';
-import { OrderSimulationMap } from './OrderSimulationMap';
-import { OrderVectorStageAnimation } from './OrderVectorStageAnimation';
-import { OrderLifecycleStepper3D, WeatherCondition } from './OrderLifecycleStepper3D';
+} from "../../data/orderSimulatorData";
+import { OrderSimulationMap } from "./OrderSimulationMap";
+import { OrderVectorStageAnimation } from "./OrderVectorStageAnimation";
+import {
+  OrderLifecycleStepper3D,
+  WeatherCondition,
+} from "./OrderLifecycleStepper3D";
 import {
   Play,
   Pause,
@@ -19,41 +22,38 @@ import {
   MapPin,
   Store,
   Bike,
-  CheckCircle2,
-  Phone,
-  Flame,
-  ShoppingBag,
-  ListOrdered,
-  Eye,
   Activity,
-  Sparkles,
   Sun,
   CloudRain,
   CloudLightning,
   AlertTriangle,
-  Timer,
-} from 'lucide-react';
+} from "lucide-react";
 
 export const OrderSimulator: React.FC = () => {
   const [selectedScenarioIndex, setSelectedScenarioIndex] = useState(0);
-  const scenario: SimulationScenario = SIMULATION_SCENARIOS[selectedScenarioIndex];
+  const scenario: SimulationScenario =
+    SIMULATION_SCENARIOS[selectedScenarioIndex];
 
   const [currentStageIndex, setCurrentStageIndex] = useState(0);
   const currentStage: OrderStage = ORDER_STAGES[currentStageIndex];
 
   const [isPlaying, setIsPlaying] = useState(true);
   const [speedMultiplier, setSpeedMultiplier] = useState<1 | 2 | 4>(1);
-  const [weather, setWeather] = useState<WeatherCondition>('clear');
+  const [weather, setWeather] = useState<WeatherCondition>("clear");
   const [riderProgress, setRiderProgress] = useState(0);
-  const [viewMode, setViewMode] = useState<'split' | 'map' | 'animation'>('split');
+  const [viewMode, setViewMode] = useState<"split" | "map" | "animation">(
+    "split",
+  );
 
   // Event stream log
-  const [eventLogs, setEventLogs] = useState<Array<{ id: string; time: string; text: string; type: OrderStage }>>([
+  const [eventLogs, setEventLogs] = useState<
+    Array<{ id: string; time: string; text: string; type: OrderStage }>
+  >([
     {
-      id: 'log-1',
-      time: '19:34:10',
-      text: 'Order #TOE-8924 authorized by customer via Toeato Diner App.',
-      type: 'order',
+      id: "log-1",
+      time: "19:34:10",
+      text: "Order #TOE-8924 authorized by customer via Toeato Diner App.",
+      type: "order",
     },
   ]);
 
@@ -80,26 +80,34 @@ export const OrderSimulator: React.FC = () => {
   })();
 
   const remainingDistanceKm =
-    currentStage === 'pick'
+    currentStage === "pick"
       ? Math.max(0.04, totalDeliveryKm * (1 - riderProgress))
-      : currentStage === 'deliver'
-      ? 0
-      : totalDeliveryKm;
+      : currentStage === "deliver"
+        ? 0
+        : totalDeliveryKm;
 
   // Weather-adjusted speed: clear (22 km/h), rain (14 km/h), storm (11 km/h)
-  const weatherSpeedMultiplier = weather === 'rain' ? 0.65 : weather === 'storm' ? 0.5 : 1.0;
-  const effectiveSpeedKmH = Math.max(8, Math.round(22 * weatherSpeedMultiplier));
-  const weatherDelayMins = weather === 'rain' ? 4 : weather === 'storm' ? 8 : 0;
+  const weatherSpeedMultiplier =
+    weather === "rain" ? 0.65 : weather === "storm" ? 0.5 : 1.0;
+  const effectiveSpeedKmH = Math.max(
+    8,
+    Math.round(22 * weatherSpeedMultiplier),
+  );
+  const weatherDelayMins = weather === "rain" ? 4 : weather === "storm" ? 8 : 0;
 
   // Dynamic real-time Estimated Arrival Time in minutes
   const etaMins =
-    currentStage === 'deliver'
+    currentStage === "deliver"
       ? 0
-      : currentStage === 'pick'
-      ? Math.max(1, Math.ceil((remainingDistanceKm / effectiveSpeedKmH) * 60))
-      : currentStage === 'accept'
-      ? Math.ceil((totalDeliveryKm / effectiveSpeedKmH) * 60) + 3 + weatherDelayMins
-      : Math.ceil((totalDeliveryKm / effectiveSpeedKmH) * 60) + 12 + weatherDelayMins;
+      : currentStage === "pick"
+        ? Math.max(1, Math.ceil((remainingDistanceKm / effectiveSpeedKmH) * 60))
+        : currentStage === "accept"
+          ? Math.ceil((totalDeliveryKm / effectiveSpeedKmH) * 60) +
+            3 +
+            weatherDelayMins
+          : Math.ceil((totalDeliveryKm / effectiveSpeedKmH) * 60) +
+            12 +
+            weatherDelayMins;
 
   // Simulation timer loop
   const animFrameRef = useRef<number | null>(null);
@@ -114,10 +122,11 @@ export const OrderSimulator: React.FC = () => {
       lastTimeRef.current = now;
 
       // Weather speed factor modulates simulation progress in real time
-      const weatherFactor = weather === 'rain' ? 0.65 : weather === 'storm' ? 0.5 : 1.0;
+      const weatherFactor =
+        weather === "rain" ? 0.65 : weather === "storm" ? 0.5 : 1.0;
 
       // When in transit stages ('accept' or 'pick'), smoothly advance riderProgress
-      if (currentStage === 'accept' || currentStage === 'pick') {
+      if (currentStage === "accept" || currentStage === "pick") {
         const stepRate = 0.22 * speedMultiplier * weatherFactor;
         setRiderProgress((prev) => {
           const next = prev + delta * stepRate;
@@ -160,14 +169,13 @@ export const OrderSimulator: React.FC = () => {
     };
   }, [isPlaying, currentStage, currentStageIndex, speedMultiplier, weather]);
 
-
   // Append new log when stage changes
   useEffect(() => {
-    const timestamp = new Date().toLocaleTimeString('en-US', {
+    const timestamp = new Date().toLocaleTimeString("en-US", {
       hour12: false,
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
     });
 
     const messages: Record<OrderStage, string> = {
@@ -238,11 +246,11 @@ export const OrderSimulator: React.FC = () => {
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                     selectedScenarioIndex === idx
-                      ? 'bg-slate-900 text-white shadow-sm ring-2 ring-slate-900/20'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
+                      ? "bg-slate-900 text-white shadow-sm ring-2 ring-slate-900/20"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200/80"
                   }`}
                 >
-                  {sc.title.split(':')[0]}
+                  {sc.title.split(":")[0]}
                 </button>
               ))}
             </div>
@@ -253,25 +261,31 @@ export const OrderSimulator: React.FC = () => {
             {/* View Mode Toggle */}
             <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-semibold">
               <button
-                onClick={() => setViewMode('split')}
+                onClick={() => setViewMode("split")}
                 className={`px-3 py-1 rounded-lg transition-colors ${
-                  viewMode === 'split' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-500'
+                  viewMode === "split"
+                    ? "bg-white text-slate-900 shadow-xs font-bold"
+                    : "text-slate-500"
                 }`}
               >
                 Split View
               </button>
               <button
-                onClick={() => setViewMode('map')}
+                onClick={() => setViewMode("map")}
                 className={`px-3 py-1 rounded-lg transition-colors ${
-                  viewMode === 'map' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-500'
+                  viewMode === "map"
+                    ? "bg-white text-slate-900 shadow-xs font-bold"
+                    : "text-slate-500"
                 }`}
               >
                 Leaflet Map
               </button>
               <button
-                onClick={() => setViewMode('animation')}
+                onClick={() => setViewMode("animation")}
                 className={`px-3 py-1 rounded-lg transition-colors ${
-                  viewMode === 'animation' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-500'
+                  viewMode === "animation"
+                    ? "bg-white text-slate-900 shadow-xs font-bold"
+                    : "text-slate-500"
                 }`}
               >
                 3D Process
@@ -283,12 +297,16 @@ export const OrderSimulator: React.FC = () => {
               onClick={() => setIsPlaying((p) => !p)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white transition-all shadow-sm active:scale-95 ${
                 isPlaying
-                  ? 'bg-amber-600 hover:bg-amber-700'
-                  : 'bg-[#fe3c5b] hover:bg-[#e84545]'
+                  ? "bg-amber-600 hover:bg-amber-700"
+                  : "bg-[#fe3c5b] hover:bg-[#e84545]"
               }`}
             >
-              {isPlaying ? <Pause className="w-4 h-4 fill-white" /> : <Play className="w-4 h-4 fill-white" />}
-              <span>{isPlaying ? 'Pause' : 'Auto Play'}</span>
+              {isPlaying ? (
+                <Pause className="w-4 h-4 fill-white" />
+              ) : (
+                <Play className="w-4 h-4 fill-white" />
+              )}
+              <span>{isPlaying ? "Pause" : "Auto Play"}</span>
             </button>
 
             {/* Step Controls */}
@@ -321,7 +339,9 @@ export const OrderSimulator: React.FC = () => {
             {/* Speed Multiplier Button */}
             <button
               onClick={() => {
-                setSpeedMultiplier((curr) => (curr === 1 ? 2 : curr === 2 ? 4 : 1));
+                setSpeedMultiplier((curr) =>
+                  curr === 1 ? 2 : curr === 2 ? 4 : 1,
+                );
               }}
               className="flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-mono font-bold transition-colors"
               title="Toggle Speed"
@@ -332,13 +352,15 @@ export const OrderSimulator: React.FC = () => {
 
             {/* Simulation Weather Conditions Toggle */}
             <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
-              <span className="text-[11px] font-bold text-slate-500 px-1.5 hidden sm:inline">Weather:</span>
+              <span className="text-[11px] font-bold text-slate-500 px-1.5 hidden sm:inline">
+                Weather:
+              </span>
               <button
-                onClick={() => setWeather('clear')}
+                onClick={() => setWeather("clear")}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  weather === 'clear'
-                    ? 'bg-white text-amber-600 shadow-xs font-bold ring-1 ring-amber-200'
-                    : 'text-slate-500 hover:text-slate-800'
+                  weather === "clear"
+                    ? "bg-white text-amber-600 shadow-xs font-bold ring-1 ring-amber-200"
+                    : "text-slate-500 hover:text-slate-800"
                 }`}
                 title="Clear Weather (100% Speed)"
               >
@@ -346,11 +368,11 @@ export const OrderSimulator: React.FC = () => {
                 <span>Clear</span>
               </button>
               <button
-                onClick={() => setWeather('rain')}
+                onClick={() => setWeather("rain")}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  weather === 'rain'
-                    ? 'bg-blue-600 text-white shadow-xs font-bold'
-                    : 'text-slate-500 hover:text-slate-800'
+                  weather === "rain"
+                    ? "bg-blue-600 text-white shadow-xs font-bold"
+                    : "text-slate-500 hover:text-slate-800"
                 }`}
                 title="Rain Protocol (-35% Speed Penalty)"
               >
@@ -358,11 +380,11 @@ export const OrderSimulator: React.FC = () => {
                 <span>Rain</span>
               </button>
               <button
-                onClick={() => setWeather('storm')}
+                onClick={() => setWeather("storm")}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  weather === 'storm'
-                    ? 'bg-purple-700 text-white shadow-xs font-bold'
-                    : 'text-slate-500 hover:text-slate-800'
+                  weather === "storm"
+                    ? "bg-purple-700 text-white shadow-xs font-bold"
+                    : "text-slate-500 hover:text-slate-800"
                 }`}
                 title="Storm Protocol (-50% Speed Penalty)"
               >
@@ -387,17 +409,17 @@ export const OrderSimulator: React.FC = () => {
       </div>
 
       {/* Weather Impact Advisory Alert Banner */}
-      {weather !== 'clear' && (
+      {weather !== "clear" && (
         <div className="w-full rounded-2xl p-4 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white border border-blue-500/50 shadow-xl flex flex-wrap items-center justify-between gap-3 animate-fadeIn">
           <div className="flex items-center gap-3">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
-                weather === 'rain'
-                  ? 'bg-blue-600/30 border-blue-400 text-blue-300'
-                  : 'bg-purple-600/30 border-purple-400 text-purple-300'
+                weather === "rain"
+                  ? "bg-blue-600/30 border-blue-400 text-blue-300"
+                  : "bg-purple-600/30 border-purple-400 text-purple-300"
               }`}
             >
-              {weather === 'rain' ? (
+              {weather === "rain" ? (
                 <CloudRain className="w-5 h-5 animate-bounce" />
               ) : (
                 <CloudLightning className="w-5 h-5 animate-pulse" />
@@ -408,25 +430,30 @@ export const OrderSimulator: React.FC = () => {
                 <span className="font-bold text-sm text-white flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4 text-amber-400" />
                   <span>
-                    Weather Advisory: {weather === 'rain' ? 'Monsoon Downpour Active' : 'Severe Thunderstorm Warning'}
+                    Weather Advisory:{" "}
+                    {weather === "rain"
+                      ? "Monsoon Downpour Active"
+                      : "Severe Thunderstorm Warning"}
                   </span>
                 </span>
                 <span className="text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded border border-amber-500/30">
-                  {weather === 'rain' ? '-35% Speed Penalty' : '-50% Speed Penalty'}
+                  {weather === "rain"
+                    ? "-35% Speed Penalty"
+                    : "-50% Speed Penalty"}
                 </span>
                 <span className="text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded border border-rose-500/30">
                   +{weatherDelayMins}m ETA Impact
                 </span>
               </div>
               <p className="text-xs text-slate-300 mt-0.5">
-                {weather === 'rain'
-                  ? 'Wet asphalt friction protocol engaged. Courier transit speed reduced to 14 km/h for rider safety. Map polyline and vector animation speeds adjusted.'
-                  : 'Hazardous thunderstorm protocol. Transit speed reduced to 11 km/h with low visibility warnings across the active corridor.'}
+                {weather === "rain"
+                  ? "Wet asphalt friction protocol engaged. Courier transit speed reduced to 14 km/h for rider safety. Map polyline and vector animation speeds adjusted."
+                  : "Hazardous thunderstorm protocol. Transit speed reduced to 11 km/h with low visibility warnings across the active corridor."}
               </p>
             </div>
           </div>
           <button
-            onClick={() => setWeather('clear')}
+            onClick={() => setWeather("clear")}
             className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md transition-colors cursor-pointer flex items-center gap-1.5 shrink-0"
           >
             <Sun className="w-3.5 h-3.5 text-amber-300" />
@@ -438,14 +465,12 @@ export const OrderSimulator: React.FC = () => {
       {/* Main Interactive Stage Workspaces: Leaflet Map & 3D Vector Stage Animation */}
       <div
         className={`grid gap-6 ${
-          viewMode === 'split'
-            ? 'grid-cols-1 lg:grid-cols-12'
-            : 'grid-cols-1'
+          viewMode === "split" ? "grid-cols-1 lg:grid-cols-12" : "grid-cols-1"
         }`}
       >
         {/* Leaflet Map Visualizer */}
-        {(viewMode === 'split' || viewMode === 'map') && (
-          <div className={viewMode === 'split' ? 'lg:col-span-7' : 'w-full'}>
+        {(viewMode === "split" || viewMode === "map") && (
+          <div className={viewMode === "split" ? "lg:col-span-7" : "w-full"}>
             <OrderSimulationMap
               scenario={scenario}
               stage={currentStage}
@@ -456,8 +481,8 @@ export const OrderSimulator: React.FC = () => {
         )}
 
         {/* 3D / SVG Vector Process Animation Visualizer */}
-        {(viewMode === 'split' || viewMode === 'animation') && (
-          <div className={viewMode === 'split' ? 'lg:col-span-5' : 'w-full'}>
+        {(viewMode === "split" || viewMode === "animation") && (
+          <div className={viewMode === "split" ? "lg:col-span-5" : "w-full"}>
             <OrderVectorStageAnimation
               stage={currentStage}
               scenario={scenario}
@@ -482,13 +507,20 @@ export const OrderSimulator: React.FC = () => {
                 ★ {scenario.restaurant.rating}
               </span>
             </div>
-            <h4 className="font-bold text-slate-900 text-sm font-display">{scenario.restaurant.name}</h4>
-            <p className="text-xs text-slate-500 mt-1">{scenario.restaurant.address}</p>
+            <h4 className="font-bold text-slate-900 text-sm font-display">
+              {scenario.restaurant.name}
+            </h4>
+            <p className="text-xs text-slate-500 mt-1">
+              {scenario.restaurant.address}
+            </p>
             <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
               <span className="font-mono text-[11px] text-slate-400">
-                {scenario.restaurant.coord.lat.toFixed(4)}°N, {scenario.restaurant.coord.lng.toFixed(4)}°E
+                {scenario.restaurant.coord.lat.toFixed(4)}°N,{" "}
+                {scenario.restaurant.coord.lng.toFixed(4)}°E
               </span>
-              <span className="font-medium text-slate-800">{scenario.restaurant.phone}</span>
+              <span className="font-medium text-slate-800">
+                {scenario.restaurant.phone}
+              </span>
             </div>
           </div>
         </div>
@@ -505,13 +537,19 @@ export const OrderSimulator: React.FC = () => {
                 ★ {scenario.rider.rating}
               </span>
             </div>
-            <h4 className="font-bold text-slate-900 text-sm font-display">{scenario.rider.name}</h4>
-            <p className="text-xs text-slate-500 mt-1">{scenario.rider.vehicle}</p>
+            <h4 className="font-bold text-slate-900 text-sm font-display">
+              {scenario.rider.name}
+            </h4>
+            <p className="text-xs text-slate-500 mt-1">
+              {scenario.rider.vehicle}
+            </p>
             <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
               <span className="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-semibold">
                 {scenario.rider.plateNumber}
               </span>
-              <span className="font-medium text-slate-800">{scenario.rider.phone}</span>
+              <span className="font-medium text-slate-800">
+                {scenario.rider.phone}
+              </span>
             </div>
           </div>
         </div>
@@ -524,15 +562,23 @@ export const OrderSimulator: React.FC = () => {
                 <MapPin className="w-3.5 h-3.5" />
                 <span>Customer Doorstep</span>
               </span>
-              <span className="text-xs font-mono font-semibold text-rose-700">ID: #CUST-901</span>
+              <span className="text-xs font-mono font-semibold text-rose-700">
+                ID: #CUST-901
+              </span>
             </div>
-            <h4 className="font-bold text-slate-900 text-sm font-display">{scenario.customer.name}</h4>
-            <p className="text-xs text-slate-500 mt-1">{scenario.customer.address}</p>
+            <h4 className="font-bold text-slate-900 text-sm font-display">
+              {scenario.customer.name}
+            </h4>
+            <p className="text-xs text-slate-500 mt-1">
+              {scenario.customer.address}
+            </p>
             <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
               <span className="text-[11px] text-slate-500 truncate max-w-[170px]">
                 Note: {scenario.customer.notes}
               </span>
-              <span className="font-medium text-slate-800">{scenario.customer.phone}</span>
+              <span className="font-medium text-slate-800">
+                {scenario.customer.phone}
+              </span>
             </div>
           </div>
         </div>
@@ -559,18 +605,20 @@ export const OrderSimulator: React.FC = () => {
               key={log.id}
               className="flex items-start gap-3 p-2 rounded-lg bg-slate-800/60 border border-slate-800"
             >
-              <span className="text-slate-400 shrink-0 select-none">[{log.time}]</span>
+              <span className="text-slate-400 shrink-0 select-none">
+                [{log.time}]
+              </span>
               <span
                 className={`uppercase font-bold text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
-                  log.type === 'order'
-                    ? 'bg-rose-500/20 text-rose-300'
-                    : log.type === 'confirm'
-                    ? 'bg-amber-500/20 text-amber-300'
-                    : log.type === 'accept'
-                    ? 'bg-blue-500/20 text-blue-300'
-                    : log.type === 'pick'
-                    ? 'bg-emerald-500/20 text-emerald-300'
-                    : 'bg-green-500/20 text-green-300'
+                  log.type === "order"
+                    ? "bg-rose-500/20 text-rose-300"
+                    : log.type === "confirm"
+                      ? "bg-amber-500/20 text-amber-300"
+                      : log.type === "accept"
+                        ? "bg-blue-500/20 text-blue-300"
+                        : log.type === "pick"
+                          ? "bg-emerald-500/20 text-emerald-300"
+                          : "bg-green-500/20 text-green-300"
                 }`}
               >
                 {log.type}

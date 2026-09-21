@@ -1,6 +1,6 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import {
   Smartphone,
   Store,
@@ -9,13 +9,8 @@ import {
   ArrowRight,
   Sparkles,
   CheckCircle2,
-  Clock,
-  ShieldCheck,
-  Zap,
-  TrendingUp,
-  CreditCard
-} from 'lucide-react';
-import { TOEATO_INFO } from '../data/mockData';
+} from "lucide-react";
+import { TOEATO_INFO } from "../data/mockData";
 
 export interface ServiceFeatureCard {
   id: string;
@@ -41,107 +36,107 @@ export interface ServiceFeatureCard {
 
 export const SERVICE_FEATURE_CARDS: ServiceFeatureCard[] = [
   {
-    id: 'consumer-app',
-    category: 'Consumer Experience',
-    badge: 'Android & iOS • Web',
-    badgeColor: 'bg-rose-50 text-[#fe3c5b] border-rose-200',
-    title: 'Customer Food Discovery',
-    tagline: 'Lightning-fast ordering with live GPS route tracking.',
+    id: "consumer-app",
+    category: "Consumer Experience",
+    badge: "Android & iOS • Web",
+    badgeColor: "bg-rose-50 text-[#fe3c5b] border-rose-200",
+    title: "Customer Food Discovery",
+    tagline: "Lightning-fast ordering with live GPS route tracking.",
     description:
-      'Engineered in Flutter for instant response even on low-bandwidth 3G/4G cellular networks across Nepal with localized dietary filters.',
+      "Engineered in Flutter for instant response even on low-bandwidth 3G/4G cellular networks across Nepal with localized dietary filters.",
     icon: Smartphone,
-    iconColor: 'text-[#fe3c5b]',
-    iconBg: 'bg-rose-50',
-    accentBorder: 'hover:border-rose-300 hover:shadow-rose-100/50',
+    iconColor: "text-[#fe3c5b]",
+    iconBg: "bg-rose-50",
+    accentBorder: "hover:border-rose-300 hover:shadow-rose-100/50",
     features: [
-      'Live map courier location with second-by-second ETA',
-      'Veg/Non-veg & Halal filters with spice level options',
-      'Cash on Delivery (COD) & digital wallet checkouts',
-      'Verified kitchen hygiene ratings and photo reviews',
+      "Live map courier location with second-by-second ETA",
+      "Veg/Non-veg & Halal filters with spice level options",
+      "Cash on Delivery (COD) & digital wallet checkouts",
+      "Verified kitchen hygiene ratings and photo reviews",
     ],
     metrics: {
-      label: 'Avg Handover Time',
-      value: '21.4 mins',
+      label: "Avg Handover Time",
+      value: "21.4 mins",
     },
-    ctaText: 'Explore Consumer App',
-    ctaLink: '/product#customer',
+    ctaText: "Explore Consumer App",
+    ctaLink: "/product#customer",
   },
   {
-    id: 'kitchen-kot',
-    category: 'Kitchen Merchant Suite',
-    badge: 'KOT Display • Tablet',
-    badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
-    title: 'Kitchen Order Ticketing (KOT)',
-    tagline: 'Zero lost paper tickets with acoustic prep alerts.',
+    id: "kitchen-kot",
+    category: "Kitchen Merchant Suite",
+    badge: "KOT Display • Tablet",
+    badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
+    title: "Kitchen Order Ticketing (KOT)",
+    tagline: "Zero lost paper tickets with acoustic prep alerts.",
     description:
-      'High-decibel order chimes wake up kitchen tablets, while one-tap prep dials (15m, 20m, 35m) feed directly into courier dispatch algorithms.',
+      "High-decibel order chimes wake up kitchen tablets, while one-tap prep dials (15m, 20m, 35m) feed directly into courier dispatch algorithms.",
     icon: Store,
-    iconColor: 'text-amber-600',
-    iconBg: 'bg-amber-50',
-    accentBorder: 'hover:border-amber-300 hover:shadow-amber-100/50',
+    iconColor: "text-amber-600",
+    iconBg: "bg-amber-50",
+    accentBorder: "hover:border-amber-300 hover:shadow-amber-100/50",
     features: [
-      'High-volume acoustic chime alarms for busy chefs',
-      'Instant 86/sold-out ingredient toggle to halt orders',
-      'Automated voucher campaigns & loyalty promotions',
-      'Daily itemized sales reports & weekly bank settlements',
+      "High-volume acoustic chime alarms for busy chefs",
+      "Instant 86/sold-out ingredient toggle to halt orders",
+      "Automated voucher campaigns & loyalty promotions",
+      "Daily itemized sales reports & weekly bank settlements",
     ],
     metrics: {
-      label: 'Order Sync Latency',
-      value: '< 450ms',
+      label: "Order Sync Latency",
+      value: "< 450ms",
     },
-    ctaText: 'Register Restaurant',
-    ctaLink: '/register?role=restaurant',
+    ctaText: "Register Restaurant",
+    ctaLink: "/register?role=restaurant",
   },
   {
-    id: 'courier-fleet',
-    category: 'Logistics Fleet',
-    badge: 'Smart Dispatch • Driver App',
-    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    title: 'Courier Logistics & Dispatch',
-    tagline: 'Proximity matching synced with stove readiness.',
+    id: "courier-fleet",
+    category: "Logistics Fleet",
+    badge: "Smart Dispatch • Driver App",
+    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    title: "Courier Logistics & Dispatch",
+    tagline: "Proximity matching synced with stove readiness.",
     description:
-      'Automated geospatial dispatch routes couriers right as meals leave the wok, eliminating cold food dwell time and maximizing daily trips.',
+      "Automated geospatial dispatch routes couriers right as meals leave the wok, eliminating cold food dwell time and maximizing daily trips.",
     icon: Bike,
-    iconColor: 'text-emerald-600',
-    iconBg: 'bg-emerald-50',
-    accentBorder: 'hover:border-emerald-300 hover:shadow-emerald-100/50',
+    iconColor: "text-emerald-600",
+    iconBg: "bg-emerald-50",
+    accentBorder: "hover:border-emerald-300 hover:shadow-emerald-100/50",
     features: [
-      'Automated order assignment based on real-time street proximity',
-      'Transparent earnings: base trip fee + distance + 100% tips',
-      'Doorstep COD reconciliation with safety thresholds',
-      'Weekly automated payouts to eSewa, Khalti, or Bank',
+      "Automated order assignment based on real-time street proximity",
+      "Transparent earnings: base trip fee + distance + 100% tips",
+      "Doorstep COD reconciliation with safety thresholds",
+      "Weekly automated payouts to eSewa, Khalti, or Bank",
     ],
     metrics: {
-      label: 'Rider Satisfaction',
-      value: '98.4%',
+      label: "Rider Satisfaction",
+      value: "98.4%",
     },
-    ctaText: 'Become a Rider',
-    ctaLink: '/register?role=rider',
+    ctaText: "Become a Rider",
+    ctaLink: "/register?role=rider",
   },
   {
-    id: 'operations-admin',
-    category: 'Central Governance',
-    badge: 'RBAC • Telemetry',
-    badgeColor: 'bg-blue-50 text-blue-700 border-blue-200',
-    title: 'Operations & Settlement Admin',
-    tagline: 'Unified oversight of orders, riders, and merchant accounts.',
+    id: "operations-admin",
+    category: "Central Governance",
+    badge: "RBAC • Telemetry",
+    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+    title: "Operations & Settlement Admin",
+    tagline: "Unified oversight of orders, riders, and merchant accounts.",
     description:
-      'Role-based console (Super Admin, Finance, Dispatch, Support) with real-time audit logs, salary approval queues, and citywide heatmap analytics.',
+      "Role-based console (Super Admin, Finance, Dispatch, Support) with real-time audit logs, salary approval queues, and citywide heatmap analytics.",
     icon: LayoutDashboard,
-    iconColor: 'text-blue-600',
-    iconBg: 'bg-blue-50',
-    accentBorder: 'hover:border-blue-300 hover:shadow-blue-100/50',
+    iconColor: "text-blue-600",
+    iconBg: "bg-blue-50",
+    accentBorder: "hover:border-blue-300 hover:shadow-blue-100/50",
     features: [
-      'Multi-role RBAC with granular administrative permissions',
-      'Real-time COD cash-in-hand safety reconciliation',
-      'Direct merchant bank deposit generator (ACH/ConnectIPS)',
-      'Acoustic ticket triage and order reassignment desk',
+      "Multi-role RBAC with granular administrative permissions",
+      "Real-time COD cash-in-hand safety reconciliation",
+      "Direct merchant bank deposit generator (ACH/ConnectIPS)",
+      "Acoustic ticket triage and order reassignment desk",
     ],
     metrics: {
-      label: 'System Uptime SLA',
-      value: '99.98%',
+      label: "System Uptime SLA",
+      value: "99.98%",
     },
-    ctaText: 'Open Dashboard',
+    ctaText: "Open Dashboard",
     ctaLink: TOEATO_INFO.dashboard,
     isExternal: true,
   },
@@ -215,7 +210,9 @@ export const ServiceFeatureCards: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal"
           >
-            Every stakeholder in Nepal's food delivery chain receives a purpose-built software application tailored to their work environment—from busy street couriers to commercial kitchens.
+            Every stakeholder in Nepal's food delivery chain receives a
+            purpose-built software application tailored to their work
+            environment—from busy street couriers to commercial kitchens.
           </motion.p>
         </div>
 
@@ -224,7 +221,7 @@ export const ServiceFeatureCards: React.FC = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1, margin: '-40px' }}
+          viewport={{ once: true, amount: 0.1, margin: "-40px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
           id="services-stagger-grid"
         >
@@ -235,7 +232,10 @@ export const ServiceFeatureCards: React.FC = () => {
               <motion.div
                 key={card.id}
                 variants={cardVariants}
-                whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
+                whileHover={{
+                  y: -6,
+                  transition: { duration: 0.25, ease: "easeOut" },
+                }}
                 className={`flex flex-col justify-between p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 ${card.accentBorder} group`}
                 id={`service-card-${card.id}`}
               >
@@ -268,7 +268,10 @@ export const ServiceFeatureCards: React.FC = () => {
                   {/* Bullet features */}
                   <div className="space-y-2.5 pt-4 border-t border-slate-100 mb-6">
                     {card.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-start gap-2 text-xs text-slate-700">
+                      <div
+                        key={fIdx}
+                        className="flex items-start gap-2 text-xs text-slate-700"
+                      >
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                         <span className="leading-snug">{feat}</span>
                       </div>

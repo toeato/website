@@ -1,6 +1,6 @@
-import React from 'react';
-import { OrderSimulator } from '../components/simulator/OrderSimulator';
-import { Radio, ShieldCheck, Zap, Bike, Store, MapPin } from 'lucide-react';
+import React from "react";
+import { OrderSimulator } from "../components/simulator/OrderSimulator";
+import { Radio, Bike, Store, MapPin } from "lucide-react";
 
 export const SimulationPage: React.FC = () => {
   return (
@@ -18,8 +18,10 @@ export const SimulationPage: React.FC = () => {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Follow a real-world delivery order through every phase: from customer checkout to kitchen confirmation,
-            rider dispatch, food pickup, and doorstep handover with live Leaflet coordinates and 3D vector animations.
+            Follow a real-world delivery order through every phase: from
+            customer checkout to kitchen confirmation, rider dispatch, food
+            pickup, and doorstep handover with live Leaflet coordinates and 3D
+            vector animations.
           </p>
 
           {/* Quick Metrics Bar */}

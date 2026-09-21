@@ -1,31 +1,21 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { HeroSection } from '../components/HeroSection';
-import { EcosystemDiagram } from '../components/EcosystemDiagram';
-import { CustomerShowcase } from '../components/CustomerShowcase';
-import { RestaurantSuite } from '../components/RestaurantSuite';
-import { DeliveryExperience } from '../components/DeliveryExperience';
-import { AdminDashboardPreview } from '../components/AdminDashboardPreview';
-import { ApplicationsSection } from '../components/ApplicationsSection';
-import { AnalyticsSection } from '../components/AnalyticsSection';
-import { HomeFAQ } from '../components/HomeFAQ';
-import { TrustAndSecuritySection } from '../components/TrustAndSecuritySection';
-import { ServiceFeatureCards } from '../components/ServiceFeatureCards';
-import { OrderSimulationSection } from '../components/OrderSimulationSection';
-import { MagneticButton } from '../components/MagneticButton';
-import { ScrollReveal } from '../components/ScrollReveal';
-import {
-  ArrowRight,
-  Smartphone,
-  Store,
-  Bike,
-  LayoutDashboard,
-  ShieldCheck,
-  Zap,
-  Flame,
-  CheckCircle2
-} from 'lucide-react';
-import { TOEATO_INFO } from '../data/mockData';
+import React from "react";
+import { Link } from "react-router-dom";
+import { HeroSection } from "../components/HeroSection";
+import { EcosystemDiagram } from "../components/EcosystemDiagram";
+import { CustomerShowcase } from "../components/CustomerShowcase";
+import { RestaurantSuite } from "../components/RestaurantSuite";
+import { DeliveryExperience } from "../components/DeliveryExperience";
+import { AdminDashboardPreview } from "../components/AdminDashboardPreview";
+import { ApplicationsSection } from "../components/ApplicationsSection";
+import { AnalyticsSection } from "../components/AnalyticsSection";
+import { HomeFAQ } from "../components/HomeFAQ";
+import { TrustAndSecuritySection } from "../components/TrustAndSecuritySection";
+import { ServiceFeatureCards } from "../components/ServiceFeatureCards";
+import { OrderSimulationSection } from "../components/OrderSimulationSection";
+import { MagneticButton } from "../components/MagneticButton";
+import { ScrollReveal } from "../components/ScrollReveal";
+import { Smartphone, Store, Bike, LayoutDashboard, Flame } from "lucide-react";
+import { TOEATO_INFO } from "../data/mockData";
 
 interface HomePageProps {
   onOpenAppModal?: () => void;
@@ -51,15 +41,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAppModal }) => {
             </span>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <strong className="text-slate-900">2</strong> Cities (Birgunj, Kalaiya)
+              <strong className="text-slate-900">2</strong> Cities (Birgunj,
+              Kalaiya)
             </span>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-500" />
-              <strong className="text-slate-900">150+</strong> Verified Restaurants
+              <strong className="text-slate-900">150+</strong> Verified
+              Restaurants
             </span>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400" />
-              <strong className="text-slate-900">4.5+ ★</strong> Play & App Store (500+ Reviews)
+              <strong className="text-slate-900">4.5+ ★</strong> Play & App
+              Store (500+ Reviews)
             </span>
             <span className="hidden sm:flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-indigo-500" />
@@ -67,7 +60,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAppModal }) => {
             </span>
             <span className="hidden md:flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-rose-400" />
-              <strong className="text-slate-900">21.4 mins</strong> Avg Doorstep Handover
+              <strong className="text-slate-900">21.4 mins</strong> Avg Doorstep
+              Handover
             </span>
           </div>
         </div>
@@ -132,7 +126,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAppModal }) => {
       <ScrollReveal direction="up" distance={30} scale delay={0.05}>
         <section className="py-20 md:py-28 bg-gradient-to-b from-slate-50 via-white to-rose-50/50 text-slate-900 border-t border-slate-200/90 relative overflow-hidden text-center">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(254,60,91,0.08)_0,transparent_70%)] pointer-events-none" />
-          
+
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-[#fe3c5b] text-xs font-bold uppercase tracking-wider">
               <Flame className="w-3.5 h-3.5 fill-[#fe3c5b]" />
@@ -144,7 +138,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAppModal }) => {
             </h2>
 
             <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              Whether deploying high-volume kitchen order ticketing (KOT) tablets, managing courier fleets, or dining at the best local spots, Toeato provides the complete restaurant management platform.
+              Whether deploying high-volume kitchen order ticketing (KOT)
+              tablets, managing courier fleets, or dining at the best local
+              spots, Toeato provides the complete restaurant management
+              platform.
             </p>
 
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
@@ -174,17 +171,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAppModal }) => {
                 <Bike className="w-4 h-4 text-emerald-500" />
                 <span>Become a Rider</span>
               </Link>
-
-              <MagneticButton
-                href={TOEATO_INFO.dashboard}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-3.5 bg-slate-900 text-white hover:bg-slate-800 rounded-xl font-semibold text-sm transition-colors shadow-xs"
-                id="cta-dashboard-btn"
-              >
-                <LayoutDashboard className="w-4 h-4 text-[#fe3c5b]" />
-                <span>Open Dashboard</span>
-              </MagneticButton>
             </div>
           </div>
         </section>

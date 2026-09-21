@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
-import L from 'leaflet';
-import { SimulationScenario, OrderStage } from '../../data/orderSimulatorData';
-import { WeatherCondition } from './OrderLifecycleStepper3D';
+import React, { useEffect, useRef, useState } from "react";
+import L from "leaflet";
+import { SimulationScenario, OrderStage } from "../../data/orderSimulatorData";
+import { WeatherCondition } from "./OrderLifecycleStepper3D";
 import {
   Maximize2,
   Navigation2,
@@ -13,22 +13,24 @@ import {
   CloudRain,
   Sun,
   CloudLightning,
-  AlertTriangle,
   Timer,
-  Compass,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface OrderSimulationMapProps {
   scenario: SimulationScenario;
   stage: OrderStage;
   riderProgress: number; // 0 to 1 progress within active sub-leg
   weather?: WeatherCondition;
-  onMarkerClick?: (type: 'restaurant' | 'customer' | 'rider') => void;
+  onMarkerClick?: (type: "restaurant" | "customer" | "rider") => void;
 }
 
-
 // Helper to compute geographic heading (degrees) between two points
-function calculateBearing(startLat: number, startLng: number, destLat: number, destLng: number): number {
+function calculateBearing(
+  startLat: number,
+  startLng: number,
+  destLat: number,
+  destLng: number,
+): number {
   const startLatRad = (startLat * Math.PI) / 180;
   const startLngRad = (startLng * Math.PI) / 180;
   const destLatRad = (destLat * Math.PI) / 180;
@@ -37,13 +39,20 @@ function calculateBearing(startLat: number, startLng: number, destLat: number, d
   const y = Math.sin(destLngRad - startLngRad) * Math.cos(destLatRad);
   const x =
     Math.cos(startLatRad) * Math.sin(destLatRad) -
-    Math.sin(startLatRad) * Math.cos(destLatRad) * Math.cos(destLngRad - startLngRad);
+    Math.sin(startLatRad) *
+      Math.cos(destLatRad) *
+      Math.cos(destLngRad - startLngRad);
   const brng = (Math.atan2(y, x) * 180) / Math.PI;
   return (brng + 360) % 360;
 }
 
 // Calculate distance in kilometers using Haversine formula
-function calculateGeoDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+function calculateGeoDistanceKm(
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number,
+): number {
   const R = 6371; // Radius of the Earth in km
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
   const dLon = ((lon2 - lon1) * Math.PI) / 180;
@@ -64,7 +73,7 @@ function calculatePathTotalKm(waypoints: [number, number][]): number {
       waypoints[i][0],
       waypoints[i][1],
       waypoints[i + 1][0],
-      waypoints[i + 1][1]
+      waypoints[i + 1][1],
     );
   }
   return sum;
@@ -73,16 +82,22 @@ function calculatePathTotalKm(waypoints: [number, number][]): number {
 // Interpolate along multi-segment waypoints based on progress 0..1
 function getInterpolatedPosition(
   waypoints: [number, number][],
-  progress: number
+  progress: number,
 ): { lat: number; lng: number; bearing: number } {
   if (waypoints.length === 0) return { lat: 0, lng: 0, bearing: 0 };
   if (waypoints.length === 1 || progress <= 0) {
     const next = waypoints[1] || waypoints[0];
-    const bearing = calculateBearing(waypoints[0][0], waypoints[0][1], next[0], next[1]);
+    const bearing = calculateBearing(
+      waypoints[0][0],
+      waypoints[0][1],
+      next[0],
+      next[1],
+    );
     return { lat: waypoints[0][0], lng: waypoints[0][1], bearing };
   }
   if (progress >= 1) {
-    const prev = waypoints[waypoints.length - 2] || waypoints[waypoints.length - 1];
+    const prev =
+      waypoints[waypoints.length - 2] || waypoints[waypoints.length - 1];
     const last = waypoints[waypoints.length - 1];
     const bearing = calculateBearing(prev[0], prev[1], last[0], last[1]);
     return { lat: last[0], lng: last[1], bearing };
@@ -92,7 +107,10 @@ function getInterpolatedPosition(
   const distances: number[] = [0];
   let totalDist = 0;
   for (let i = 0; i < waypoints.length - 1; i++) {
-    const d = Math.hypot(waypoints[i + 1][0] - waypoints[i][0], waypoints[i + 1][1] - waypoints[i][1]);
+    const d = Math.hypot(
+      waypoints[i + 1][0] - waypoints[i][0],
+      waypoints[i + 1][1] - waypoints[i][1],
+    );
     totalDist += d;
     distances.push(totalDist);
   }
@@ -102,13 +120,15 @@ function getInterpolatedPosition(
     if (targetDist >= distances[i] && targetDist <= distances[i + 1]) {
       const segDist = distances[i + 1] - distances[i];
       const segT = segDist > 0 ? (targetDist - distances[i]) / segDist : 0;
-      const lat = waypoints[i][0] + (waypoints[i + 1][0] - waypoints[i][0]) * segT;
-      const lng = waypoints[i][1] + (waypoints[i + 1][1] - waypoints[i][1]) * segT;
+      const lat =
+        waypoints[i][0] + (waypoints[i + 1][0] - waypoints[i][0]) * segT;
+      const lng =
+        waypoints[i][1] + (waypoints[i + 1][1] - waypoints[i][1]) * segT;
       const bearing = calculateBearing(
         waypoints[i][0],
         waypoints[i][1],
         waypoints[i + 1][0],
-        waypoints[i + 1][1]
+        waypoints[i + 1][1],
       );
       return { lat, lng, bearing };
     }
@@ -121,7 +141,7 @@ function getInterpolatedPosition(
 // Split multi-segment route into traversed and remaining arrays for dynamic polyline rendering
 function getSplitRouteWaypoints(
   waypoints: [number, number][],
-  progress: number
+  progress: number,
 ): {
   traversed: [number, number][];
   remaining: [number, number][];
@@ -158,7 +178,10 @@ function getSplitRouteWaypoints(
   const distances: number[] = [0];
   let totalDist = 0;
   for (let i = 0; i < waypoints.length - 1; i++) {
-    const d = Math.hypot(waypoints[i + 1][0] - waypoints[i][0], waypoints[i + 1][1] - waypoints[i][1]);
+    const d = Math.hypot(
+      waypoints[i + 1][0] - waypoints[i][0],
+      waypoints[i + 1][1] - waypoints[i][1],
+    );
     totalDist += d;
     distances.push(totalDist);
   }
@@ -168,16 +191,21 @@ function getSplitRouteWaypoints(
     if (targetDist >= distances[i] && targetDist <= distances[i + 1]) {
       const segDist = distances[i + 1] - distances[i];
       const segT = segDist > 0 ? (targetDist - distances[i]) / segDist : 0;
-      const lat = waypoints[i][0] + (waypoints[i + 1][0] - waypoints[i][0]) * segT;
-      const lng = waypoints[i][1] + (waypoints[i + 1][1] - waypoints[i][1]) * segT;
+      const lat =
+        waypoints[i][0] + (waypoints[i + 1][0] - waypoints[i][0]) * segT;
+      const lng =
+        waypoints[i][1] + (waypoints[i + 1][1] - waypoints[i][1]) * segT;
       const bearing = calculateBearing(
         waypoints[i][0],
         waypoints[i][1],
         waypoints[i + 1][0],
-        waypoints[i + 1][1]
+        waypoints[i + 1][1],
       );
       const curr: [number, number] = [lat, lng];
-      const traversed: [number, number][] = [...waypoints.slice(0, i + 1), curr];
+      const traversed: [number, number][] = [
+        ...waypoints.slice(0, i + 1),
+        curr,
+      ];
       const remaining: [number, number][] = [curr, ...waypoints.slice(i + 1)];
       return { traversed, remaining, currentCoord: curr, bearing };
     }
@@ -196,7 +224,7 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
   scenario,
   stage,
   riderProgress,
-  weather = 'clear',
+  weather = "clear",
   onMarkerClick,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -216,12 +244,14 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
   const prevStageRef = useRef<OrderStage>(stage);
 
   const [followRider, setFollowRider] = useState(false);
-  const [currentTileLayer, setCurrentTileLayer] = useState<'streets' | 'osm'>('streets');
+  const [currentTileLayer, setCurrentTileLayer] = useState<"streets" | "osm">(
+    "streets",
+  );
   const tileLayerRef = useRef<L.TileLayer | null>(null);
 
   // Compute rider coordinates & bearing based on current stage and riderProgress
   const riderState = (() => {
-    if (stage === 'order' || stage === 'confirm') {
+    if (stage === "order" || stage === "confirm") {
       const first = scenario.rider.initialCoord;
       const next = scenario.restaurant.coord;
       return {
@@ -230,19 +260,23 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
         bearing: calculateBearing(first.lat, first.lng, next.lat, next.lng),
       };
     }
-    if (stage === 'accept') {
-      return getInterpolatedPosition(scenario.riderToRestaurantWaypoints, riderProgress);
+    if (stage === "accept") {
+      return getInterpolatedPosition(
+        scenario.riderToRestaurantWaypoints,
+        riderProgress,
+      );
     }
-    if (stage === 'pick') {
-      return getInterpolatedPosition(scenario.restaurantToCustomerWaypoints, riderProgress);
+    if (stage === "pick") {
+      return getInterpolatedPosition(
+        scenario.restaurantToCustomerWaypoints,
+        riderProgress,
+      );
     }
     // deliver
     const dest = scenario.customer.coord;
-    const prev =
-      scenario.restaurantToCustomerWaypoints[scenario.restaurantToCustomerWaypoints.length - 2] || [
-        scenario.restaurant.coord.lat,
-        scenario.restaurant.coord.lng,
-      ];
+    const prev = scenario.restaurantToCustomerWaypoints[
+      scenario.restaurantToCustomerWaypoints.length - 2
+    ] || [scenario.restaurant.coord.lat, scenario.restaurant.coord.lng];
     return {
       lat: dest.lat,
       lng: dest.lng,
@@ -251,44 +285,61 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
   })();
 
   // Weather-adjusted speed and dynamic ETA
-  const weatherSpeedMultiplier = weather === 'rain' ? 0.65 : weather === 'storm' ? 0.5 : 1.0;
+  const weatherSpeedMultiplier =
+    weather === "rain" ? 0.65 : weather === "storm" ? 0.5 : 1.0;
   const baseSpeedKmH = 22; // urban dispatch pace
-  const effectiveSpeedKmH = Math.max(8, Math.round(baseSpeedKmH * weatherSpeedMultiplier));
-  const weatherDelayMins = weather === 'rain' ? 4 : weather === 'storm' ? 8 : 0;
+  const effectiveSpeedKmH = Math.max(
+    8,
+    Math.round(baseSpeedKmH * weatherSpeedMultiplier),
+  );
+  const weatherDelayMins = weather === "rain" ? 4 : weather === "storm" ? 8 : 0;
 
   // Real-time route metrics
-  const totalDeliveryKm = calculatePathTotalKm(scenario.restaurantToCustomerWaypoints);
+  const totalDeliveryKm = calculatePathTotalKm(
+    scenario.restaurantToCustomerWaypoints,
+  );
   const remainingDistanceKm =
-    stage === 'pick'
+    stage === "pick"
       ? Math.max(0.04, totalDeliveryKm * (1 - riderProgress))
-      : stage === 'deliver'
-      ? 0
-      : totalDeliveryKm;
+      : stage === "deliver"
+        ? 0
+        : totalDeliveryKm;
 
   // Dynamic ETA in minutes, updated in real time as the rider advances along the path
   const etaMins =
-    stage === 'deliver'
+    stage === "deliver"
       ? 0
-      : stage === 'pick'
-      ? Math.max(1, Math.ceil((remainingDistanceKm / effectiveSpeedKmH) * 60))
-      : stage === 'accept'
-      ? Math.ceil((totalDeliveryKm / effectiveSpeedKmH) * 60) + 3 + weatherDelayMins
-      : Math.ceil((totalDeliveryKm / effectiveSpeedKmH) * 60) + 12 + weatherDelayMins;
+      : stage === "pick"
+        ? Math.max(1, Math.ceil((remainingDistanceKm / effectiveSpeedKmH) * 60))
+        : stage === "accept"
+          ? Math.ceil((totalDeliveryKm / effectiveSpeedKmH) * 60) +
+            3 +
+            weatherDelayMins
+          : Math.ceil((totalDeliveryKm / effectiveSpeedKmH) * 60) +
+            12 +
+            weatherDelayMins;
 
   // Target arrival time formatted
   const targetArrival = new Date(Date.now() + etaMins * 60000);
-  const targetTimeStr = targetArrival.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const targetTimeStr = targetArrival.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
   const progressPercent =
-    stage === 'pick' ? Math.round(riderProgress * 100) : stage === 'deliver' ? 100 : 0;
+    stage === "pick"
+      ? Math.round(riderProgress * 100)
+      : stage === "deliver"
+        ? 100
+        : 0;
 
   // Helper to build custom animated Leaflet DivIcon for courier with live floating ETA label
   const createRiderDivIcon = () => {
-    const isOutForDelivery = stage === 'pick';
-    const isDelivered = stage === 'deliver';
+    const isOutForDelivery = stage === "pick";
+    const isDelivered = stage === "deliver";
 
     return L.divIcon({
-      className: 'custom-leaflet-rider-marker',
+      className: "custom-leaflet-rider-marker",
       html: `
         <div class="relative cursor-pointer" id="leaflet-rider-node" style="transform: translate(-50%, -50%);">
           <!-- Dynamic Floating ETA Label Over Rider Marker -->
@@ -296,48 +347,56 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
             isOutForDelivery
               ? `
               <div class="absolute -top-12 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-slate-950/95 text-white border ${
-                weather !== 'clear' ? 'border-amber-400 ring-2 ring-amber-400/30' : 'border-rose-500 ring-2 ring-rose-500/30'
+                weather !== "clear"
+                  ? "border-amber-400 ring-2 ring-amber-400/30"
+                  : "border-rose-500 ring-2 ring-rose-500/30"
               } rounded-full shadow-2xl text-[10px] font-mono whitespace-nowrap flex items-center gap-1.5 z-40 pointer-events-none">
                 <span class="w-2 h-2 rounded-full ${
-                  weather !== 'clear' ? 'bg-amber-400 animate-ping' : 'bg-emerald-400 animate-ping'
+                  weather !== "clear"
+                    ? "bg-amber-400 animate-ping"
+                    : "bg-emerald-400 animate-ping"
                 }"></span>
-                <span class="font-bold ${weather !== 'clear' ? 'text-amber-300' : 'text-rose-400'}">ETA: ${etaMins}m</span>
+                <span class="font-bold ${weather !== "clear" ? "text-amber-300" : "text-rose-400"}">ETA: ${etaMins}m</span>
                 <span class="text-slate-400">•</span>
                 <span>${remainingDistanceKm.toFixed(2)}km</span>
-                ${weather !== 'clear' ? `<span class="text-amber-300 font-sans font-bold text-[9px] bg-amber-950/80 px-1 py-0.2 rounded border border-amber-500/40">🌧️ +${weather === 'storm' ? '8m' : '4m'}</span>` : ''}
+                ${weather !== "clear" ? `<span class="text-amber-300 font-sans font-bold text-[9px] bg-amber-950/80 px-1 py-0.2 rounded border border-amber-500/40">🌧️ +${weather === "storm" ? "8m" : "4m"}</span>` : ""}
                 <span class="text-slate-400 font-normal text-[9px]">(${targetTimeStr})</span>
               </div>
             `
               : isDelivered
-              ? `
+                ? `
               <div class="absolute -top-10 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-emerald-700 text-white border border-emerald-400 rounded-full shadow-xl text-[10px] font-bold whitespace-nowrap flex items-center gap-1 z-40 pointer-events-none">
                 <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
                 <span>Arrived at Doorstep!</span>
               </div>
             `
-              : ''
+                : ""
           }
 
           <!-- Pulsing Aura Ring -->
           <div class="absolute -inset-3.5 ${
             isOutForDelivery
-              ? 'bg-rose-500/30 animate-ping'
+              ? "bg-rose-500/30 animate-ping"
               : isDelivered
-              ? 'bg-emerald-500/25 animate-pulse'
-              : 'bg-blue-500/25 animate-pulse'
+                ? "bg-emerald-500/25 animate-pulse"
+                : "bg-blue-500/25 animate-pulse"
           } rounded-full pointer-events-none"></div>
 
           <!-- Main Rider Orb -->
           <div class="w-11 h-11 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-xl border-2 ${
             isOutForDelivery
-              ? 'border-rose-400 ring-2 ring-rose-200/50'
+              ? "border-rose-400 ring-2 ring-rose-200/50"
               : isDelivered
-              ? 'border-emerald-400 ring-2 ring-emerald-200/50'
-              : 'border-blue-400'
+                ? "border-emerald-400 ring-2 ring-emerald-200/50"
+                : "border-blue-400"
           }">
             <div id="rider-bike-rotator" style="transform: rotate(${riderState.bearing}deg); transition: transform 0.2s linear;">
               <svg class="w-6 h-6 ${
-                isOutForDelivery ? 'text-rose-400' : isDelivered ? 'text-emerald-400' : 'text-emerald-400'
+                isOutForDelivery
+                  ? "text-rose-400"
+                  : isDelivered
+                    ? "text-emerald-400"
+                    : "text-emerald-400"
               }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="5.5" cy="17.5" r="3.5" />
                 <circle cx="18.5" cy="17.5" r="3.5" />
@@ -348,19 +407,19 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
 
           <!-- Weather Gear Badge on Rider Marker -->
           ${
-            weather !== 'clear'
+            weather !== "clear"
               ? `
             <div class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] shadow border border-white">
               <span>🌧️</span>
             </div>
           `
-              : ''
+              : ""
           }
 
           <!-- Bottom Rider Name Tag -->
           <div class="absolute top-12 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-slate-900/90 text-white text-[10px] font-mono rounded-md shadow whitespace-nowrap flex items-center gap-1 border border-slate-700">
-            <span class="w-1.5 h-1.5 rounded-full ${isOutForDelivery ? 'bg-rose-400' : 'bg-emerald-400'} animate-ping"></span>
-            <span>${scenario.rider.name.split(' ')[0]}</span>
+            <span class="w-1.5 h-1.5 rounded-full ${isOutForDelivery ? "bg-rose-400" : "bg-emerald-400"} animate-ping"></span>
+            <span>${scenario.rider.name.split(" ")[0]}</span>
           </div>
         </div>
       `,
@@ -369,12 +428,14 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
     });
   };
 
-
   // 1. Initialize Leaflet Map and Polylines
   useEffect(() => {
     if (!mapContainerRef.current || mapInstanceRef.current) return;
 
-    const initialCenter: [number, number] = [scenario.restaurant.coord.lat, scenario.restaurant.coord.lng];
+    const initialCenter: [number, number] = [
+      scenario.restaurant.coord.lat,
+      scenario.restaurant.coord.lng,
+    ];
 
     const map = L.map(mapContainerRef.current, {
       center: initialCenter,
@@ -385,11 +446,11 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
 
     // High performance crisp CartoDB Voyager tiles (clear street labels for Nepal)
     const streetTiles = L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+      "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
       {
-        subdomains: 'abcd',
+        subdomains: "abcd",
         maxZoom: 19,
-      }
+      },
     ).addTo(map);
 
     tileLayerRef.current = streetTiles;
@@ -397,62 +458,68 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
 
     // 1. Pickup Leg (Rider -> Restaurant)
     const toRestPoly = L.polyline(scenario.riderToRestaurantWaypoints, {
-      color: '#94a3b8',
+      color: "#94a3b8",
       weight: 3.5,
       opacity: 0.6,
-      dashArray: '4, 8',
-      lineCap: 'round',
+      dashArray: "4, 8",
+      lineCap: "round",
     }).addTo(map);
 
     // 2. Out For Delivery: Glowing background halo between restaurant and user marker
-    const deliveryGlowPoly = L.polyline(scenario.restaurantToCustomerWaypoints, {
-      color: '#fe3c5b',
-      weight: 16,
-      opacity: 0,
-      className: 'leaflet-polyline-glow',
-      lineCap: 'round',
-      lineJoin: 'round',
-    }).addTo(map);
+    const deliveryGlowPoly = L.polyline(
+      scenario.restaurantToCustomerWaypoints,
+      {
+        color: "#fe3c5b",
+        weight: 16,
+        opacity: 0,
+        className: "leaflet-polyline-glow",
+        lineCap: "round",
+        lineJoin: "round",
+      },
+    ).addTo(map);
 
     // 3. Out For Delivery: Base route corridor between restaurant and user marker
-    const deliveryBasePoly = L.polyline(scenario.restaurantToCustomerWaypoints, {
-      color: '#cbd5e1',
-      weight: 3.5,
-      opacity: 0.6,
-      dashArray: '4, 8',
-      lineCap: 'round',
-      lineJoin: 'round',
-    }).addTo(map);
+    const deliveryBasePoly = L.polyline(
+      scenario.restaurantToCustomerWaypoints,
+      {
+        color: "#cbd5e1",
+        weight: 3.5,
+        opacity: 0.6,
+        dashArray: "4, 8",
+        lineCap: "round",
+        lineJoin: "round",
+      },
+    ).addTo(map);
 
     // 4. Out For Delivery: Dynamic active traversed polyline (restaurant -> rider)
     const deliveryTraversedPoly = L.polyline([], {
-      color: '#fe3c5b',
+      color: "#fe3c5b",
       weight: 6,
       opacity: 0,
-      className: 'leaflet-polyline-traversed',
-      lineCap: 'round',
-      lineJoin: 'round',
+      className: "leaflet-polyline-traversed",
+      lineCap: "round",
+      lineJoin: "round",
     }).addTo(map);
 
     // 5. Out For Delivery: Dynamic flowing animated line (rider -> user marker)
     const deliveryFlowPoly = L.polyline([], {
-      color: '#fe3c5b',
+      color: "#fe3c5b",
       weight: 4.5,
       opacity: 0,
-      className: 'leaflet-polyline-flow',
-      dashArray: '10, 14',
-      lineCap: 'round',
-      lineJoin: 'round',
+      className: "leaflet-polyline-flow",
+      dashArray: "10, 14",
+      lineCap: "round",
+      lineJoin: "round",
     }).addTo(map);
 
     // 6. Out For Delivery: Finalized completed polyline (full emerald when delivered)
     const deliveryCompletedPoly = L.polyline([], {
-      color: '#10b981',
+      color: "#10b981",
       weight: 6,
       opacity: 0,
-      className: 'leaflet-polyline-emerald-glow',
-      lineCap: 'round',
-      lineJoin: 'round',
+      className: "leaflet-polyline-emerald-glow",
+      lineCap: "round",
+      lineJoin: "round",
     }).addTo(map);
 
     // Add interactive popup descriptions to delivery polylines
@@ -486,13 +553,13 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
 
     // Create custom DivIcons
     const restaurantIcon = L.divIcon({
-      className: 'custom-leaflet-restaurant-marker',
+      className: "custom-leaflet-restaurant-marker",
       html: `
         <div class="relative group cursor-pointer" style="transform: translate(-50%, -100%);">
           <div class="absolute -inset-2 bg-amber-500/20 rounded-full animate-ping pointer-events-none"></div>
           <div class="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-amber-300 rounded-full shadow-md text-[11px] font-bold text-slate-800 whitespace-nowrap mb-1">
             <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span>${scenario.restaurant.name.split(' ')[0]} Kitchen</span>
+            <span>${scenario.restaurant.name.split(" ")[0]} Kitchen</span>
           </div>
           <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-lg border-2 border-white mx-auto">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -506,7 +573,7 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
     });
 
     const customerIcon = L.divIcon({
-      className: 'custom-leaflet-customer-marker',
+      className: "custom-leaflet-customer-marker",
       html: `
         <div class="relative group cursor-pointer" style="transform: translate(-50%, -100%);">
           <div class="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-rose-300 rounded-full shadow-md text-[11px] font-bold text-slate-800 whitespace-nowrap mb-1">
@@ -527,22 +594,28 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
     const riderIcon = createRiderDivIcon();
 
     // Add Markers to Map
-    const restMarker = L.marker([scenario.restaurant.coord.lat, scenario.restaurant.coord.lng], {
-      icon: restaurantIcon,
-    }).addTo(map);
+    const restMarker = L.marker(
+      [scenario.restaurant.coord.lat, scenario.restaurant.coord.lng],
+      {
+        icon: restaurantIcon,
+      },
+    ).addTo(map);
 
-    const custMarker = L.marker([scenario.customer.coord.lat, scenario.customer.coord.lng], {
-      icon: customerIcon,
-    }).addTo(map);
+    const custMarker = L.marker(
+      [scenario.customer.coord.lat, scenario.customer.coord.lng],
+      {
+        icon: customerIcon,
+      },
+    ).addTo(map);
 
     const riderMarker = L.marker([riderState.lat, riderState.lng], {
       icon: riderIcon,
       zIndexOffset: 1000,
     }).addTo(map);
 
-    restMarker.on('click', () => onMarkerClick?.('restaurant'));
-    custMarker.on('click', () => onMarkerClick?.('customer'));
-    riderMarker.on('click', () => onMarkerClick?.('rider'));
+    restMarker.on("click", () => onMarkerClick?.("restaurant"));
+    custMarker.on("click", () => onMarkerClick?.("customer"));
+    riderMarker.on("click", () => onMarkerClick?.("rider"));
 
     restaurantMarkerRef.current = restMarker;
     customerMarkerRef.current = custMarker;
@@ -568,26 +641,26 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
 
     // Update Pickup Leg (Rider -> Restaurant)
     if (routeToRestPolylineRef.current) {
-      if (stage === 'accept') {
+      if (stage === "accept") {
         routeToRestPolylineRef.current.setStyle({
-          color: '#2563eb',
+          color: "#2563eb",
           weight: 5,
           opacity: 0.9,
-          dashArray: '6, 8',
+          dashArray: "6, 8",
         });
-      } else if (stage === 'pick' || stage === 'deliver') {
+      } else if (stage === "pick" || stage === "deliver") {
         routeToRestPolylineRef.current.setStyle({
-          color: '#94a3b8',
+          color: "#94a3b8",
           weight: 2.5,
           opacity: 0.25,
-          dashArray: '4, 4',
+          dashArray: "4, 4",
         });
       } else {
         routeToRestPolylineRef.current.setStyle({
-          color: '#94a3b8',
+          color: "#94a3b8",
           weight: 3.5,
           opacity: 0.55,
-          dashArray: '4, 8',
+          dashArray: "4, 8",
         });
       }
     }
@@ -600,33 +673,33 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
       deliveryFlowPolylineRef.current &&
       deliveryCompletedPolylineRef.current
     ) {
-      if (stage === 'pick') {
+      if (stage === "pick") {
         // Order has reached 'Out for Delivery'!
         const { traversed, remaining } = getSplitRouteWaypoints(
           scenario.restaurantToCustomerWaypoints,
-          riderProgress
+          riderProgress,
         );
 
         // Glowing backdrop aura connecting restaurant and customer
         deliveryCorridorGlowRef.current.setStyle({
           opacity: 0.28,
-          color: '#fe3c5b',
+          color: "#fe3c5b",
           weight: 16,
         });
 
         // Planned corridor line
         deliveryCorridorBaseRef.current.setStyle({
           opacity: 0.45,
-          color: '#fda4af',
+          color: "#fda4af",
           weight: 4,
-          dashArray: '6, 8',
+          dashArray: "6, 8",
         });
 
         // Dynamic traversed polyline from restaurant marker to active courier position
         deliveryTraversedPolylineRef.current.setLatLngs(traversed);
         deliveryTraversedPolylineRef.current.setStyle({
           opacity: 0.95,
-          color: '#fe3c5b',
+          color: "#fe3c5b",
           weight: 6,
         });
 
@@ -634,26 +707,28 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
         deliveryFlowPolylineRef.current.setLatLngs(remaining);
         deliveryFlowPolylineRef.current.setStyle({
           opacity: 0.9,
-          color: '#fe3c5b',
+          color: "#fe3c5b",
           weight: 4.5,
         });
 
         // Reset completed overlay while in transit
         deliveryCompletedPolylineRef.current.setLatLngs([]);
-      } else if (stage === 'deliver') {
+      } else if (stage === "deliver") {
         // Delivered at customer doorstep: full solid celebratory emerald polyline
         deliveryCorridorGlowRef.current.setStyle({
           opacity: 0.35,
-          color: '#10b981',
+          color: "#10b981",
           weight: 16,
         });
         deliveryCorridorBaseRef.current.setStyle({ opacity: 0 });
         deliveryTraversedPolylineRef.current.setLatLngs([]);
         deliveryFlowPolylineRef.current.setLatLngs([]);
-        deliveryCompletedPolylineRef.current.setLatLngs(scenario.restaurantToCustomerWaypoints);
+        deliveryCompletedPolylineRef.current.setLatLngs(
+          scenario.restaurantToCustomerWaypoints,
+        );
         deliveryCompletedPolylineRef.current.setStyle({
           opacity: 1,
-          color: '#10b981',
+          color: "#10b981",
           weight: 6,
         });
       } else {
@@ -661,9 +736,9 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
         deliveryCorridorGlowRef.current.setStyle({ opacity: 0 });
         deliveryCorridorBaseRef.current.setStyle({
           opacity: 0.45,
-          color: '#cbd5e1',
+          color: "#cbd5e1",
           weight: 3.5,
-          dashArray: '4, 8',
+          dashArray: "4, 8",
         });
         deliveryTraversedPolylineRef.current.setLatLngs([]);
         deliveryFlowPolylineRef.current.setLatLngs([]);
@@ -674,7 +749,11 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
 
   // 3. Smooth Camera Refocus when transitioning into 'Out for Delivery'
   useEffect(() => {
-    if (stage === 'pick' && prevStageRef.current !== 'pick' && mapInstanceRef.current) {
+    if (
+      stage === "pick" &&
+      prevStageRef.current !== "pick" &&
+      mapInstanceRef.current
+    ) {
       // Smoothly zoom and frame the active delivery route between restaurant and customer
       const bounds = L.latLngBounds(scenario.restaurantToCustomerWaypoints);
       mapInstanceRef.current.fitBounds(bounds, {
@@ -690,48 +769,48 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
   useEffect(() => {
     if (!customerMarkerRef.current) return;
 
-    const isOutForDelivery = stage === 'pick';
-    const isDelivered = stage === 'deliver';
+    const isOutForDelivery = stage === "pick";
+    const isDelivered = stage === "deliver";
 
     const customerIcon = L.divIcon({
-      className: 'custom-leaflet-customer-marker',
+      className: "custom-leaflet-customer-marker",
       html: `
         <div class="relative group cursor-pointer" style="transform: translate(-50%, -100%);">
           ${
             isOutForDelivery
               ? '<div class="absolute -inset-3 bg-rose-500/35 rounded-full animate-ping pointer-events-none"></div>'
               : isDelivered
-              ? '<div class="absolute -inset-2 bg-emerald-500/30 rounded-full animate-pulse pointer-events-none"></div>'
-              : ''
+                ? '<div class="absolute -inset-2 bg-emerald-500/30 rounded-full animate-pulse pointer-events-none"></div>'
+                : ""
           }
           <div class="flex items-center gap-1.5 px-2.5 py-1 bg-white border ${
             isOutForDelivery
-              ? 'border-rose-400 ring-2 ring-rose-200'
+              ? "border-rose-400 ring-2 ring-rose-200"
               : isDelivered
-              ? 'border-emerald-400 ring-2 ring-emerald-200'
-              : 'border-slate-300'
+                ? "border-emerald-400 ring-2 ring-emerald-200"
+                : "border-slate-300"
           } rounded-full shadow-md text-[11px] font-bold text-slate-800 whitespace-nowrap mb-1">
             <span class="w-2 h-2 rounded-full ${
               isOutForDelivery
-                ? 'bg-[#fe3c5b] animate-ping'
+                ? "bg-[#fe3c5b] animate-ping"
                 : isDelivered
-                ? 'bg-emerald-500'
-                : 'bg-slate-400'
+                  ? "bg-emerald-500"
+                  : "bg-slate-400"
             }"></span>
             <span>${
               isOutForDelivery
-                ? 'Target Doorstep • Out for Delivery'
+                ? "Target Doorstep • Out for Delivery"
                 : isDelivered
-                ? 'Order Delivered!'
-                : 'Delivery Doorstep'
+                  ? "Order Delivered!"
+                  : "Delivery Doorstep"
             }</span>
           </div>
           <div class="w-10 h-10 rounded-2xl ${
             isOutForDelivery
-              ? 'bg-[#fe3c5b] shadow-rose-500/40'
+              ? "bg-[#fe3c5b] shadow-rose-500/40"
               : isDelivered
-              ? 'bg-emerald-600 shadow-emerald-500/40'
-              : 'bg-slate-800'
+                ? "bg-emerald-600 shadow-emerald-500/40"
+                : "bg-slate-800"
           } text-white flex items-center justify-center shadow-lg border-2 border-white mx-auto transition-colors duration-300">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -750,20 +829,20 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
   useEffect(() => {
     if (!restaurantMarkerRef.current) return;
 
-    const isOutForDelivery = stage === 'pick' || stage === 'deliver';
+    const isOutForDelivery = stage === "pick" || stage === "deliver";
 
     const restaurantIcon = L.divIcon({
-      className: 'custom-leaflet-restaurant-marker',
+      className: "custom-leaflet-restaurant-marker",
       html: `
         <div class="relative group cursor-pointer" style="transform: translate(-50%, -100%);">
           ${
-            stage === 'confirm'
+            stage === "confirm"
               ? '<div class="absolute -inset-2 bg-amber-500/25 rounded-full animate-ping pointer-events-none"></div>'
-              : ''
+              : ""
           }
           <div class="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-amber-300 rounded-full shadow-md text-[11px] font-bold text-slate-800 whitespace-nowrap mb-1">
-            <span class="w-2 h-2 rounded-full ${isOutForDelivery ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
-            <span>${scenario.restaurant.name.split(' ')[0]} ${isOutForDelivery ? '(Dispatched)' : 'Kitchen'}</span>
+            <span class="w-2 h-2 rounded-full ${isOutForDelivery ? "bg-emerald-500" : "bg-amber-500"}"></span>
+            <span>${scenario.restaurant.name.split(" ")[0]} ${isOutForDelivery ? "(Dispatched)" : "Kitchen"}</span>
           </div>
           <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-lg border-2 border-white mx-auto">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -787,13 +866,16 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
     riderMarkerRef.current.setIcon(createRiderDivIcon());
 
     // Update bike SVG rotation inside marker element
-    const bikeRotator = document.getElementById('rider-bike-rotator');
+    const bikeRotator = document.getElementById("rider-bike-rotator");
     if (bikeRotator) {
       bikeRotator.style.transform = `rotate(${riderState.bearing}deg)`;
     }
 
     if (followRider) {
-      mapInstanceRef.current.panTo([riderState.lat, riderState.lng], { animate: true, duration: 0.4 });
+      mapInstanceRef.current.panTo([riderState.lat, riderState.lng], {
+        animate: true,
+        duration: 0.4,
+      });
     }
   }, [
     riderState.lat,
@@ -829,22 +911,25 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
     if (!mapInstanceRef.current || !tileLayerRef.current) return;
     mapInstanceRef.current.removeLayer(tileLayerRef.current);
 
-    if (currentTileLayer === 'streets') {
-      const osmTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-      }).addTo(mapInstanceRef.current);
+    if (currentTileLayer === "streets") {
+      const osmTiles = L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+          maxZoom: 19,
+        },
+      ).addTo(mapInstanceRef.current);
       tileLayerRef.current = osmTiles;
-      setCurrentTileLayer('osm');
+      setCurrentTileLayer("osm");
     } else {
       const voyagerTiles = L.tileLayer(
-        'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
         {
-          subdomains: 'abcd',
+          subdomains: "abcd",
           maxZoom: 19,
-        }
+        },
       ).addTo(mapInstanceRef.current);
       tileLayerRef.current = voyagerTiles;
-      setCurrentTileLayer('streets');
+      setCurrentTileLayer("streets");
     }
   };
 
@@ -854,10 +939,10 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
       <div ref={mapContainerRef} className="w-full h-full z-0" />
 
       {/* Atmospheric Weather Overlay Layers */}
-      {weather === 'rain' && (
+      {weather === "rain" && (
         <div className="absolute inset-0 simulation-rain-layer z-[2] pointer-events-none" />
       )}
-      {weather === 'storm' && (
+      {weather === "storm" && (
         <div className="absolute inset-0 simulation-storm-layer z-[2] pointer-events-none" />
       )}
 
@@ -876,45 +961,45 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
             <Navigation2 className="w-3.5 h-3.5 text-blue-400 rotate-45" />
             <span>Active Leg:</span>
             <span className="font-bold text-emerald-400">
-              {stage === 'order' || stage === 'confirm'
-                ? 'Standby / Kitchen Prep'
-                : stage === 'accept'
-                ? 'Rider → Kitchen'
-                : stage === 'pick'
-                ? 'Kitchen → Customer'
-                : 'Delivered at Doorstep'}
+              {stage === "order" || stage === "confirm"
+                ? "Standby / Kitchen Prep"
+                : stage === "accept"
+                  ? "Rider → Kitchen"
+                  : stage === "pick"
+                    ? "Kitchen → Customer"
+                    : "Delivered at Doorstep"}
             </span>
           </div>
 
           {/* Weather Status Badge on Map HUD */}
           <div
             className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 backdrop-blur-md rounded-xl shadow-sm text-xs font-semibold border ${
-              weather === 'clear'
-                ? 'bg-amber-500/15 text-amber-900 border-amber-300/80 bg-white/95'
-                : weather === 'rain'
-                ? 'bg-blue-600/90 text-white border-blue-400 animate-pulse'
-                : 'bg-purple-700/90 text-white border-purple-400 animate-pulse'
+              weather === "clear"
+                ? "bg-amber-500/15 text-amber-900 border-amber-300/80 bg-white/95"
+                : weather === "rain"
+                  ? "bg-blue-600/90 text-white border-blue-400 animate-pulse"
+                  : "bg-purple-700/90 text-white border-purple-400 animate-pulse"
             }`}
           >
-            {weather === 'clear' ? (
+            {weather === "clear" ? (
               <Sun className="w-3.5 h-3.5 text-amber-600" />
-            ) : weather === 'rain' ? (
+            ) : weather === "rain" ? (
               <CloudRain className="w-3.5 h-3.5 text-blue-200" />
             ) : (
               <CloudLightning className="w-3.5 h-3.5 text-purple-200" />
             )}
             <span>
-              {weather === 'clear'
-                ? 'Dry Roads • 100% Speed'
-                : weather === 'rain'
-                ? 'Monsoon Rain • -35% Speed'
-                : 'Severe Storm • -50% Speed'}
+              {weather === "clear"
+                ? "Dry Roads • 100% Speed"
+                : weather === "rain"
+                  ? "Monsoon Rain • -35% Speed"
+                  : "Severe Storm • -50% Speed"}
             </span>
           </div>
         </div>
 
         {/* Dynamic Estimated Arrival Time (ETA) Telemetry Display */}
-        {stage === 'pick' && (
+        {stage === "pick" && (
           <div className="pointer-events-auto flex flex-col sm:flex-row items-start sm:items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-950/95 backdrop-blur-md text-white shadow-2xl border border-rose-500/60 ring-2 ring-rose-500/20 text-xs font-bold">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-rose-500 to-[#fe3c5b] flex items-center justify-center shadow-md shadow-rose-500/30">
@@ -940,7 +1025,7 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
                 {remainingDistanceKm.toFixed(2)} km left
               </span>
               <span>{effectiveSpeedKmH} km/h</span>
-              {weather !== 'clear' && (
+              {weather !== "clear" && (
                 <span className="text-amber-300 font-semibold bg-amber-950/70 px-1.5 py-0.5 rounded border border-amber-500/40 text-[10px]">
                   +{weatherDelayMins}m rain delay
                 </span>
@@ -949,7 +1034,7 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
           </div>
         )}
 
-        {stage === 'deliver' && (
+        {stage === "deliver" && (
           <div className="pointer-events-auto flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-emerald-600 text-white shadow-xl text-xs font-bold border border-emerald-400">
             <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
             <span>ORDER DELIVERED TO DOORSTEP</span>
@@ -959,7 +1044,7 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
           </div>
         )}
 
-        {stage === 'accept' && (
+        {stage === "accept" && (
           <div className="pointer-events-auto hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-blue-600 text-white shadow-lg text-xs font-semibold border border-blue-400">
             <Navigation2 className="w-3.5 h-3.5 rotate-45" />
             <span>Courier Dispatch en route to Kitchen (~3 mins)</span>
@@ -969,7 +1054,7 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
           </div>
         )}
 
-        {(stage === 'order' || stage === 'confirm') && (
+        {(stage === "order" || stage === "confirm") && (
           <div className="pointer-events-auto hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900/90 text-white shadow-lg text-xs font-semibold border border-slate-700">
             <Clock className="w-3.5 h-3.5 text-amber-400" />
             <span>Kitchen Preparing Order</span>
@@ -1005,14 +1090,16 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
         </button>
         <button
           onClick={() => setFollowRider((prev) => !prev)}
-          title={followRider ? 'Disable Follow Rider' : 'Enable Follow Rider'}
+          title={followRider ? "Disable Follow Rider" : "Enable Follow Rider"}
           className={`w-8 h-8 rounded-lg shadow-sm border flex items-center justify-center transition-all active:scale-95 ${
             followRider
-              ? 'bg-blue-600 text-white border-blue-700 ring-2 ring-blue-300'
-              : 'bg-white/95 hover:bg-white text-slate-700 border-slate-200'
+              ? "bg-blue-600 text-white border-blue-700 ring-2 ring-blue-300"
+              : "bg-white/95 hover:bg-white text-slate-700 border-slate-200"
           }`}
         >
-          <RefreshCw className={`w-4 h-4 ${followRider ? 'animate-spin' : ''}`} />
+          <RefreshCw
+            className={`w-4 h-4 ${followRider ? "animate-spin" : ""}`}
+          />
         </button>
         <button
           onClick={handleToggleLayer}
@@ -1041,17 +1128,18 @@ export const OrderSimulationMap: React.FC<OrderSimulationMapProps> = ({
         </div>
 
         {/* Dynamic Delivery Path Indicator Status */}
-        {stage === 'pick' && (
+        {stage === "pick" && (
           <div className="pt-1 border-t border-slate-100 flex items-center justify-between gap-2 text-[10px] text-slate-600">
             <div className="flex items-center gap-1.5 font-bold text-rose-600">
               <span className="w-2 h-0.5 bg-[#fe3c5b] inline-block rounded"></span>
               <span>Dynamic Delivery Path ({progressPercent}% traversed)</span>
             </div>
-            <span className="font-mono text-slate-400">Total: {totalDeliveryKm.toFixed(2)} km</span>
+            <span className="font-mono text-slate-400">
+              Total: {totalDeliveryKm.toFixed(2)} km
+            </span>
           </div>
         )}
       </div>
     </div>
   );
 };
-

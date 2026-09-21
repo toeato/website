@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useInView } from 'motion/react';
+import React, { useEffect, useRef, useState } from "react";
+import { useInView } from "motion/react";
 
 interface DynamicCounterProps {
   value: number;
@@ -18,14 +18,14 @@ interface DynamicCounterProps {
 export const DynamicCounter: React.FC<DynamicCounterProps> = ({
   value,
   duration = 2.0,
-  prefix = '',
-  suffix = '',
+  prefix = "",
+  suffix = "",
   decimals = 0,
-  className = '',
+  className = "",
 }) => {
   const [displayValue, setDisplayValue] = useState(0);
   const elementRef = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(elementRef, { once: true, margin: '-40px' });
+  const isInView = useInView(elementRef, { once: true, margin: "-40px" });
 
   useEffect(() => {
     if (!isInView) return;
@@ -35,8 +35,11 @@ export const DynamicCounter: React.FC<DynamicCounterProps> = ({
 
     const step = (timestamp: number) => {
       if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / (duration * 1000), 1);
-      
+      const progress = Math.min(
+        (timestamp - startTimestamp) / (duration * 1000),
+        1,
+      );
+
       // Smooth ease-out quad curve
       const easedProgress = 1 - Math.pow(1 - progress, 3);
       const current = easedProgress * value;

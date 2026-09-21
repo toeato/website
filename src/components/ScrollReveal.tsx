@@ -1,39 +1,39 @@
-import React from 'react';
-import { motion, HTMLMotionProps } from 'motion/react';
+import React from "react";
+import { motion, HTMLMotionProps } from "motion/react";
 
-export interface ScrollRevealProps extends HTMLMotionProps<'div'> {
+export interface ScrollRevealProps extends HTMLMotionProps<"div"> {
   children: React.ReactNode;
-  direction?: 'up' | 'down' | 'left' | 'right' | 'none';
+  direction?: "up" | "down" | "left" | "right" | "none";
   delay?: number;
   duration?: number;
   distance?: number;
   scale?: boolean;
   className?: string;
-  viewportAmount?: number | 'some' | 'all';
+  viewportAmount?: number | "some" | "all";
 }
 
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
-  direction = 'up',
+  direction = "up",
   delay = 0,
   duration = 0.6,
   distance = 32,
   scale = false,
-  className = '',
+  className = "",
   viewportAmount = 0.12,
   ...props
 }) => {
   const getInitialPosition = () => {
     switch (direction) {
-      case 'up':
+      case "up":
         return { y: distance, x: 0 };
-      case 'down':
+      case "down":
         return { y: -distance, x: 0 };
-      case 'left':
+      case "left":
         return { x: distance, y: 0 };
-      case 'right':
+      case "right":
         return { x: -distance, y: 0 };
-      case 'none':
+      case "none":
       default:
         return { x: 0, y: 0 };
     }
@@ -56,7 +56,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     <motion.div
       initial={initial}
       whileInView={whileInView}
-      viewport={{ once: true, amount: viewportAmount, margin: '-40px' }}
+      viewport={{ once: true, amount: viewportAmount, margin: "-40px" }}
       transition={{
         duration,
         delay,
@@ -70,7 +70,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   );
 };
 
-export interface ScrollRevealStaggerProps extends HTMLMotionProps<'div'> {
+export interface ScrollRevealStaggerProps extends HTMLMotionProps<"div"> {
   children: React.ReactNode;
   className?: string;
   staggerDelay?: number;
@@ -78,7 +78,7 @@ export interface ScrollRevealStaggerProps extends HTMLMotionProps<'div'> {
 
 export const ScrollRevealStagger: React.FC<ScrollRevealStaggerProps> = ({
   children,
-  className = '',
+  className = "",
   staggerDelay = 0.12,
   ...props
 }) => {
@@ -98,7 +98,7 @@ export const ScrollRevealStagger: React.FC<ScrollRevealStaggerProps> = ({
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1, margin: '-30px' }}
+      viewport={{ once: true, amount: 0.1, margin: "-30px" }}
       className={className}
       {...props}
     >
@@ -111,7 +111,7 @@ export const ScrollRevealItem: React.FC<{
   children: React.ReactNode;
   className?: string;
   distance?: number;
-}> = ({ children, className = '', distance = 24 }) => {
+}> = ({ children, className = "", distance = 24 }) => {
   const itemVariants = {
     hidden: { opacity: 0, y: distance },
     visible: {

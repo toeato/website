@@ -1,18 +1,16 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import {
-  ArrowUpRight,
-  Phone,
-  Mail,
-  MapPin,
-} from 'lucide-react';
-import { TOEATO_INFO } from '../data/mockData';
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
+import { TOEATO_INFO } from "../data/mockData";
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-50 text-slate-600 pt-12 pb-8 border-t border-slate-200" id="main-footer">
+    <footer
+      className="bg-slate-50 text-slate-600 pt-12 pb-8 border-t border-slate-200"
+      id="main-footer"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Navigation & Links Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-200">
@@ -20,20 +18,29 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3 group">
               <div className="w-8 h-8 overflow-hidden rounded-xl bg-white shadow-xs ring-1 ring-slate-200 group-hover:scale-105 transition-transform shrink-0">
-                <img src="/logo.png" alt="Toeato" className="h-full w-full object-cover" />
+                <img
+                  src="/logo.png"
+                  alt="Toeato"
+                  className="h-full w-full object-cover"
+                />
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col items-start">
                 <span className="font-extrabold text-lg tracking-tight text-slate-900 font-display">
                   Toeato
                 </span>
-                <span className="text-[11px] font-semibold text-[#fe3c5b] bg-[#fe3c5b]/10 border border-[#fe3c5b]/20 px-2 py-0.5 rounded-full">
-                  To Eat, Order Us
+                <span
+                  className="text-[10px] font-semibold"
+                  style={{ lineHeight: 1 }}
+                >
+                  TO EAT, ORDER US
                 </span>
               </div>
             </Link>
 
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-              Nepal’s modern food delivery and restaurant management platform. <em>To Eat, Order Us</em> — empowering local eateries, couriers, and diners.
+              Nepal’s modern food delivery and restaurant management platform.{" "}
+              <em>To Eat, Order Us</em> — empowering local eateries, couriers,
+              and diners.
             </p>
 
             <div className="space-y-1.5 text-xs text-slate-500 pt-1">
@@ -43,13 +50,19 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#fe3c5b] shrink-0" />
-                <a href={`mailto:${TOEATO_INFO.email}`} className="hover:text-slate-900 transition-colors">
+                <a
+                  href={`mailto:${TOEATO_INFO.email}`}
+                  className="hover:text-slate-900 transition-colors"
+                >
                   {TOEATO_INFO.email}
                 </a>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#fe3c5b] shrink-0" />
-                <a href={`tel:${TOEATO_INFO.phone}`} className="hover:text-slate-900 transition-colors">
+                <a
+                  href={`tel:${TOEATO_INFO.phone}`}
+                  className="hover:text-slate-900 transition-colors"
+                >
                   {TOEATO_INFO.phone}
                 </a>
               </div>
@@ -63,22 +76,34 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
-                <Link to="/product" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/product"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Product Overview
                 </Link>
               </li>
               <li>
-                <Link to="/solutions" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/solutions"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Solutions & Audiences
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/about"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   About Toeato
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/contact"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Contact Support
                 </Link>
               </li>
@@ -92,30 +117,27 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
-                <Link to="/register?role=restaurant" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/register?role=restaurant"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Restaurant Onboarding
                 </Link>
               </li>
               <li>
-                <Link to="/register?role=rider" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/register?role=rider"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Rider Partner Signup
                 </Link>
               </li>
               <li>
-                <a
-                  href={TOEATO_INFO.dashboard}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-slate-900 transition-colors"
-                >
-                  <span>Operations Console</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-400" />
-                </a>
-              </li>
-              <li>
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-slate-700 font-medium">Customer (App & Web)</span>
+                    <span className="text-slate-700 font-medium">
+                      Customer (App & Web)
+                    </span>
                     <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200">
                       ★ 4.5+ (500+)
                     </span>
@@ -132,7 +154,7 @@ export const Footer: React.FC = () => {
                     </a>
                     <span className="text-slate-300">•</span>
                     <a
-                      href={TOEATO_INFO.googlePlay}
+                      href={TOEATO_INFO.apps.userAndroid}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-0.5 hover:text-slate-900 transition-colors"
@@ -142,7 +164,7 @@ export const Footer: React.FC = () => {
                     </a>
                     <span className="text-slate-300">•</span>
                     <a
-                      href={TOEATO_INFO.appStore}
+                      href={TOEATO_INFO.apps.userIOS}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-0.5 hover:text-slate-900 transition-colors"
@@ -185,7 +207,10 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <Link to="/about" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/about"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Data Safety & Security
                 </Link>
               </li>
@@ -196,12 +221,17 @@ export const Footer: React.FC = () => {
         {/* Bottom bar with dynamic copyright year */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p id="footer-copyright-notice">
-            © {currentYear} Toeato Pvt. Ltd. All rights reserved. Birgunj, Nepal.
+            © {currentYear} Toeato Pvt. Ltd. All rights reserved. Birgunj,
+            Nepal.
           </p>
           <div className="flex items-center gap-2 text-slate-400 text-[11px]">
-            <span>Customer App available for <strong>Android & iOS</strong></span>
+            <span>
+              Customer App available for <strong>Android & iOS</strong>
+            </span>
             <span>•</span>
-            <span>Rated <strong>4.5+ ★ (500+ Reviews)</strong></span>
+            <span>
+              Rated <strong>4.5+ ★ (500+ Reviews)</strong>
+            </span>
             <span>•</span>
             <span>Engineered in Nepal</span>
           </div>
@@ -210,4 +240,3 @@ export const Footer: React.FC = () => {
     </footer>
   );
 };
-

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { motion } from 'motion/react';
+import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { motion } from "motion/react";
 import {
   Mail,
   Phone,
@@ -9,28 +9,28 @@ import {
   CheckCircle2,
   ArrowUpRight,
   ShieldCheck,
-  MessageSquare
-} from 'lucide-react';
-import { ScrollReveal } from '../components/ScrollReveal';
-import { TOEATO_INFO } from '../data/mockData';
+  MessageSquare,
+} from "lucide-react";
+import { ScrollReveal } from "../components/ScrollReveal";
+import { TOEATO_INFO } from "../data/mockData";
 
 export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const initialRole = searchParams.get('role');
+  const initialRole = searchParams.get("role");
   const defaultSubject =
-    initialRole === 'restaurant'
-      ? 'Restaurant Partnership'
-      : initialRole === 'delivery'
-      ? 'Courier / Rider Inquiry'
-      : 'General Inquiry';
+    initialRole === "restaurant"
+      ? "Restaurant Partnership"
+      : initialRole === "delivery"
+        ? "Courier / Rider Inquiry"
+        : "General Inquiry";
 
   const [subject, setSubject] = useState(defaultSubject);
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [city, setCity] = useState('Birgunj');
-  const [organization, setOrganization] = useState('');
-  const [message, setMessage] = useState('');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("Birgunj");
+  const [organization, setOrganization] = useState("");
+  const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -38,9 +38,9 @@ export const ContactPage: React.FC = () => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         signal: AbortSignal.timeout(3000),
         body: JSON.stringify({
           name,
@@ -63,7 +63,6 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="pt-24 pb-20 bg-slate-50 min-h-screen" id="contact-page">
-      
       {/* Header */}
       <ScrollReveal direction="up" distance={30}>
         <section className="py-16 md:py-20 bg-white border-b border-slate-100 text-center">
@@ -75,7 +74,9 @@ export const ContactPage: React.FC = () => {
               Let's grow together on Toeato.
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              Whether you are expanding your restaurant's delivery sales, seeking flexible courier earnings, or integrating our POS API—we are here to support you.
+              Whether you are expanding your restaurant's delivery sales,
+              seeking flexible courier earnings, or integrating our POS API—we
+              are here to support you.
             </p>
           </div>
         </section>
@@ -84,14 +85,17 @@ export const ContactPage: React.FC = () => {
       {/* Main Content Grid */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
           {/* Left Column: Direct Company Details */}
           <div className="lg:col-span-5 space-y-6">
             <ScrollReveal direction="up" distance={35}>
               <div className="p-6 sm:p-8 rounded-3xl bg-white text-slate-800 border border-slate-200/90 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold font-display text-slate-900">Toeato Headquarters</h3>
-                  <p className="text-xs text-slate-500 mt-1">Toeato Pvt. Ltd. (Registered in Nepal)</p>
+                  <h3 className="text-xl font-bold font-display text-slate-900">
+                    Toeato Headquarters
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Toeato Pvt. Ltd. (Registered in Nepal)
+                  </p>
                 </div>
 
                 <div className="space-y-4 text-sm text-slate-600">
@@ -100,7 +104,9 @@ export const ContactPage: React.FC = () => {
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div>
-                      <strong className="block text-slate-900 text-xs uppercase tracking-wider font-mono">Location</strong>
+                      <strong className="block text-slate-900 text-xs uppercase tracking-wider font-mono">
+                        Location
+                      </strong>
                       <span>{TOEATO_INFO.headquarters}</span>
                     </div>
                   </div>
@@ -110,8 +116,13 @@ export const ContactPage: React.FC = () => {
                       <Mail className="w-4 h-4" />
                     </div>
                     <div>
-                      <strong className="block text-slate-900 text-xs uppercase tracking-wider font-mono">Official Email</strong>
-                      <a href={`mailto:${TOEATO_INFO.email}`} className="hover:text-slate-900 text-slate-600 transition-colors">
+                      <strong className="block text-slate-900 text-xs uppercase tracking-wider font-mono">
+                        Official Email
+                      </strong>
+                      <a
+                        href={`mailto:${TOEATO_INFO.email}`}
+                        className="hover:text-slate-900 text-slate-600 transition-colors"
+                      >
                         {TOEATO_INFO.email}
                       </a>
                     </div>
@@ -122,8 +133,13 @@ export const ContactPage: React.FC = () => {
                       <Phone className="w-4 h-4" />
                     </div>
                     <div>
-                      <strong className="block text-slate-900 text-xs uppercase tracking-wider font-mono">Support Hotline</strong>
-                      <a href={`tel:${TOEATO_INFO.phone}`} className="hover:text-slate-900 text-slate-600 transition-colors">
+                      <strong className="block text-slate-900 text-xs uppercase tracking-wider font-mono">
+                        Support Hotline
+                      </strong>
+                      <a
+                        href={`tel:${TOEATO_INFO.phone}`}
+                        className="hover:text-slate-900 text-slate-600 transition-colors"
+                      >
                         {TOEATO_INFO.phone}
                       </a>
                     </div>
@@ -132,27 +148,10 @@ export const ContactPage: React.FC = () => {
 
                 <div className="pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  <span>Responses typically provided within 24 business hours.</span>
+                  <span>
+                    Responses typically provided within 24 business hours.
+                  </span>
                 </div>
-              </div>
-            </ScrollReveal>
-
-            {/* Operations & Merchant Support quick jump */}
-            <ScrollReveal direction="up" distance={35} delay={0.1}>
-              <div className="p-5 rounded-2xl bg-white border border-slate-200/80 space-y-2">
-                <h4 className="text-sm font-bold text-slate-900">Merchant & Rider Support</h4>
-                <p className="text-xs text-slate-600">
-                  Already registered? Manage menu catalogs, active orders, and weekly settlements through the operations dashboard.
-                </p>
-                <a
-                  href={TOEATO_INFO.dashboard}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#fe3c5b] hover:underline pt-1"
-                >
-                  <span>Launch Operations Dashboard</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
               </div>
             </ScrollReveal>
           </div>
@@ -161,15 +160,17 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-7">
             <ScrollReveal direction="up" distance={35} delay={0.05}>
               <div className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200/80 shadow-sm space-y-6">
-                
                 {/* Form Header */}
                 <div className="border-b border-slate-100 pb-4">
                   <div className="flex items-center gap-2 mb-1">
                     <MessageSquare className="w-4 h-4 text-[#fe3c5b]" />
-                    <h3 className="text-xl font-bold font-display text-slate-900">Send an Inquiry</h3>
+                    <h3 className="text-xl font-bold font-display text-slate-900">
+                      Send an Inquiry
+                    </h3>
                   </div>
                   <p className="text-xs text-slate-500">
-                    Have a question, feedback, or business proposal? Complete the form below and our team will get in touch with you.
+                    Have a question, feedback, or business proposal? Complete
+                    the form below and our team will get in touch with you.
                   </p>
                 </div>
 
@@ -182,9 +183,18 @@ export const ContactPage: React.FC = () => {
                     <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-bold text-emerald-900">Inquiry Received Successfully</h3>
+                    <h3 className="text-lg font-bold text-emerald-900">
+                      Inquiry Received Successfully
+                    </h3>
                     <p className="text-xs text-emerald-700 max-w-md mx-auto leading-relaxed">
-                      Thank you, <strong className="font-semibold">{name || 'there'}</strong>. Our team in Birgunj has received your inquiry regarding <strong className="font-semibold">{subject}</strong> and will reach out to you at {email || phone} within 24 business hours.
+                      Thank you,{" "}
+                      <strong className="font-semibold">
+                        {name || "there"}
+                      </strong>
+                      . Our team in Birgunj has received your inquiry regarding{" "}
+                      <strong className="font-semibold">{subject}</strong> and
+                      will reach out to you at {email || phone} within 24
+                      business hours.
                     </p>
                     <button
                       onClick={() => setIsSubmitted(false)}
@@ -249,8 +259,12 @@ export const ContactPage: React.FC = () => {
                           onChange={(e) => setCity(e.target.value)}
                           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] bg-white"
                         >
-                          <option value="Birgunj">Birgunj (Madhesh Province)</option>
-                          <option value="Kalaiya">Kalaiya (Bara, Madhesh Province)</option>
+                          <option value="Birgunj">
+                            Birgunj (Madhesh Province)
+                          </option>
+                          <option value="Kalaiya">
+                            Kalaiya (Bara, Madhesh Province)
+                          </option>
                           <option value="Kathmandu">Kathmandu Valley</option>
                           <option value="Pokhara">Pokhara (Gandaki)</option>
                           <option value="Other">Other Region in Nepal</option>
@@ -268,10 +282,18 @@ export const ContactPage: React.FC = () => {
                           onChange={(e) => setSubject(e.target.value)}
                           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] bg-white"
                         >
-                          <option value="General Inquiry">General Inquiry</option>
-                          <option value="Restaurant Partnership">Restaurant Partnership</option>
-                          <option value="Courier / Rider Inquiry">Courier / Rider Inquiry</option>
-                          <option value="Customer Support & Feedback">Customer Support & Feedback</option>
+                          <option value="General Inquiry">
+                            General Inquiry
+                          </option>
+                          <option value="Restaurant Partnership">
+                            Restaurant Partnership
+                          </option>
+                          <option value="Courier / Rider Inquiry">
+                            Courier / Rider Inquiry
+                          </option>
+                          <option value="Customer Support & Feedback">
+                            Customer Support & Feedback
+                          </option>
                           <option value="Press & Media">Press & Media</option>
                           <option value="Other">Other</option>
                         </select>
@@ -279,7 +301,10 @@ export const ContactPage: React.FC = () => {
 
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 mb-1">
-                          Organization / Business Name <span className="text-slate-400 font-normal">(Optional)</span>
+                          Organization / Business Name{" "}
+                          <span className="text-slate-400 font-normal">
+                            (Optional)
+                          </span>
                         </label>
                         <input
                           type="text"
@@ -327,10 +352,8 @@ export const ContactPage: React.FC = () => {
               </div>
             </ScrollReveal>
           </div>
-
         </div>
       </div>
-
     </div>
   );
 };

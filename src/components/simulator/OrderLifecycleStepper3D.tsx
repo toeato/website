@@ -1,5 +1,5 @@
-import React from 'react';
-import { OrderStage } from '../../data/orderSimulatorData';
+import React from "react";
+import { OrderStage } from "../../data/orderSimulatorData";
 import {
   Clock,
   ChefHat,
@@ -10,10 +10,9 @@ import {
   Sun,
   CloudLightning,
   ChevronRight,
-  ShieldAlert,
-} from 'lucide-react';
+} from "lucide-react";
 
-export type WeatherCondition = 'clear' | 'rain' | 'storm';
+export type WeatherCondition = "clear" | "rain" | "storm";
 
 interface OrderLifecycleStepper3DProps {
   currentStage: OrderStage;
@@ -25,7 +24,7 @@ interface OrderLifecycleStepper3DProps {
 }
 
 interface LifecycleStepDef {
-  id: 'pending' | 'preparing' | 'out_for_delivery' | 'delivered';
+  id: "pending" | "preparing" | "out_for_delivery" | "delivered";
   targetStage: OrderStage;
   label: string;
   subLabel: string;
@@ -36,44 +35,46 @@ interface LifecycleStepDef {
 
 const LIFECYCLE_STEPS: LifecycleStepDef[] = [
   {
-    id: 'pending',
-    targetStage: 'order',
-    label: 'Pending',
-    subLabel: 'Order Placed & Queued',
+    id: "pending",
+    targetStage: "order",
+    label: "Pending",
+    subLabel: "Order Placed & Queued",
     icon: Clock,
-    accentColor: '#fe3c5b',
-    stageKeys: ['order'],
+    accentColor: "#fe3c5b",
+    stageKeys: ["order"],
   },
   {
-    id: 'preparing',
-    targetStage: 'confirm',
-    label: 'Preparing',
-    subLabel: 'Live Kitchen KOT Cooking',
+    id: "preparing",
+    targetStage: "confirm",
+    label: "Preparing",
+    subLabel: "Live Kitchen KOT Cooking",
     icon: ChefHat,
-    accentColor: '#f59e0b',
-    stageKeys: ['confirm'],
+    accentColor: "#f59e0b",
+    stageKeys: ["confirm"],
   },
   {
-    id: 'out_for_delivery',
-    targetStage: 'pick',
-    label: 'Out for Delivery',
-    subLabel: 'Courier In Transit (GPS)',
+    id: "out_for_delivery",
+    targetStage: "pick",
+    label: "Out for Delivery",
+    subLabel: "Courier In Transit (GPS)",
     icon: Bike,
-    accentColor: '#0284c7',
-    stageKeys: ['accept', 'pick'],
+    accentColor: "#0284c7",
+    stageKeys: ["accept", "pick"],
   },
   {
-    id: 'delivered',
-    targetStage: 'deliver',
-    label: 'Delivered',
-    subLabel: 'Doorstep Handover',
+    id: "delivered",
+    targetStage: "deliver",
+    label: "Delivered",
+    subLabel: "Doorstep Handover",
     icon: CheckCircle2,
-    accentColor: '#10b981',
-    stageKeys: ['deliver'],
+    accentColor: "#10b981",
+    stageKeys: ["deliver"],
   },
 ];
 
-export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = ({
+export const OrderLifecycleStepper3D: React.FC<
+  OrderLifecycleStepper3DProps
+> = ({
   currentStage,
   onStageSelect,
   riderProgress,
@@ -83,42 +84,48 @@ export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = (
 }) => {
   // Map current technical stage to 4-step lifecycle index (0..3)
   const getStepStatus = (step: LifecycleStepDef, index: number) => {
-    const stageOrder: OrderStage[] = ['order', 'confirm', 'accept', 'pick', 'deliver'];
+    const stageOrder: OrderStage[] = [
+      "order",
+      "confirm",
+      "accept",
+      "pick",
+      "deliver",
+    ];
     const currentIdx = stageOrder.indexOf(currentStage);
 
-    if (step.id === 'pending') {
-      if (currentStage === 'order') return 'active';
-      return 'completed';
+    if (step.id === "pending") {
+      if (currentStage === "order") return "active";
+      return "completed";
     }
-    if (step.id === 'preparing') {
-      if (currentStage === 'confirm') return 'active';
-      if (currentIdx > stageOrder.indexOf('confirm')) return 'completed';
-      return 'upcoming';
+    if (step.id === "preparing") {
+      if (currentStage === "confirm") return "active";
+      if (currentIdx > stageOrder.indexOf("confirm")) return "completed";
+      return "upcoming";
     }
-    if (step.id === 'out_for_delivery') {
-      if (currentStage === 'accept' || currentStage === 'pick') return 'active';
-      if (currentIdx > stageOrder.indexOf('pick')) return 'completed';
-      return 'upcoming';
+    if (step.id === "out_for_delivery") {
+      if (currentStage === "accept" || currentStage === "pick") return "active";
+      if (currentIdx > stageOrder.indexOf("pick")) return "completed";
+      return "upcoming";
     }
-    if (step.id === 'delivered') {
-      if (currentStage === 'deliver') return 'active';
-      return 'upcoming';
+    if (step.id === "delivered") {
+      if (currentStage === "deliver") return "active";
+      return "upcoming";
     }
-    return 'upcoming';
+    return "upcoming";
   };
 
   // Overall lifecycle percentage (0 to 100)
   const getOverallProgress = () => {
     switch (currentStage) {
-      case 'order':
+      case "order":
         return 12;
-      case 'confirm':
+      case "confirm":
         return 38;
-      case 'accept':
+      case "accept":
         return 58;
-      case 'pick':
+      case "pick":
         return 65 + riderProgress * 30; // 65% to 95%
-      case 'deliver':
+      case "deliver":
         return 100;
       default:
         return 0;
@@ -161,26 +168,26 @@ export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = (
           {/* Weather Status Chip */}
           <div
             className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border transition-all ${
-              weather === 'clear'
-                ? 'bg-amber-50 text-amber-800 border-amber-200'
-                : weather === 'rain'
-                ? 'bg-blue-50 text-blue-800 border-blue-300 ring-2 ring-blue-100 animate-pulse'
-                : 'bg-purple-50 text-purple-800 border-purple-300 ring-2 ring-purple-100 animate-pulse'
+              weather === "clear"
+                ? "bg-amber-50 text-amber-800 border-amber-200"
+                : weather === "rain"
+                  ? "bg-blue-50 text-blue-800 border-blue-300 ring-2 ring-blue-100 animate-pulse"
+                  : "bg-purple-50 text-purple-800 border-purple-300 ring-2 ring-purple-100 animate-pulse"
             }`}
           >
-            {weather === 'clear' ? (
+            {weather === "clear" ? (
               <Sun className="w-3.5 h-3.5 text-amber-500" />
-            ) : weather === 'rain' ? (
+            ) : weather === "rain" ? (
               <CloudRain className="w-3.5 h-3.5 text-blue-600" />
             ) : (
               <CloudLightning className="w-3.5 h-3.5 text-purple-600" />
             )}
             <span className="font-bold">
-              {weather === 'clear'
-                ? 'Clear (Dry Roads • 1.0x)'
-                : weather === 'rain'
-                ? 'Rain (-35% Speed • +4m)'
-                : 'Storm (-50% Speed • +8m)'}
+              {weather === "clear"
+                ? "Clear (Dry Roads • 1.0x)"
+                : weather === "rain"
+                  ? "Rain (-35% Speed • +4m)"
+                  : "Storm (-50% Speed • +8m)"}
             </span>
           </div>
 
@@ -189,13 +196,13 @@ export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = (
             <Clock className="w-3.5 h-3.5 text-rose-400" />
             <span>ETA:</span>
             <span className="font-bold text-emerald-400">
-              {currentStage === 'deliver'
-                ? 'Arrived'
-                : currentStage === 'pick'
-                ? `${etaMins} mins (~${remainingKm.toFixed(2)} km)`
-                : currentStage === 'accept'
-                ? `${etaMins + 4} mins`
-                : '18–25 mins'}
+              {currentStage === "deliver"
+                ? "Arrived"
+                : currentStage === "pick"
+                  ? `${etaMins} mins (~${remainingKm.toFixed(2)} km)`
+                  : currentStage === "accept"
+                    ? `${etaMins + 4} mins`
+                    : "18–25 mins"}
             </span>
           </div>
         </div>
@@ -219,8 +226,8 @@ export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = (
           <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {LIFECYCLE_STEPS.map((step, idx) => {
               const status = getStepStatus(step, idx);
-              const isActive = status === 'active';
-              const isCompleted = status === 'completed';
+              const isActive = status === "active";
+              const isCompleted = status === "completed";
               const IconComp = step.icon;
 
               return (
@@ -229,10 +236,10 @@ export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = (
                   onClick={() => onStageSelect(step.targetStage)}
                   className={`relative flex flex-col p-3.5 sm:p-4 rounded-2xl text-left transition-all duration-300 group cursor-pointer stepper-3d-node ${
                     isActive
-                      ? 'bg-white border-2 border-rose-500 stepper-3d-active ring-4 ring-rose-500/15'
+                      ? "bg-white border-2 border-rose-500 stepper-3d-active ring-4 ring-rose-500/15"
                       : isCompleted
-                      ? 'bg-emerald-50/70 border border-emerald-300 stepper-3d-past hover:bg-emerald-50'
-                      : 'bg-slate-50/80 border border-slate-200/80 hover:bg-white hover:border-slate-300'
+                        ? "bg-emerald-50/70 border border-emerald-300 stepper-3d-past hover:bg-emerald-50"
+                        : "bg-slate-50/80 border border-slate-200/80 hover:bg-white hover:border-slate-300"
                   }`}
                   id={`stepper-3d-step-${step.id}`}
                   title={`Jump to ${step.label} stage and play animations`}
@@ -243,10 +250,10 @@ export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = (
                     <div
                       className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center transition-all duration-300 ${
                         isActive
-                          ? 'bg-gradient-to-br from-rose-500 to-rose-600 text-white shadow-lg shadow-rose-500/30 scale-105'
+                          ? "bg-gradient-to-br from-rose-500 to-rose-600 text-white shadow-lg shadow-rose-500/30 scale-105"
                           : isCompleted
-                          ? 'bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-md shadow-emerald-500/20'
-                          : 'bg-white border border-slate-200 text-slate-400 group-hover:text-slate-600 shadow-xs'
+                            ? "bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-md shadow-emerald-500/20"
+                            : "bg-white border border-slate-200 text-slate-400 group-hover:text-slate-600 shadow-xs"
                       }`}
                     >
                       {/* Active Radar Beacon Ring */}
@@ -269,13 +276,17 @@ export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = (
                       <span
                         className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mt-0.5 ${
                           isActive
-                            ? 'bg-rose-500 text-white'
+                            ? "bg-rose-500 text-white"
                             : isCompleted
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-slate-200/80 text-slate-600'
+                              ? "bg-emerald-100 text-emerald-800"
+                              : "bg-slate-200/80 text-slate-600"
                         }`}
                       >
-                        {isActive ? 'Active' : isCompleted ? 'Passed' : 'Upcoming'}
+                        {isActive
+                          ? "Active"
+                          : isCompleted
+                            ? "Passed"
+                            : "Upcoming"}
                       </span>
                     </div>
                   </div>
@@ -285,10 +296,10 @@ export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = (
                     <h4
                       className={`font-bold text-xs sm:text-sm transition-colors flex items-center gap-1 ${
                         isActive
-                          ? 'text-rose-600 font-display'
+                          ? "text-rose-600 font-display"
                           : isCompleted
-                          ? 'text-slate-800 font-display'
-                          : 'text-slate-500 group-hover:text-slate-700'
+                            ? "text-slate-800 font-display"
+                            : "text-slate-500 group-hover:text-slate-700"
                       }`}
                     >
                       <span>{step.label}</span>
@@ -301,19 +312,19 @@ export const OrderLifecycleStepper3D: React.FC<OrderLifecycleStepper3DProps> = (
 
                   {/* Dynamic Step Detail Footer */}
                   <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px]">
-                    {step.id === 'out_for_delivery' && isActive ? (
+                    {step.id === "out_for_delivery" && isActive ? (
                       <span className="font-mono font-bold text-rose-600">
                         {Math.round(riderProgress * 100)}% route done
                       </span>
                     ) : (
                       <span className="font-mono text-slate-400">
-                        {step.id === 'pending'
-                          ? 'Received'
-                          : step.id === 'preparing'
-                          ? 'Kitchen Prep'
-                          : step.id === 'out_for_delivery'
-                          ? 'In Transit'
-                          : 'Completed'}
+                        {step.id === "pending"
+                          ? "Received"
+                          : step.id === "preparing"
+                            ? "Kitchen Prep"
+                            : step.id === "out_for_delivery"
+                              ? "In Transit"
+                              : "Completed"}
                       </span>
                     )}
                     <span className="text-slate-400 font-medium group-hover:text-slate-700 transition-colors">

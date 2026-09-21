@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useRef, useState } from "react";
+import { motion } from "motion/react";
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -10,7 +10,7 @@ interface MagneticButtonProps {
   rel?: string;
   id?: string;
   strength?: number; // Distance multiplier (default 0.3)
-  as?: 'button' | 'a' | 'div';
+  as?: "button" | "a" | "div";
 }
 
 /**
@@ -21,14 +21,14 @@ interface MagneticButtonProps {
  */
 export const MagneticButton: React.FC<MagneticButtonProps> = ({
   children,
-  className = '',
+  className = "",
   onClick,
   href,
   target,
   rel,
   id,
   strength = 0.28,
-  as = 'button',
+  as = "button",
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -50,7 +50,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   };
 
   const springConfig = {
-    type: 'spring' as const,
+    type: "spring" as const,
     stiffness: 150,
     damping: 14,
     mass: 0.12,
@@ -90,7 +90,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     );
   }
 
-  if (as === 'div') {
+  if (as === "div") {
     return (
       <motion.div
         ref={ref}
@@ -116,12 +116,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       transition={springConfig}
       className="inline-block"
     >
-      <button
-        type="button"
-        id={id}
-        onClick={onClick}
-        className={className}
-      >
+      <button type="button" id={id} onClick={onClick} className={className}>
         {content}
       </button>
     </motion.div>

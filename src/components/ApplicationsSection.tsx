@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useState } from "react";
+import { motion } from "motion/react";
 import {
   Smartphone,
   Store,
@@ -7,23 +7,24 @@ import {
   Apple,
   ArrowUpRight,
   ExternalLink,
-  ShieldCheck,
   CheckCircle2,
-  Download,
   Layers,
-  Sparkles,
-  Globe
-} from 'lucide-react';
-import { MagneticButton } from './MagneticButton';
-import { TOEATO_INFO } from '../data/mockData';
+  Globe,
+} from "lucide-react";
+import { MagneticButton } from "./MagneticButton";
+import { TOEATO_INFO } from "../data/mockData";
 
 export const ApplicationsSection: React.FC = () => {
-  const [selectedRole, setSelectedRole] = useState<'customer' | 'restaurant' | 'delivery'>('customer');
+  const [selectedRole, setSelectedRole] = useState<
+    "customer" | "restaurant" | "delivery"
+  >("customer");
 
   return (
-    <section className="py-20 md:py-28 bg-slate-50 border-t border-slate-200/80 relative" id="applications">
+    <section
+      className="py-20 md:py-28 bg-slate-50 border-t border-slate-200/80 relative"
+      id="applications"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 text-[#FE3C5B] text-xs font-bold uppercase tracking-wider mb-4 border border-rose-500/20">
@@ -34,21 +35,21 @@ export const ApplicationsSection: React.FC = () => {
             Toeato Applications
           </h2>
           <p className="mt-4 text-base text-slate-600 leading-relaxed">
-            Engineered specifically for each stakeholder. Select your role below to download the native application or launch the web terminal.
+            Engineered specifically for each stakeholder. Select your role below
+            to download the native application or launch the web terminal.
           </p>
         </div>
 
         {/* Interactive Application Container */}
         <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/90 overflow-hidden">
-          
           {/* Role Navigation Bar */}
           <div className="grid grid-cols-3 border-b border-slate-200 bg-slate-50/70 p-2 gap-2">
             <button
-              onClick={() => setSelectedRole('customer')}
+              onClick={() => setSelectedRole("customer")}
               className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-2 ${
-                selectedRole === 'customer'
-                  ? 'bg-white text-[#FE3C5B] shadow-sm ring-1 ring-slate-200'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                selectedRole === "customer"
+                  ? "bg-white text-[#FE3C5B] shadow-sm ring-1 ring-slate-200"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
               }`}
               id="app-role-customer-tab"
             >
@@ -60,11 +61,11 @@ export const ApplicationsSection: React.FC = () => {
             </button>
 
             <button
-              onClick={() => setSelectedRole('restaurant')}
+              onClick={() => setSelectedRole("restaurant")}
               className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-2 ${
-                selectedRole === 'restaurant'
-                  ? 'bg-white text-amber-700 shadow-sm ring-1 ring-slate-200'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                selectedRole === "restaurant"
+                  ? "bg-white text-amber-700 shadow-sm ring-1 ring-slate-200"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
               }`}
               id="app-role-restaurant-tab"
             >
@@ -76,11 +77,11 @@ export const ApplicationsSection: React.FC = () => {
             </button>
 
             <button
-              onClick={() => setSelectedRole('delivery')}
+              onClick={() => setSelectedRole("delivery")}
               className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-2 ${
-                selectedRole === 'delivery'
-                  ? 'bg-white text-emerald-700 shadow-sm ring-1 ring-slate-200'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                selectedRole === "delivery"
+                  ? "bg-white text-emerald-700 shadow-sm ring-1 ring-slate-200"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
               }`}
               id="app-role-delivery-tab"
             >
@@ -94,7 +95,7 @@ export const ApplicationsSection: React.FC = () => {
 
           {/* Active Role Content */}
           <div className="p-6 sm:p-10">
-            {selectedRole === 'customer' && (
+            {selectedRole === "customer" && (
               <motion.div
                 key="customer"
                 initial={{ opacity: 0, y: 10 }}
@@ -112,7 +113,9 @@ export const ApplicationsSection: React.FC = () => {
                         Toeato for Customers & Diners
                       </h3>
                       <p className="text-xs text-slate-600">
-                        Available on <strong>Android, iOS & Web (app.toeato.com)</strong> across Nepal
+                        Available on{" "}
+                        <strong>Android, iOS & Web (app.toeato.com)</strong>{" "}
+                        across Nepal
                       </p>
                     </div>
                   </div>
@@ -134,41 +137,68 @@ export const ApplicationsSection: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
                   <div className="space-y-2.5">
-                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">Features & Capabilities:</p>
+                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">
+                      Features & Capabilities:
+                    </p>
                     <ul className="space-y-2 text-xs">
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                        <span>High-accuracy courier GPS telemetry with second-by-second live ETA.</span>
+                        <span>
+                          High-accuracy courier GPS telemetry with
+                          second-by-second live ETA.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                        <span>Bilingual interface with full support for Nepali and English languages.</span>
+                        <span>
+                          Bilingual interface with full support for Nepali and
+                          English languages.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                        <span>Filter strictly for 100% Pure Veg (Shuddha Shakahari) and Halal kitchens.</span>
+                        <span>
+                          Filter strictly for 100% Pure Veg (Shuddha Shakahari)
+                          and Halal kitchens.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                        <span><strong>Web Ordering Portal</strong>: Instant ordering on desktop and mobile browsers at <strong>app.toeato.com</strong> with zero app download required.</span>
+                        <span>
+                          <strong>Web Ordering Portal</strong>: Instant ordering
+                          on desktop and mobile browsers at{" "}
+                          <strong>app.toeato.com</strong> with zero app download
+                          required.
+                        </span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="space-y-2.5">
-                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">Payment & Ordering:</p>
+                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">
+                      Payment & Ordering:
+                    </p>
                     <ul className="space-y-2 text-xs">
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                        <span>Cash on Delivery (COD), eSewa, Khalti, ConnectIPS, and Fonepay.</span>
+                        <span>
+                          Cash on Delivery (COD), eSewa, Khalti, ConnectIPS, and
+                          Fonepay.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                        <span>Optimized for rapid performance on 3G, 4G, and broadband WiFi networks.</span>
+                        <span>
+                          Optimized for rapid performance on 3G, 4G, and
+                          broadband WiFi networks.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                        <span>Reorder favorite meals with one tap and save customized delivery addresses.</span>
+                        <span>
+                          Reorder favorite meals with one tap and save
+                          customized delivery addresses.
+                        </span>
                       </li>
                     </ul>
                   </div>
@@ -189,7 +219,7 @@ export const ApplicationsSection: React.FC = () => {
                   </MagneticButton>
 
                   <MagneticButton
-                    href={TOEATO_INFO.googlePlay}
+                    href={TOEATO_INFO.apps.userAndroid}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shadow-md transition-all"
@@ -201,7 +231,7 @@ export const ApplicationsSection: React.FC = () => {
                   </MagneticButton>
 
                   <MagneticButton
-                    href={TOEATO_INFO.appStore}
+                    href={TOEATO_INFO.apps.userIOS}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-5 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-bold text-xs shadow-md transition-all"
@@ -225,7 +255,7 @@ export const ApplicationsSection: React.FC = () => {
               </motion.div>
             )}
 
-            {selectedRole === 'restaurant' && (
+            {selectedRole === "restaurant" && (
               <motion.div
                 key="restaurant"
                 initial={{ opacity: 0, y: 10 }}
@@ -243,7 +273,8 @@ export const ApplicationsSection: React.FC = () => {
                         Toeato Restaurant & Kitchen Suite
                       </h3>
                       <p className="text-xs text-slate-600">
-                        Available on <strong>Web Portal</strong> and dedicated <strong>Android Tablets</strong>
+                        Available on <strong>Web Portal</strong> and dedicated{" "}
+                        <strong>Android Tablets</strong>
                       </p>
                     </div>
                   </div>
@@ -254,37 +285,59 @@ export const ApplicationsSection: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
                   <div className="space-y-2.5">
-                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">Kitchen Order Ticketing (KOT):</p>
+                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">
+                      Kitchen Order Ticketing (KOT):
+                    </p>
                     <ul className="space-y-2 text-xs">
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                        <span>Acoustic alert loops that wake the terminal even in standby mode.</span>
+                        <span>
+                          Acoustic alert loops that wake the terminal even in
+                          standby mode.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                        <span>One-tap preparation intervals (15m, 25m, 35m) feeding directly into dispatch algorithms.</span>
+                        <span>
+                          One-tap preparation intervals (15m, 25m, 35m) feeding
+                          directly into dispatch algorithms.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                        <span>Instant 86/sold-out item toggle to halt orders when ingredients deplete.</span>
+                        <span>
+                          Instant 86/sold-out item toggle to halt orders when
+                          ingredients deplete.
+                        </span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="space-y-2.5">
-                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">Business & Settlements:</p>
+                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">
+                      Business & Settlements:
+                    </p>
                     <ul className="space-y-2 text-xs">
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                        <span>Daily itemized sales audits and automated weekly bank payouts.</span>
+                        <span>
+                          Daily itemized sales audits and automated weekly bank
+                          payouts.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                        <span>Create flash discounts, promo codes, and loyalty vouchers anytime.</span>
+                        <span>
+                          Create flash discounts, promo codes, and loyalty
+                          vouchers anytime.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                        <span>Zero proprietary hardware lock-in — runs on standard Android tablets.</span>
+                        <span>
+                          Zero proprietary hardware lock-in — runs on standard
+                          Android tablets.
+                        </span>
                       </li>
                     </ul>
                   </div>
@@ -292,17 +345,6 @@ export const ApplicationsSection: React.FC = () => {
 
                 {/* Direct Action Buttons */}
                 <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
-                  <MagneticButton
-                    href={TOEATO_INFO.dashboard}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-5 py-3 bg-[#FE3C5B] hover:bg-[#E02847] text-white rounded-xl font-bold text-xs shadow-md shadow-rose-600/25 transition-all"
-                    id="section-restaurant-web-btn"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    <span>Open Web Terminal (dashboard.toeato.com)</span>
-                  </MagneticButton>
-
                   <a
                     href="/register?role=restaurant"
                     className="flex items-center gap-2 px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shadow-md transition-all"
@@ -323,7 +365,7 @@ export const ApplicationsSection: React.FC = () => {
               </motion.div>
             )}
 
-            {selectedRole === 'delivery' && (
+            {selectedRole === "delivery" && (
               <motion.div
                 key="delivery"
                 initial={{ opacity: 0, y: 10 }}
@@ -341,7 +383,8 @@ export const ApplicationsSection: React.FC = () => {
                         Toeato Delivery Courier Fleet App
                       </h3>
                       <p className="text-xs text-slate-600">
-                        Available for <strong>Android</strong> couriers across Nepal
+                        Available for <strong>Android</strong> couriers across
+                        Nepal
                       </p>
                     </div>
                   </div>
@@ -352,37 +395,59 @@ export const ApplicationsSection: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
                   <div className="space-y-2.5">
-                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">Fleet Features:</p>
+                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">
+                      Fleet Features:
+                    </p>
                     <ul className="space-y-2 text-xs">
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>Automated proximity dispatch matching stove timers with rider coordinates.</span>
+                        <span>
+                          Automated proximity dispatch matching stove timers
+                          with rider coordinates.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>Ultra low battery consumption designed for long outdoor delivery shifts.</span>
+                        <span>
+                          Ultra low battery consumption designed for long
+                          outdoor delivery shifts.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>Virtual phone call masking to protect customer and courier privacy.</span>
+                        <span>
+                          Virtual phone call masking to protect customer and
+                          courier privacy.
+                        </span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="space-y-2.5">
-                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">Earnings & Settlement:</p>
+                    <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider">
+                      Earnings & Settlement:
+                    </p>
                     <ul className="space-y-2 text-xs">
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>Transparent per-kilometer pay scale plus peak-hour surge incentives.</span>
+                        <span>
+                          Transparent per-kilometer pay scale plus peak-hour
+                          surge incentives.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>Automatic Cash on Delivery (COD) balance auditing with zero disputes.</span>
+                        <span>
+                          Automatic Cash on Delivery (COD) balance auditing with
+                          zero disputes.
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>100% tip pass-through directly credited to courier accounts.</span>
+                        <span>
+                          100% tip pass-through directly credited to courier
+                          accounts.
+                        </span>
                       </li>
                     </ul>
                   </div>
@@ -391,7 +456,7 @@ export const ApplicationsSection: React.FC = () => {
                 {/* Direct Action Buttons */}
                 <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
                   <MagneticButton
-                    href={TOEATO_INFO.googlePlay}
+                    href={TOEATO_INFO.apps.delivery}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-5 py-3 bg-[#FE3C5B] hover:bg-[#E02847] text-white rounded-xl font-bold text-xs shadow-md shadow-rose-600/25 transition-all"
@@ -423,7 +488,6 @@ export const ApplicationsSection: React.FC = () => {
             )}
           </div>
         </div>
-
       </div>
     </section>
   );

@@ -1,10 +1,13 @@
-import React from 'react';
-import { OrderSimulator } from './simulator/OrderSimulator';
-import { MapPin, Navigation, Radio, Sparkles } from 'lucide-react';
+import React from "react";
+import { OrderSimulator } from "./simulator/OrderSimulator";
+import { Radio } from "lucide-react";
 
 export const OrderSimulationSection: React.FC = () => {
   return (
-    <section id="order-simulator" className="py-16 sm:py-24 bg-slate-50/80 border-b border-slate-200/90 relative">
+    <section
+      id="order-simulator"
+      className="py-16 sm:py-24 bg-slate-50/80 border-b border-slate-200/90 relative"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -19,8 +22,9 @@ export const OrderSimulationSection: React.FC = () => {
           </h2>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-            Experience how the Toeato ecosystem synchronizes diner orders, kitchen KOT ticketing,
-            and rider GPS navigation with interactive Leaflet GIS tracking and 3D vector animations.
+            Experience how the Toeato ecosystem synchronizes diner orders,
+            kitchen KOT ticketing, and rider GPS navigation with interactive
+            Leaflet GIS tracking and 3D vector animations.
           </p>
         </div>
 
