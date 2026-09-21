@@ -46,50 +46,56 @@ export const ApplicationsSection: React.FC = () => {
           <div className="grid grid-cols-3 border-b border-slate-200 bg-slate-50/70 p-2 gap-2">
             <button
               onClick={() => setSelectedRole("customer")}
-              className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-2 ${
+              className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                 selectedRole === "customer"
                   ? "bg-white text-[#FE3C5B] shadow-sm ring-1 ring-slate-200"
                   : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
               }`}
               id="app-role-customer-tab"
             >
-              <Smartphone className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-              <span className="truncate">Customer Suite</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-50 text-[#FE3C5B] border border-rose-100 hidden sm:inline-block">
-                Android, iOS & Web
-              </span>
+              <Smartphone className="w-6 h-6 shrink-0" />
+              <div className="flex flex-col items-start">
+                <span className="truncate">Customer Suite</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-50 text-[#FE3C5B] border border-rose-100 hidden sm:inline-block">
+                  Android, iOS & Web
+                </span>
+              </div>
             </button>
 
             <button
               onClick={() => setSelectedRole("restaurant")}
-              className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-2 ${
+              className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                 selectedRole === "restaurant"
                   ? "bg-white text-amber-700 shadow-sm ring-1 ring-slate-200"
                   : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
               }`}
               id="app-role-restaurant-tab"
             >
-              <Store className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-              <span className="truncate">Restaurant Suite</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 hidden sm:inline-block">
-                Web & Android
-              </span>
+              <Store className="w-6 h-6 shrink-0" />
+              <div className="flex flex-col">
+                <span className="truncate">Restaurant Suite</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 hidden sm:inline-block">
+                  Web & Android
+                </span>
+              </div>
             </button>
 
             <button
               onClick={() => setSelectedRole("delivery")}
-              className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-2 ${
+              className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                 selectedRole === "delivery"
                   ? "bg-white text-emerald-700 shadow-sm ring-1 ring-slate-200"
                   : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
               }`}
               id="app-role-delivery-tab"
             >
-              <Bike className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-              <span className="truncate">Rider Fleet</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 hidden sm:inline-block">
-                Android
-              </span>
+              <Bike className="w-6 h-6 shrink-0" />
+              <div className="flex flex-col">
+                <span className="truncate">Rider Fleet</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 hidden sm:inline-block">
+                  Android
+                </span>
+              </div>
             </button>
           </div>
 
@@ -345,6 +351,17 @@ export const ApplicationsSection: React.FC = () => {
 
                 {/* Direct Action Buttons */}
                 <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                  <MagneticButton
+                    href={TOEATO_INFO.apps.restaurant}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-5 py-3 bg-[#FE3C5B] hover:bg-[#E02847] text-white rounded-xl font-bold text-xs shadow-md shadow-rose-600/25 transition-all"
+                    id="section-rider-android-btn"
+                  >
+                    <Smartphone className="w-4 h-4" />
+                    <span>Download Restaurant App</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </MagneticButton>
                   <a
                     href="/register?role=restaurant"
                     className="flex items-center gap-2 px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shadow-md transition-all"
@@ -463,7 +480,7 @@ export const ApplicationsSection: React.FC = () => {
                     id="section-rider-android-btn"
                   >
                     <Smartphone className="w-4 h-4" />
-                    <span>Download Rider Android App</span>
+                    <span>Download Rider App</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </MagneticButton>
 

@@ -1,17 +1,22 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
-import { Navbar } from './components/Navbar';
-import { Footer } from './components/Footer';
-import { ChatbotWidget } from './components/ChatbotWidget';
-import { SEO } from './components/SEO';
-import { HomePage } from './pages/HomePage';
-import { ProductPage } from './pages/ProductPage';
-import { SolutionsPage } from './pages/SolutionsPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { RegistrationPage } from './pages/RegistrationPage';
-import { SimulationPage } from './pages/SimulationPage';
+import { useEffect } from "react";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
+import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
+import { ChatbotWidget } from "./components/ChatbotWidget";
+import { SEO } from "./components/SEO";
+import { HomePage } from "./pages/HomePage";
+import { ProductPage } from "./pages/ProductPage";
+import { SolutionsPage } from "./pages/SolutionsPage";
+import { AboutPage } from "./pages/AboutPage";
+import { ContactPage } from "./pages/ContactPage";
+import { RegistrationPage } from "./pages/RegistrationPage";
+import { SimulationPage } from "./pages/SimulationPage";
 
 // Scroll to top helper on route transition
 function ScrollToTop() {
@@ -19,9 +24,9 @@ function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      const element = document.getElementById(hash.replace('#', ''));
+      const element = document.getElementById(hash.replace("#", ""));
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: "smooth" });
         return;
       }
     }
@@ -64,7 +69,10 @@ function MainAppLayout() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/register" element={<RegistrationPage />} />
-              <Route path="/partner-registration" element={<RegistrationPage />} />
+              <Route
+                path="/partner-registration"
+                element={<RegistrationPage />}
+              />
               <Route path="*" element={<HomePage />} />
             </Routes>
           </motion.div>

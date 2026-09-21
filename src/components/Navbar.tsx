@@ -7,13 +7,13 @@ import {
   ArrowUpRight,
   Store,
   Bike,
-  Users,
   ChevronDown,
   Smartphone,
   Apple,
   Globe,
 } from "lucide-react";
 import { TOEATO_INFO } from "../data/mockData";
+import { NAV_ITEMS, SOLUTION_ITEMS } from "../config/navigations";
 
 interface NavbarProps {
   onOpenAppModal?: () => void;
@@ -56,27 +56,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAppModal }) => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  const solutionItems = [
-    {
-      title: "For Restaurants",
-      desc: "Digital menus, live kitchen queues, and promo vouchers.",
-      icon: Store,
-      to: "/solutions#restaurants",
-    },
-    {
-      title: "For Delivery Partners",
-      desc: "Smart routing, transparent fees, and salary payouts.",
-      icon: Bike,
-      to: "/solutions#delivery",
-    },
-    {
-      title: "For Food Lovers",
-      desc: "Local discoveries, veg/non-veg filters, and live tracking.",
-      icon: Users,
-      to: "/solutions#customers",
-    },
-  ];
 
   return (
     <header
@@ -156,7 +135,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAppModal }) => {
                     className="absolute top-full left-0 w-80 mt-1 p-2 bg-white rounded-2xl shadow-xl border border-slate-100 z-50"
                   >
                     <div className="space-y-1">
-                      {solutionItems.map((item) => {
+                      {SOLUTION_ITEMS.map((item) => {
                         const Icon = item.icon;
                         return (
                           <Link
@@ -399,6 +378,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAppModal }) => {
                           ingredient out-of-stock toggles.
                         </div>
                         <div className="grid grid-cols-2 gap-2 pt-1">
+                          <a
+                            href={TOEATO_INFO.apps.restaurant}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-center gap-1.5 py-2.5 bg-[#FE3C5B] text-white rounded-xl text-xs font-bold shadow-xs"
+                          >
+                            <Smartphone className="w-3.5 h-3.5" />
+                            <span>Restaurant App</span>
+                          </a>
                           <Link
                             to="/register?role=restaurant"
                             onClick={() => setAppsOpen(false)}
@@ -487,44 +475,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAppModal }) => {
           >
             <div className="max-w-7xl mx-auto px-4 pt-4 pb-6 space-y-3">
               <div className="grid grid-cols-2 gap-2">
-                <Link
-                  to="/product"
-                  className="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100"
-                >
-                  Product
-                </Link>
-                <Link
-                  to="/solutions"
-                  className="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100"
-                >
-                  Solutions
-                </Link>
-                <Link
-                  to="/about"
-                  className="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100"
-                >
-                  About
-                </Link>
-                <Link
-                  to="/contact"
-                  className="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100"
-                >
-                  Contact
-                </Link>
-                {/* <Link
-                  to="/simulation"
-                  className="col-span-2 px-3 py-2.5 rounded-lg text-sm font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 flex items-center justify-center gap-2"
-                >
-                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                  <span>Live Order Simulator (Leaflet & 3D)</span>
-                </Link> */}
-                <Link
-                  to="/register"
-                  className="col-span-2 px-3 py-2.5 rounded-lg text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center gap-2"
-                >
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Partner Registration (Rider & Restaurant)</span>
-                </Link>
+                {NAV_ITEMS.map((item, i) => (
+                  <Link
+                    key={`${item.to + i}`}
+                    to={item.to}
+                    className={
+                      item.className ??
+                      "px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100"
+                    }
+                  >
+                    {item.showIndicator && (
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    )}
+                    {item.label}
+                  </Link>
+                ))}
               </div>
 
               <div className="pt-3 border-t border-slate-100 space-y-2">

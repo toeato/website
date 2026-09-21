@@ -66,7 +66,7 @@ export const PLATFORM_STATS = {
     growth: "Birgunj & Kalaiya",
   },
   activeRiders: {
-    count: 200,
+    count: 20,
     label: "Active Couriers",
     suffix: "+",
     subtext: "Dedicated delivery partners with GPS telemetry",
