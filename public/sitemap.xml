@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- Homepage / Platform Overview -->
+  <url>
+    <loc>https://toeato.com/</loc>
+    <lastmod>2026-09-09T00:00:00+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Product Architecture & Suites -->
+  <url>
+    <loc>https://toeato.com/product</loc>
+    <lastmod>2026-09-09T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Solutions for Restaurants, Riders & Enterprise -->
+  <url>
+    <loc>https://toeato.com/solutions</loc>
+    <lastmod>2026-09-20T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Live Order Lifecycle & Leaflet GIS Simulator -->
+  <url>
+    <loc>https://toeato.com/simulation</loc>
+    <lastmod>2026-09-20T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Partner Onboarding Portal (Restaurant & Rider Registration) -->
+  <url>
+    <loc>https://toeato.com/register</loc>
+    <lastmod>2026-09-20T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- About Company, Mission & Team -->
+  <url>
+    <loc>https://toeato.com/about</loc>
+    <lastmod>2026-09-09T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Contact & Regional Hub Support -->
+  <url>
+    <loc>https://toeato.com/contact</loc>
+    <lastmod>2026-09-09T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

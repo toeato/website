@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-primary: #fe3c5b;
+  --color-primary-hover: #e84545;
+  --color-primary-light: #fff1f3;
+  --color-secondary: #35485d;
+  --color-accent: #ff6b7d;
+  --color-dark: #0a0f1d;
+  --color-card-dark: #121a2d;
+
+  --color-dashboard-bg: #f8f9fd;
+  --color-dashboard-dark: #1a1c2d;
+  --color-dashboard-card: #202237;
+  --color-dashboard-hover: #272a42;
+  --color-dashboard-border: #383c5e;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #35485d;
+    background-color: #ffffff;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Ensure all buttons, links, and interactive controls have cursor pointer */
+  button,
+  a,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Fallback top-level guarantee for buttons and links */
+button,
+a,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  cursor: pointer;
+}
+
+button:disabled,
+[role="button"][aria-disabled="true"],
+input:disabled {
+  cursor: not-allowed;
+}
+
+/* 3D Styles, Custom Shapes & Isometric Transforms */
+.perspective-800 {
+  perspective: 800px;
+}
+.perspective-1000 {
+  perspective: 1000px;
+}
+.perspective-1200 {
+  perspective: 1200px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.translate-z-6 {
+  transform: translateZ(6px);
+}
+.translate-z-12 {
+  transform: translateZ(12px);
+}
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+.translate-z-30 {
+  transform: translateZ(30px);
+}
+
+/* Dashboard-authentic 3D shadows and glows */
+.shadow-3d-rose {
+  box-shadow: 0 12px 35px rgba(254, 60, 91, 0.22);
+}
+.shadow-3d-card {
+  box-shadow: 0 20px 40px -15px rgba(53, 72, 93, 0.12), 0 0 1px rgba(53, 72, 93, 0.2);
+}
+.shadow-3d-card-hover {
+  box-shadow: 0 30px 60px -12px rgba(53, 72, 93, 0.18), 0 0 1px rgba(53, 72, 93, 0.3);
+}
+.shadow-3d-pill {
+  box-shadow: 0 12px 35px rgba(190, 24, 93, 0.2);
+}
+.shadow-neon-glow {
+  box-shadow: 0 0 12px #fe3c5b;
+}
+
+/* Custom dashboard matrix grid pattern */
+.bg-dashboard-grid {
+  background-size: 28px 28px;
+  background-image: 
+    linear-gradient(to right, rgba(53, 72, 93, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(53, 72, 93, 0.05) 1px, transparent 1px);
+}
+.bg-dashboard-grid-dark {
+  background-size: 28px 28px;
+  background-image: 
+    linear-gradient(to right, rgba(56, 60, 94, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 60, 94, 0.3) 1px, transparent 1px);
+}
+
+/* Custom KOT Ticket Perforated Shape */
+.shape-kot-ticket {
+  position: relative;
+  border-radius: 16px;
+}
+.shape-kot-ticket::before,
+.shape-kot-ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f8f9fd;
+  transform: translateY(-50%);
+}
+.shape-kot-ticket::before {
+  left: -7px;
+}
+.shape-kot-ticket::after {
+  right: -7px;
+}
+
+/* Hide all scrollbars globally across browsers while maintaining full scrolling */
+html,
+body,
+* {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE & Edge */
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Opera */
+  width: 0px !important;
+  height: 0px !important;
+  background: transparent !important;
+}
+
+.no-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0px !important;
+  height: 0px !important;
+}
+
+/* Animated Leaflet Dynamic Polyline Path Styles for Out For Delivery */
+@keyframes leafletPolylineDashFlow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes leafletCorridorPulse {
+  0%, 100% {
+    opacity: 0.18;
+    stroke-width: 14px;
+  }
+  50% {
+    opacity: 0.38;
+    stroke-width: 18px;
+  }
+}
+
+.leaflet-polyline-flow {
+  stroke-dasharray: 10, 14;
+  animation: leafletPolylineDashFlow 1.2s linear infinite !important;
+}
+
+.leaflet-polyline-glow {
+  filter: drop-shadow(0 0 6px rgba(254, 60, 91, 0.7));
+  animation: leafletCorridorPulse 2s ease-in-out infinite;
+}
+
+.leaflet-polyline-emerald-glow {
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.85));
+}
+
+.leaflet-polyline-traversed {
+  filter: drop-shadow(0 2px 5px rgba(254, 60, 91, 0.35));
+}
+
+/* Atmospheric Rain & Storm Animation for Leaflet Simulation Map */
+@keyframes rainFall {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 20% 100%;
+  }
+}
+
+.simulation-rain-layer {
+  background-image: 
+    linear-gradient(to bottom, transparent 90%, rgba(255, 255, 255, 0.6) 100%),
+    repeating-linear-gradient(105deg, rgba(147, 197, 253, 0.22) 0px, rgba(147, 197, 253, 0.22) 1.5px, transparent 1.5px, transparent 18px);
+  background-size: 100% 100%, 120px 80px;
+  animation: rainFall 0.45s linear infinite;
+  pointer-events: none;
+}
+
+.simulation-storm-layer {
+  background-image: 
+    linear-gradient(to bottom, transparent 85%, rgba(255, 255, 255, 0.8) 100%),
+    repeating-linear-gradient(110deg, rgba(191, 219, 254, 0.35) 0px, rgba(191, 219, 254, 0.35) 2px, transparent 2px, transparent 14px);
+  background-size: 100% 100%, 90px 60px;
+  animation: rainFall 0.28s linear infinite;
+  pointer-events: none;
+}
+
+/* 3D Stepper Elevation & Lighting */
+.stepper-3d-node {
+  transform: translateZ(0);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.stepper-3d-node:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+.stepper-3d-active {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 
+    0 20px 30px -10px rgba(254, 60, 91, 0.38),
+    0 10px 14px -5px rgba(254, 60, 91, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+.stepper-3d-past {
+  box-shadow: 
+    0 10px 20px -8px rgba(16, 185, 129, 0.3),
+    0 4px 8px -4px rgba(16, 185, 129, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+.stepper-3d-tube {
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.15),
+    0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+
+

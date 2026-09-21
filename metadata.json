@@ -1,0 +1,6 @@
+{
+  "name": "Toeato — Food Delivery & Restaurant Platform",
+  "description": "Comprehensive food delivery software and restaurant management platform featuring kitchen order ticketing (KOT), automated courier dispatch, and multi-unit administrative telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

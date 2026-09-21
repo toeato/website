@@ -1,0 +1,19 @@
+# https://www.robotstxt.org/robotstxt.html
+# Toeato Food Delivery Software & Restaurant Management Platform Robots Configuration
+
+User-agent: *
+Allow: /
+Allow: /product
+Allow: /solutions
+Allow: /simulation
+Allow: /about
+Allow: /contact
+Allow: /register
+Allow: /partner-registration
+
+# Disallow internal API endpoints and utility assets from search index
+Disallow: /api/
+
+# Sitemap Location
+Sitemap: https://toeato.com/sitemap.xml
+Host: https://toeato.com
