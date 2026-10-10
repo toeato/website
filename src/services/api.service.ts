@@ -1,11 +1,11 @@
-const API_URL = "https://jsonplaceholder.typicode.com";
+const BASE_URL = "https://api.example.com/users";
 
-export const getUsers = async () => {
-  const response = await fetch(`${API_URL}/users`);
+export async function getUsers(search: string) {
+  const response = await fetch(`${BASE_URL}/location/search-address?search=${search}`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch users");
   }
 
   return response.json();
-};
+}
