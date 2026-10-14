@@ -11,7 +11,6 @@ import { AnalyticsSection } from "../components/AnalyticsSection";
 import { HomeFAQ } from "../components/HomeFAQ";
 import { TrustAndSecuritySection } from "../components/TrustAndSecuritySection";
 import { ServiceFeatureCards } from "../components/ServiceFeatureCards";
-import { OrderSimulationSection } from "../components/OrderSimulationSection";
 import { MagneticButton } from "../components/MagneticButton";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { Smartphone, Store, Bike, LayoutDashboard, Flame } from "lucide-react";
@@ -70,11 +69,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAppModal }) => {
       {/* 2. Platform Service Feature Cards with Staggered Framer-Motion Reveal */}
       <ScrollReveal direction="up" distance={35} delay={0.05}>
         <ServiceFeatureCards />
-      </ScrollReveal>
-
-      {/* Live Leaflet Map & 3D Vector Order Process Simulator */}
-      <ScrollReveal direction="up" distance={35} delay={0.05}>
-        <OrderSimulationSection />
       </ScrollReveal>
 
       {/* 3. Product Ecosystem Diagram (9 interactive connected stages) */}

@@ -16,7 +16,6 @@ import { SolutionsPage } from "./pages/SolutionsPage";
 import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
 import { RegistrationPage } from "./pages/RegistrationPage";
-import { SimulationPage } from "./pages/SimulationPage";
 
 // Scroll to top helper on route transition
 function ScrollToTop() {
@@ -65,7 +64,6 @@ function MainAppLayout() {
               <Route path="/" element={<HomePage />} />
               <Route path="/product" element={<ProductPage />} />
               <Route path="/solutions" element={<SolutionsPage />} />
-              <Route path="/simulation" element={<SimulationPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/register" element={<RegistrationPage />} />

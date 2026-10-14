@@ -6,7 +6,6 @@ import {
   Bike,
   Apple,
   ArrowUpRight,
-  ExternalLink,
   CheckCircle2,
   Layers,
   Globe,
@@ -247,16 +246,6 @@ export const ApplicationsSection: React.FC = () => {
                     <span>Download on iOS</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
                   </MagneticButton>
-
-                  <a
-                    href={TOEATO_INFO.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-colors ml-auto"
-                  >
-                    <span>toeato.com Info</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
-                  </a>
                 </div>
               </motion.div>
             )}

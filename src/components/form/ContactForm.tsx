@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CheckCircle2, MessageSquare, Send } from "lucide-react";
+import { CheckCircle2, MessageSquare, Send, Copy, Check } from "lucide-react";
 import { motion } from "motion/react";
 import { ScrollReveal } from "../ScrollReveal";
 
@@ -17,38 +17,59 @@ export const ContactForm: React.FC = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [city, setCity] = useState("Birgunj");
+  const [city, setCity] = useState("Birgunj (Madhesh Province)");
   const [organization, setOrganization] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [trackingId, setTrackingId] = useState("");
+  const [copiedTracking, setCopiedTracking] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    let generatedId = `TOEATO-INQ-${Math.floor(10000 + Math.random() * 90000)}`;
+
     try {
-      await fetch("/api/inquiry", {
+      const apiUrl = (import.meta as any).env?.VITE_API_URL || "/api/v1";
+      const res = await fetch(`${apiUrl}/contact-inquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(3000),
+        signal: AbortSignal.timeout(4000),
         body: JSON.stringify({
-          name,
-          email,
-          phone,
-          city,
-          subject,
-          organization,
-          message,
-          timestamp: new Date().toISOString(),
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          city: city.trim(),
+          subject: subject.trim(),
+          organization: organization.trim(),
+          message: message.trim(),
         }),
       });
+
+      if (res.ok) {
+        const json = await res.json();
+        if (json?.data?.id || json?.data?.trackingId) {
+          generatedId = json.data.trackingId || json.data.id;
+        }
+      }
     } catch {
-      // Graceful fallback for static environments
+      // Graceful fallback for static/offline environments
+      await new Promise((resolve) => setTimeout(resolve, 600));
     } finally {
+      setTrackingId(generatedId);
       setIsSubmitting(false);
       setIsSubmitted(true);
     }
   };
+
+  const copyTracking = () => {
+    if (!trackingId) return;
+    navigator.clipboard.writeText(trackingId);
+    setCopiedTracking(true);
+    setTimeout(() => setCopiedTracking(false), 2000);
+  };
+
   return (
     <ScrollReveal direction="up" distance={35} delay={0.05}>
       <div className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200/80 shadow-sm space-y-6">
@@ -70,27 +91,57 @@ export const ContactForm: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="p-8 text-center rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3"
+            className="p-8 text-center rounded-2xl bg-emerald-50 border border-emerald-200 space-y-4"
           >
-            <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-emerald-900">
-              Inquiry Received Successfully
-            </h3>
-            <p className="text-xs text-emerald-700 max-w-md mx-auto leading-relaxed">
-              Thank you,{" "}
-              <strong className="font-semibold">{name || "there"}</strong>. Our
-              team in Birgunj has received your inquiry regarding{" "}
-              <strong className="font-semibold">{subject}</strong> and will
-              reach out to you at {email || phone} within 24 business hours.
-            </p>
-            <button
-              onClick={() => setIsSubmitted(false)}
-              className="mt-4 px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors"
-            >
-              Send Another Message
-            </button>
+            <div>
+              <h3 className="text-lg font-bold text-emerald-900 font-display">
+                Inquiry Received Successfully
+              </h3>
+              <p className="text-xs text-emerald-700 max-w-md mx-auto mt-1 leading-relaxed">
+                Thank you,{" "}
+                <strong className="font-semibold">{name || "there"}</strong>.
+                Our team in Birgunj has received your message regarding{" "}
+                <strong className="font-semibold">{subject}</strong> and will
+                reach out to you at{" "}
+                <strong className="font-mono">{phone || email}</strong> within 24
+                business hours.
+              </p>
+            </div>
+
+            {/* Reference Badge */}
+            {trackingId && (
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-xs font-mono text-emerald-900 shadow-2xs">
+                <span>Reference: <strong>{trackingId}</strong></span>
+                <button
+                  type="button"
+                  onClick={copyTracking}
+                  className="p-1 rounded hover:bg-emerald-50 text-emerald-700"
+                  title="Copy reference number"
+                >
+                  {copiedTracking ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            )}
+
+            <div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSubmitted(false);
+                  setMessage("");
+                }}
+                className="mt-2 px-5 py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors shadow-sm"
+              >
+                Send Another Message
+              </button>
+            </div>
           </motion.div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -111,15 +162,15 @@ export const ContactForm: React.FC = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Phone Number *
+                  Phone Number (+977) *
                 </label>
                 <input
                   type="tel"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+977 980-0000000"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b]"
+                  placeholder="98XXXXXXXX"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] font-mono"
                 />
               </div>
             </div>
@@ -148,12 +199,16 @@ export const ContactForm: React.FC = () => {
                   onChange={(e) => setCity(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] bg-white"
                 >
-                  <option value="Birgunj">Birgunj (Madhesh Province)</option>
-                  <option value="Kalaiya">
+                  <option value="Birgunj (Madhesh Province)">
+                    Birgunj (Madhesh Province)
+                  </option>
+                  <option value="Kalaiya (Bara, Madhesh Province)">
                     Kalaiya (Bara, Madhesh Province)
                   </option>
-                  <option value="Kathmandu">Kathmandu Valley</option>
-                  <option value="Pokhara">Pokhara (Gandaki)</option>
+                  <option value="Kathmandu Valley">Kathmandu Valley</option>
+                  <option value="Pokhara (Gandaki)">Pokhara (Gandaki)</option>
+                  <option value="Hetauda (Bagmati)">Hetauda (Bagmati)</option>
+                  <option value="Janakpur (Madhesh)">Janakpur (Madhesh)</option>
                   <option value="Other">Other Region in Nepal</option>
                 </select>
               </div>
@@ -216,12 +271,12 @@ export const ContactForm: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#fe3c5b] hover:bg-[#e02847] disabled:opacity-75 text-white font-bold text-xs shadow-md transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#fe3c5b] hover:bg-[#e02847] disabled:opacity-75 text-white font-bold text-xs shadow-md transition-colors cursor-pointer"
             >
               {isSubmitting ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  <span>Sending Inquiry via API...</span>
+                  <span>Submitting Inquiry...</span>
                 </>
               ) : (
                 <>

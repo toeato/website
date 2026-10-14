@@ -219,11 +219,6 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
             },
             {
               "@type": "WebPage",
-              name: "Live Order Simulator",
-              url: "https://toeato.com/simulation",
-            },
-            {
-              "@type": "WebPage",
               name: "Partner Registration",
               url: "https://toeato.com/register",
             },
@@ -610,60 +605,6 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
               position: 2,
               name: "Partner Registration",
               item: "https://toeato.com/register",
-            },
-          ],
-        },
-      ],
-    },
-  },
-  "/simulation": {
-    title: "Live Order Lifecycle & Leaflet GIS Simulator | Toeato",
-    description:
-      "Experience the real-time order lifecycle on Toeato: from diner checkout to kitchen KOT confirmation, rider acceptance, food pickup, and doorstep handover with interactive Leaflet GIS maps and 3D animations.",
-    keywords:
-      "food delivery simulation, live rider tracking, Leaflet food delivery map, real-time dispatch simulator, KOT kitchen simulation, doorstep order tracking Nepal",
-    canonicalUrl: "https://toeato.com/simulation",
-    ogTitle: "Live Order Lifecycle & Leaflet GIS Simulator | Toeato",
-    ogDescription:
-      "Interactive GIS simulation tracking real-time order progression from kitchen confirmation to courier pickup and doorstep delivery.",
-    ogImage: "https://toeato.com/og-image-platform.png",
-    ogType: "website",
-    twitterTitle: "Live Order Lifecycle & Leaflet GIS Simulator | Toeato",
-    twitterDescription:
-      "Interactive food delivery simulator demonstrating real-time order flow and courier movement with Leaflet and 3D vector animations.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          name: "Toeato Live Order Lifecycle & Leaflet GIS Simulator",
-          url: "https://toeato.com/simulation",
-          applicationCategory: "SimulationApplication, LogisticsApplication",
-          operatingSystem: "All modern web browsers",
-          description:
-            "Interactive Leaflet GIS map and 3D vector animation simulating orders from checkout to kitchen confirmation, rider pickup, and doorstep delivery.",
-          featureList: [
-            "Interactive Leaflet Street Map with Live Courier Coordinates",
-            "Real-Time Stage Transitions (Checkout, KOT Prep, Pickup, Delivery)",
-            "Multi-Role Synchronized Perspectives (Diner, Kitchen Tablet, Courier Phone)",
-            "Audible Kitchen Order Chimes and GPS Polyline Route Interpolation",
-          ],
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://toeato.com/simulation#breadcrumb",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://toeato.com",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Live Simulation",
-              item: "https://toeato.com/simulation",
             },
           ],
         },

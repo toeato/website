@@ -138,8 +138,8 @@ export const CustomerShowcase: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div>
+            <div className="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+              <div className="flex-1">
                 <div className="flex items-center gap-1.5 mb-1.5">
                   <div className="flex items-center text-amber-400">
                     {[...Array(5)].map((_, i) => (
@@ -158,7 +158,7 @@ export const CustomerShowcase: React.FC = () => {
                   Available on Android, iOS & Web (app.toeato.com)
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+              <div className="flex items-center gap-2 flex-wrap">
                 <MagneticButton
                   href={TOEATO_INFO.customerWeb}
                   target="_blank"

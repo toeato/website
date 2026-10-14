@@ -174,19 +174,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAppModal }) => {
               About
             </Link>
 
-            {/* <Link
-              to="/simulation"
-              className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors flex items-center gap-1.5 ${
-                location.pathname === "/simulation"
-                  ? "text-[#fe3c5b] bg-[#fe3c5b]/10"
-                  : "text-slate-700 hover:text-slate-900 hover:bg-slate-100/70"
-              }`}
-              id="nav-simulation-link"
-            >
-              <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-              <span>Live Simulator</span>
-            </Link> */}
-
             <Link
               to="/contact"
               className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
