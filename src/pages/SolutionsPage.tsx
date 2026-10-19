@@ -13,13 +13,7 @@ import { ScrollReveal } from "../components/ScrollReveal";
 import { ApplicationsSection } from "../components/ApplicationsSection";
 import { TOEATO_INFO } from "../data/mockData";
 
-interface SolutionsPageProps {
-  onOpenAppModal?: () => void;
-}
-
-export const SolutionsPage: React.FC<SolutionsPageProps> = ({
-  onOpenAppModal,
-}) => {
+export const SolutionsPage: React.FC = () => {
   return (
     <div className="pt-24 pb-20 bg-white min-h-screen" id="solutions-page">
       {/* Hero Header */}

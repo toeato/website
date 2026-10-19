@@ -11,8 +11,6 @@ export const TOEATO_INFO = {
   dashboard: "https://admin.toeato.com",
   privacyPolicy: "/privacy-policy",
   deleteAccount: "/delete_account",
-  // googlePlay: ,
-  // appStore: ,
   apps: {
     userAndroid:
       "https://play.google.com/store/apps/details?id=com.toeato.toeato",

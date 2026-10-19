@@ -10,7 +10,6 @@ import {
   MapPin,
   ShieldCheck,
   Flame,
-  LayoutDashboard,
   ShoppingBag,
   Users,
   TrendingUp,
@@ -18,11 +17,7 @@ import {
 } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { DynamicCounter } from "./DynamicCounter";
-import { TOEATO_INFO, PLATFORM_STATS } from "../data/mockData";
-
-interface HeroSectionProps {
-  onOpenAppModal?: () => void;
-}
+import { PLATFORM_STATS } from "../data/mockData";
 
 const LIFECYCLE_STEPS = [
   {
@@ -57,7 +52,7 @@ const LIFECYCLE_STEPS = [
   },
 ];
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenAppModal }) => {
+export const HeroSection: React.FC = () => {
   const [activeStep, setActiveStep] = useState(2);
 
   // Auto-advance the order lifecycle for a lively demonstration

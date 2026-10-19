@@ -15,9 +15,7 @@ import { ApplicationsSection } from "../components/ApplicationsSection";
 import { InteractiveFeatureOverview } from "../components/InteractiveFeatureOverview";
 import { ScrollReveal } from "../components/ScrollReveal";
 
-interface ProductPageProps {
-  onOpenAppModal?: () => void;
-}
+
 
 const FAQ_ITEMS = [
   {
@@ -80,7 +78,7 @@ const COMPARISON_ROWS = [
   },
 ];
 
-export const ProductPage: React.FC<ProductPageProps> = ({ onOpenAppModal }) => {
+export const ProductPage: React.FC = () => {
   const [activeSection, setActiveSection] = useState<
     "all" | "customer" | "restaurant" | "delivery" | "admin"
   >("all");

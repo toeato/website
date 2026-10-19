@@ -8,7 +8,7 @@ function apiDevMiddleware(): Plugin {
     name: 'api-dev-middleware',
     configureServer(server) {
       // Health check endpoint
-      server.middlewares.use('/api/health', (req, res) => {
+      server.middlewares.use('/api/health', (_req, res) => {
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({ status: 'ok', timestamp: new Date().toISOString() }));

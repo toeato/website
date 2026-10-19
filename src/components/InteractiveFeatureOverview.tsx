@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "motion/react";
 import {
   Store,
   Bike,
-  LayoutDashboard,
   Smartphone,
   SlidersHorizontal,
   CreditCard,
@@ -14,7 +13,6 @@ import {
   Eye,
   Activity,
 } from "lucide-react";
-import { TOEATO_INFO } from "../data/mockData";
 
 // Generated module preview images
 import kotPreviewImg from "../assets/images/kot_system_preview_1788858110845.jpg";
@@ -101,36 +99,6 @@ export const DASHBOARD_FEATURES: DashboardFeatureItem[] = [
     ctaText: "Explore Logistics Fleet",
     ctaLink: "#delivery-partner",
   },
-  // {
-  //   id: "admin-telemetry",
-  //   name: "Admin Operations Telemetry",
-  //   shortName: "Admin Telemetry",
-  //   badge: "Central Governance • RBAC",
-  //   role: "Central Governance",
-  //   roleColor: "bg-blue-50 text-blue-700 border-blue-200",
-  //   icon: LayoutDashboard,
-  //   iconColor: "text-blue-600",
-  //   iconBg: "bg-blue-50",
-  //   image: adminPreviewImg,
-  //   imageAlt: "Toeato Central Operations & Analytics Console",
-  //   tagline:
-  //     "Citywide order triage, COD reconciliation, and automated payouts.",
-  //   description:
-  //     "Role-based control center providing high-velocity order reassignment, Cash on Delivery (COD) threshold auditing, ACH/ConnectIPS merchant bank payouts, and city heatmaps.",
-  //   highlights: [
-  //     "Multi-role RBAC for Finance, Dispatch, and Support agents",
-  //     "Real-time cash-in-hand safety thresholds and COD reconciliation",
-  //     "Automated merchant bank deposit batches via ConnectIPS/ACH",
-  //     "Citywide delivery heatmap analytics across Birgunj & beyond",
-  //   ],
-  //   metrics: {
-  //     label: "System Uptime SLA",
-  //     value: "99.98%",
-  //   },
-  //   ctaText: "Open Dashboard",
-  //   ctaLink: TOEATO_INFO.dashboard,
-  //   isExternal: true,
-  // },
   {
     id: "customer-app",
     name: "Customer Discovery App",

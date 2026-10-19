@@ -13,18 +13,13 @@ import { TrustAndSecuritySection } from "../components/TrustAndSecuritySection";
 import { ServiceFeatureCards } from "../components/ServiceFeatureCards";
 import { MagneticButton } from "../components/MagneticButton";
 import { ScrollReveal } from "../components/ScrollReveal";
-import { Smartphone, Store, Bike, LayoutDashboard, Flame } from "lucide-react";
-import { TOEATO_INFO } from "../data/mockData";
+import { Smartphone, Store, Bike, Flame } from "lucide-react";
 
-interface HomePageProps {
-  onOpenAppModal?: () => void;
-}
-
-export const HomePage: React.FC<HomePageProps> = ({ onOpenAppModal }) => {
+export const HomePage: React.FC = () => {
   return (
     <main className="min-h-screen overflow-hidden">
       {/* 1. Hero Section with Entry Animations */}
-      <HeroSection onOpenAppModal={onOpenAppModal} />
+      <HeroSection />
 
       {/* Platform Real-Time Telemetry & Milestone Highlights Ticker */}
       <ScrollReveal direction="up" distance={24} delay={0.05}>

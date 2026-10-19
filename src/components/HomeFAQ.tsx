@@ -4,13 +4,10 @@ import { motion, AnimatePresence } from "motion/react";
 import {
   ChevronDown,
   HelpCircle,
-  CheckCircle2,
   Smartphone,
   Store,
   Bike,
-  ShieldCheck,
 } from "lucide-react";
-import { TOEATO_INFO } from "../data/mockData";
 
 export interface FAQItem {
   question: string;

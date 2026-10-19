@@ -15,11 +15,7 @@ import {
 import { TOEATO_INFO } from "../data/mockData";
 import { NAV_ITEMS, SOLUTION_ITEMS } from "../config/navigations";
 
-interface NavbarProps {
-  onOpenAppModal?: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAppModal }) => {
+export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);

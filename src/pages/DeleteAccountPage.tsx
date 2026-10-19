@@ -13,18 +13,13 @@ import {
   Copy,
   Check,
   ShieldCheck,
-  Clock,
   FileText,
   ChevronDown,
   Info,
   MapPin,
-  Lock,
-  ArrowRight,
   RefreshCw,
   Scale,
   Store,
-  Bike,
-  XCircle,
   ExternalLink,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";

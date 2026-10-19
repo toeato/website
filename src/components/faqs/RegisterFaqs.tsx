@@ -1,4 +1,4 @@
-import { RIDER_FAQS, RESTAURANT_FAQS } from "@/src/config/faqs";
+import { RIDER_FAQS, RESTAURANT_FAQS } from "../../config/faqs";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 

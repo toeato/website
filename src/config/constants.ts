@@ -8,15 +8,3 @@ export const NEPAL_CITIES = [
   "Chitwan / Bharatpur",
   "Other City in Nepal",
 ];
-
-export const CUISINE_OPTIONS = [
-  "Momo & Fast Food",
-  "Newari Specialties",
-  "Thakali Khana Sets",
-  "Biryani & Mughlai",
-  "Continental & Cafe",
-  "Pizza, Burgers & Bakery",
-  "Pure Vegetarian & Sweets",
-  "Chinese & Pan-Asian",
-  "Traditional Nepali Khaja",
-];

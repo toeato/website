@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { ChefHat, CheckCircle2, ArrowRight, Bell } from "lucide-react";
-import { MagneticButton } from "./MagneticButton";
-import { SAMPLE_MENU, TOEATO_INFO } from "../data/mockData";
+import { ChefHat, CheckCircle2, Bell } from "lucide-react";
+import { SAMPLE_MENU } from "../data/mockData";
 
 export const RestaurantSuite: React.FC = () => {
   const [orderConfirmed, setOrderConfirmed] = useState(true);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import {
   Bike,
   Navigation,
@@ -10,15 +10,6 @@ import {
 import { MagneticButton } from "./MagneticButton";
 
 export const DeliveryExperience: React.FC = () => {
-  const [activeStep, setActiveStep] = useState(1);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveStep((prev) => (prev % 3) + 1);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <section
       className="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden"

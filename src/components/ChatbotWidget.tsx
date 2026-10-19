@@ -54,7 +54,7 @@ export const ChatbotWidget: React.FC = () => {
   const [hasUnread, setHasUnread] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const [sendChatMessage, { isLoading: isChatSending }] = useSendChatMessageMutation();
+  const [sendChatMessage] = useSendChatMessageMutation();
 
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);

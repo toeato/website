@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { LayoutDashboard, Shield, Search, ExternalLink } from "lucide-react";
-import { ADMIN_ROLES, TOEATO_INFO } from "../data/mockData";
+import { LayoutDashboard, Shield } from "lucide-react";
+import { ADMIN_ROLES } from "../data/mockData";
 
 const SAMPLE_DASHBOARD_ORDERS = [
   {
