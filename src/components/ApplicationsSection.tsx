@@ -40,7 +40,7 @@ export const ApplicationsSection: React.FC = () => {
         </div>
 
         {/* Interactive Application Container */}
-        <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/90 overflow-hidden">
+        <div className="max-w-7xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/90 overflow-hidden">
           {/* Role Navigation Bar */}
           <div className="grid grid-cols-3 border-b border-slate-200 bg-slate-50/70 p-2 gap-2">
             <button

@@ -185,26 +185,20 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
-                <a
-                  href={TOEATO_INFO.privacyPolicy}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-slate-900 transition-colors"
+                <Link
+                  to="/privacy-policy"
+                  className="hover:text-slate-900 transition-colors"
                 >
-                  <span>Privacy Policy</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-400" />
-                </a>
+                  Privacy Policy
+                </Link>
               </li>
               <li>
-                <a
-                  href={TOEATO_INFO.deleteAccount}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-slate-900 transition-colors"
+                <Link
+                  to="/delete_account"
+                  className="hover:text-slate-900 transition-colors"
                 >
-                  <span>Delete Account</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-400" />
-                </a>
+                  Delete Account
+                </Link>
               </li>
               <li>
                 <Link

@@ -53,6 +53,39 @@ function apiDevMiddleware(): Plugin {
         }
       });
 
+      // Account Deletion endpoints
+      const handleAccountDeletion = (req: any, res: any) => {
+        if (req.method === 'POST') {
+          let body = '';
+          req.on('data', (chunk: any) => {
+            body += chunk;
+          });
+          req.on('end', () => {
+            const referenceId = `TOEATO-DEL-${Math.floor(10000 + Math.random() * 90000)}`;
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(
+              JSON.stringify({
+                success: true,
+                message: 'Account deletion request received',
+                data: {
+                  id: referenceId,
+                  referenceId,
+                  status: 'pending',
+                  createdAt: new Date().toISOString(),
+                },
+              }),
+            );
+          });
+        } else {
+          res.statusCode = 405;
+          res.end();
+        }
+      };
+
+      server.middlewares.use('/api/v1/account-deletions', handleAccountDeletion);
+      server.middlewares.use('/api/delete-account', handleAccountDeletion);
+
       // Chat API endpoint
       server.middlewares.use('/api/chat', (req, res) => {
         if (req.method === 'POST') {

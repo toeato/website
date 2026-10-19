@@ -8,8 +8,8 @@ export const TOEATO_INFO = {
   email: "toeato1@gmail.com",
   website: "https://toeato.com",
   customerWeb: "https://app.toeato.com",
-  privacyPolicy: "https://toeato.com/privacy-policy",
-  deleteAccount: "https://toeato.com/delete_account",
+  privacyPolicy: "/privacy-policy",
+  deleteAccount: "/delete_account",
   // googlePlay: ,
   // appStore: ,
   apps: {

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -12,6 +12,7 @@ import {
   Copy,
   Flame,
   ArrowRight,
+  Square,
 } from "lucide-react";
 import { TOEATO_KNOWLEDGE_BASE, matchKnowledge } from "../data/toeatoKnowledge";
 
@@ -26,6 +27,7 @@ interface ChatMessage {
     isExternal?: boolean;
   };
   source?: string;
+  isTyping?: boolean;
 }
 
 const INITIAL_GREETING: ChatMessage = {
@@ -47,28 +49,168 @@ export const ChatbotWidget: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_GREETING]);
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const typingTimerRef = useRef<number | null>(null);
+  const stopTypingRef = useRef<(() => void) | null>(null);
   const navigate = useNavigate();
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const scrollToBottom = useCallback((smooth = false) => {
+    if (messagesContainerRef.current) {
+      if (smooth) {
+        messagesContainerRef.current.scrollTo({
+          top: messagesContainerRef.current.scrollHeight,
+          behavior: "smooth",
+        });
+      } else {
+        messagesContainerRef.current.scrollTop =
+          messagesContainerRef.current.scrollHeight;
+      }
+    } else {
+      messagesEndRef.current?.scrollIntoView({
+        behavior: smooth ? "smooth" : "auto",
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
       setHasUnread(false);
-      scrollToBottom();
+      scrollToBottom(true);
       setTimeout(() => inputRef.current?.focus(), 200);
     }
-  }, [isOpen, messages]);
+  }, [isOpen, scrollToBottom]);
+
+  // Clean up any ongoing typing timers on unmount
+  useEffect(() => {
+    return () => {
+      if (typingTimerRef.current) {
+        clearTimeout(typingTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Types out assistant responses gradually like ChatGPT
+  const streamBotResponse = (
+    fullText: string,
+    action?: { text: string; link: string; isExternal?: boolean },
+    source?: string
+  ) => {
+    setIsLoading(false);
+    setIsTyping(true);
+
+    const botMessageId = `assistant-${Date.now()}`;
+    const timestamp = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    const newBotMessage: ChatMessage = {
+      id: botMessageId,
+      role: "assistant",
+      content: "",
+      timestamp,
+      action,
+      source,
+      isTyping: true,
+    };
+
+    setMessages((prev) => [...prev, newBotMessage]);
+
+    if (typingTimerRef.current) {
+      clearTimeout(typingTimerRef.current);
+      typingTimerRef.current = null;
+    }
+
+    let currentIndex = 0;
+    const totalLength = fullText.length;
+
+    const stopTyping = () => {
+      if (typingTimerRef.current) {
+        clearTimeout(typingTimerRef.current);
+        typingTimerRef.current = null;
+      }
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === botMessageId
+            ? { ...m, content: fullText, isTyping: false }
+            : m
+        )
+      );
+      setIsTyping(false);
+      stopTypingRef.current = null;
+      scrollToBottom(true);
+      setTimeout(() => inputRef.current?.focus(), 100);
+    };
+
+    stopTypingRef.current = stopTyping;
+
+    const stepTyping = () => {
+      if (currentIndex >= totalLength) {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === botMessageId
+              ? { ...m, content: fullText, isTyping: false }
+              : m
+          )
+        );
+        setIsTyping(false);
+        typingTimerRef.current = null;
+        stopTypingRef.current = null;
+        scrollToBottom(true);
+        setTimeout(() => inputRef.current?.focus(), 100);
+        return;
+      }
+
+      const remaining = totalLength - currentIndex;
+      let step = 1;
+      if (remaining > 350) {
+        step = Math.min(remaining, Math.floor(Math.random() * 2) + 3); // 3-4 chars
+      } else if (remaining > 150) {
+        step = Math.min(remaining, Math.floor(Math.random() * 2) + 2); // 2-3 chars
+      } else if (remaining > 50) {
+        step = Math.min(remaining, Math.floor(Math.random() * 2) + 1); // 1-2 chars
+      } else {
+        step = 1;
+      }
+
+      currentIndex = Math.min(currentIndex + step, totalLength);
+      const currentSlice = fullText.slice(0, currentIndex);
+
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === botMessageId ? { ...m, content: currentSlice } : m
+        )
+      );
+
+      scrollToBottom(false);
+
+      // Natural pause cadence based on punctuation
+      const lastChar = currentSlice[currentSlice.length - 1];
+      let delay = 18;
+      if (lastChar === "." || lastChar === "!" || lastChar === "?") {
+        delay = 60;
+      } else if (lastChar === "\n") {
+        delay = 40;
+      } else if (lastChar === ",") {
+        delay = 32;
+      }
+
+      typingTimerRef.current = window.setTimeout(stepTyping, delay);
+    };
+
+    // Quick initial micro-delay to let the bubble render smoothly
+    typingTimerRef.current = window.setTimeout(stepTyping, 40);
+  };
 
   const handleSendMessage = async (textToSend?: string) => {
     const query = (textToSend || inputText).trim();
-    if (!query || isLoading) return;
+    if (!query || isLoading || isTyping) return;
 
     const userMessage: ChatMessage = {
       id: `user-${Date.now()}`,
@@ -106,20 +248,7 @@ export const ChatbotWidget: React.FC = () => {
         if (data.reply) {
           // Check if knowledge base has an action button matching the query
           const matched = matchKnowledge(query);
-
-          const botMessage: ChatMessage = {
-            id: `assistant-${Date.now()}`,
-            role: "assistant",
-            content: data.reply,
-            timestamp: new Date().toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
-            action: matched?.action,
-            source: data.source,
-          };
-          setMessages((prev) => [...prev, botMessage]);
-          setIsLoading(false);
+          streamBotResponse(data.reply, matched?.action, data.source);
           return;
         }
       }
@@ -147,20 +276,7 @@ export const ChatbotWidget: React.FC = () => {
       };
     }
 
-    const fallbackBotMessage: ChatMessage = {
-      id: `assistant-${Date.now()}`,
-      role: "assistant",
-      content: replyText,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-      action,
-      source: "knowledge-base",
-    };
-
-    setMessages((prev) => [...prev, fallbackBotMessage]);
-    setIsLoading(false);
+    streamBotResponse(replyText, action, "knowledge-base");
   };
 
   const handleActionClick = (action: {
@@ -183,7 +299,15 @@ export const ChatbotWidget: React.FC = () => {
   };
 
   const handleResetChat = () => {
+    if (typingTimerRef.current) {
+      clearTimeout(typingTimerRef.current);
+      typingTimerRef.current = null;
+    }
+    stopTypingRef.current = null;
+    setIsLoading(false);
+    setIsTyping(false);
     setMessages([INITIAL_GREETING]);
+    scrollToBottom(true);
   };
 
   return (
@@ -279,10 +403,22 @@ export const ChatbotWidget: React.FC = () => {
                     <h3 className="text-sm font-bold text-white font-display">
                       Toeato AI Guide
                     </h3>
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        isTyping
+                          ? "bg-rose-400 animate-ping"
+                          : isLoading
+                          ? "bg-amber-400 animate-pulse"
+                          : "bg-emerald-400 animate-pulse"
+                      }`}
+                    />
                   </div>
                   <p className="text-[11px] text-slate-400 font-mono">
-                    Birgunj Hub • Instant Q&A
+                    {isTyping
+                      ? "Writing response..."
+                      : isLoading
+                      ? "Thinking..."
+                      : "Birgunj Hub • Instant Q&A"}
                   </p>
                 </div>
               </div>
@@ -320,7 +456,8 @@ export const ChatbotWidget: React.FC = () => {
                   key={topic.id}
                   type="button"
                   onClick={() => handleSendMessage(topic.question)}
-                  className="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-slate-700 hover:text-[#fe3c5b] font-medium transition-colors border border-slate-200/80 shrink-0 whitespace-nowrap shadow-2xs"
+                  disabled={isLoading || isTyping}
+                  className="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-slate-700 hover:text-[#fe3c5b] font-medium transition-colors border border-slate-200/80 shrink-0 whitespace-nowrap shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {topic.label}
                 </button>
@@ -328,7 +465,10 @@ export const ChatbotWidget: React.FC = () => {
             </div>
 
             {/* Messages Scroll Area */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-gradient-to-b from-slate-50/50 to-white text-xs">
+            <div
+              ref={messagesContainerRef}
+              className="flex-1 p-4 overflow-y-auto space-y-4 bg-gradient-to-b from-slate-50/50 to-white text-xs"
+            >
               {messages.map((msg) => {
                 const isUser = msg.role === "user";
 
@@ -350,40 +490,84 @@ export const ChatbotWidget: React.FC = () => {
                           : "bg-white text-slate-800 border border-slate-200/80 rounded-tl-xs"
                       }`}
                     >
-                      {/* Markdown-like formatting helper */}
+                      {/* Markdown-like formatting helper with ChatGPT typewriter cursor */}
                       <div className="leading-relaxed whitespace-pre-wrap space-y-1 text-xs">
-                        {msg.content.split("\n\n").map((paragraph, pIdx) => {
-                          // Handle markdown bolding
-                          const formatted = paragraph
-                            .split(/(\*\*.*?\*\*)/g)
-                            .map((chunk, cIdx) => {
-                              if (
-                                chunk.startsWith("**") &&
-                                chunk.endsWith("**")
-                              ) {
+                        {msg.content === "" && msg.isTyping && (
+                          <div className="flex items-center min-h-[1.25rem]">
+                            <span
+                              className="chatbot-typing-cursor"
+                              aria-hidden="true"
+                            />
+                          </div>
+                        )}
+
+                        {msg.content
+                          .split("\n\n")
+                          .map((paragraph, pIdx, allParagraphs) => {
+                            const isLastParagraph =
+                              pIdx === allParagraphs.length - 1;
+                            const isHeader = paragraph.startsWith("### ");
+                            const cleanParagraph = isHeader
+                              ? paragraph.replace(/^###\s+/, "")
+                              : paragraph;
+
+                            // Handle unclosed bold markers smoothly while writing
+                            const boldParts = cleanParagraph.split("**");
+                            const isUnclosedBold = boldParts.length % 2 === 0;
+
+                            const formatted = boldParts.map((part, bIdx) => {
+                              if (!part) return null;
+                              const isBold =
+                                bIdx % 2 === 1 ||
+                                (isUnclosedBold &&
+                                  bIdx === boldParts.length - 1);
+
+                              if (isBold) {
                                 return (
                                   <strong
-                                    key={cIdx}
+                                    key={bIdx}
                                     className={
                                       isUser
                                         ? "text-rose-200"
                                         : "text-slate-950 font-bold"
                                     }
                                   >
-                                    {chunk.slice(2, -2)}
+                                    {part}
                                   </strong>
                                 );
                               }
-                              return chunk;
+                              return <span key={bIdx}>{part}</span>;
                             });
 
-                          return <p key={pIdx}>{formatted}</p>;
-                        })}
+                            return (
+                              <div
+                                key={pIdx}
+                                className={
+                                  isHeader
+                                    ? "font-bold text-slate-950 text-xs mt-1"
+                                    : ""
+                                }
+                              >
+                                {formatted}
+                                {msg.isTyping && isLastParagraph && (
+                                  <span
+                                    className="chatbot-typing-cursor"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </div>
+                            );
+                          })}
                       </div>
 
                       {/* Interactive Action Button if attached */}
-                      {msg.action && (
-                        <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-2">
+                      {msg.action && !msg.isTyping && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 5 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-2"
+                        >
                           <button
                             type="button"
                             onClick={() => handleActionClick(msg.action!)}
@@ -392,13 +576,13 @@ export const ChatbotWidget: React.FC = () => {
                             <span>{msg.action.text}</span>
                             <ArrowRight className="w-3 h-3" />
                           </button>
-                        </div>
+                        </motion.div>
                       )}
 
                       {/* Message Footer: Timestamp & Copy Button */}
                       <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-400 font-mono">
                         <span>{msg.timestamp}</span>
-                        {!isUser && (
+                        {!isUser && !msg.isTyping && (
                           <button
                             type="button"
                             onClick={() => copyToClipboard(msg.id, msg.content)}
@@ -418,7 +602,7 @@ export const ChatbotWidget: React.FC = () => {
                 );
               })}
 
-              {/* Typing indicator */}
+              {/* Thinking / Fetching indicator */}
               {isLoading && (
                 <div className="flex items-start gap-2.5">
                   <div className="w-7 h-7 rounded-lg bg-rose-50 text-[#fe3c5b] border border-rose-200 flex items-center justify-center shrink-0 mt-0.5">
@@ -449,20 +633,39 @@ export const ChatbotWidget: React.FC = () => {
                   type="text"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  placeholder="Ask about team, KOT, registration..."
-                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] transition-all"
+                  placeholder={
+                    isTyping
+                      ? "Toeato AI is writing..."
+                      : isLoading
+                      ? "Waiting for response..."
+                      : "Ask about team, KOT, registration..."
+                  }
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                   id="chatbot-input-field"
-                  disabled={isLoading}
+                  disabled={isLoading || isTyping}
                 />
-                <button
-                  type="submit"
-                  disabled={!inputText.trim() || isLoading}
-                  className="w-9 h-9 rounded-xl bg-[#fe3c5b] hover:bg-[#e02847] disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center transition-all shadow-xs shrink-0"
-                  aria-label="Send query"
-                  id="chatbot-send-btn"
-                >
-                  <Send className="w-4 h-4" />
-                </button>
+                {isTyping ? (
+                  <button
+                    type="button"
+                    onClick={() => stopTypingRef.current?.()}
+                    className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center transition-all shadow-xs shrink-0"
+                    title="Stop writing"
+                    aria-label="Stop writing"
+                    id="chatbot-stop-btn"
+                  >
+                    <Square className="w-3.5 h-3.5 fill-current text-white" />
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    disabled={!inputText.trim() || isLoading}
+                    className="w-9 h-9 rounded-xl bg-[#fe3c5b] hover:bg-[#e02847] disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center transition-all shadow-xs shrink-0"
+                    aria-label="Send query"
+                    id="chatbot-send-btn"
+                  >
+                    <Send className="w-4 h-4" />
+                  </button>
+                )}
               </form>
             </div>
           </motion.div>

@@ -16,6 +16,8 @@ import { SolutionsPage } from "./pages/SolutionsPage";
 import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
 import { RegistrationPage } from "./pages/RegistrationPage";
+import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
+import { DeleteAccountPage } from "./pages/DeleteAccountPage";
 
 // Scroll to top helper on route transition
 function ScrollToTop() {
@@ -70,6 +72,22 @@ function MainAppLayout() {
               <Route
                 path="/partner-registration"
                 element={<RegistrationPage />}
+              />
+              <Route
+                path="/privacy-policy"
+                element={<PrivacyPolicyPage />}
+              />
+              <Route
+                path="/privacy"
+                element={<PrivacyPolicyPage />}
+              />
+              <Route
+                path="/delete_account"
+                element={<DeleteAccountPage />}
+              />
+              <Route
+                path="/delete-account"
+                element={<DeleteAccountPage />}
               />
               <Route path="*" element={<HomePage />} />
             </Routes>

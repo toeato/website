@@ -356,6 +356,53 @@ Visit **/register?role=restaurant** and complete the simple 3-step wizard in und
       "call",
     ],
   },
+  {
+    id: "privacy",
+    label: "Privacy & Data Safety",
+    iconName: "ShieldCheck",
+    question: "What is Toeato's privacy policy and data safety commitment?",
+    badge: "Legal",
+    summary:
+      "Toeato does not collect or share personal user data, and all communications are encrypted.",
+    answer: `### Toeato Privacy & Data Safety Commitments 🛡️\n\n• **No Personal Data Collected**: We do not collect personal data from users through the app.\n• **No Third-Party Sharing**: We do not sell or share user data with third parties.\n• **Encrypted in Transit**: All communications between the app and our services use TLS 1.3 / HTTPS encryption.\n• **Account Deletion**: Users can request account and associated data deletion at any time.\n• **Google Play Compliance**: Fully compliant with the Google Play Families Policy.\n\nRead our comprehensive legal policy at **/privacy-policy**!`,
+    action: {
+      text: "View Privacy Policy",
+      link: "/privacy-policy",
+    },
+    keywords: [
+      "privacy",
+      "policy",
+      "data safety",
+      "security",
+      "encryption",
+      "tracking",
+      "terms",
+      "legal",
+    ],
+  },
+  {
+    id: "delete-account",
+    label: "Account Deletion",
+    iconName: "Trash2",
+    question: "How do I request account deletion on Toeato?",
+    badge: "Account",
+    summary:
+      "Submit an account deletion request for your Toeato user account and associated data.",
+    answer: `### Requesting Toeato Account Deletion 🗑️\n\nUsers can request permanent deletion of their Toeato account and associated records in accordance with our data-safety commitments.\n\n• **Submit Online Form**: Complete the request at **/delete_account** with your registered Name, Mobile Number, and Email.\n• **Verification**: Our support team will verify your identity before processing.\n• **Permanent Action**: Account deletion is permanent once completed.\n• **Support Desk**: You can also email us directly at **toeato1@gmail.com** or call **+977 9814245916**.`,
+    action: {
+      text: "Open Deletion Form",
+      link: "/delete_account",
+    },
+    keywords: [
+      "delete account",
+      "remove account",
+      "delete data",
+      "close account",
+      "delete my profile",
+      "cancel account",
+      "erasure",
+    ],
+  },
 ];
 
 // Smart topic suggestions for quick chips

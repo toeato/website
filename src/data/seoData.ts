@@ -611,4 +611,142 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
       ],
     },
   },
+  "/privacy-policy": {
+    title: "Privacy policy — Toeato",
+    description:
+      "Read Toeato's privacy and data-safety commitments: encryption in transit, deletion requests, and no third-party sharing.",
+    keywords:
+      "Toeato privacy policy, food delivery privacy Nepal, data safety commitments, user data deletion, encryption in transit",
+    canonicalUrl: "https://toeato.com/privacy-policy",
+    ogTitle: "Privacy policy — Toeato",
+    ogDescription:
+      "Read Toeato's privacy and data-safety commitments: encryption in transit, deletion requests, and no third-party sharing.",
+    ogImage: "https://toeato.com/og-image-platform.png",
+    ogType: "website",
+    twitterTitle: "Privacy policy — Toeato",
+    twitterDescription:
+      "Read Toeato's privacy and data-safety commitments: encryption in transit, deletion requests, and no third-party sharing.",
+    structuredData: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          name: "Privacy policy — Toeato",
+          url: "https://toeato.com/privacy-policy",
+          description:
+            "Read Toeato's privacy and data-safety commitments: encryption in transit, deletion requests, and no third-party sharing.",
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://toeato.com/privacy-policy#breadcrumb",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: "https://toeato.com",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Privacy Policy",
+              item: "https://toeato.com/privacy-policy",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  "/delete_account": {
+    title: "Delete account — Toeato",
+    description:
+      "Request deletion of your Toeato account and associated data in accordance with our data safety commitments.",
+    keywords:
+      "delete account, account deletion, privacy, data removal, Toeato account",
+    canonicalUrl: "https://toeato.com/delete_account",
+    ogTitle: "Delete account — Toeato",
+    ogDescription:
+      "Request deletion of your Toeato account and associated data in accordance with our data safety commitments.",
+    ogImage: "https://toeato.com/og-image-platform.png",
+    ogType: "website",
+    twitterTitle: "Delete account — Toeato",
+    twitterDescription:
+      "Request deletion of your Toeato account and associated data in accordance with our data safety commitments.",
+    structuredData: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          name: "Delete account — Toeato",
+          url: "https://toeato.com/delete_account",
+          description:
+            "Request deletion of your Toeato account and associated data.",
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://toeato.com/delete_account#breadcrumb",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: "https://toeato.com",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Delete Account",
+              item: "https://toeato.com/delete_account",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  "/delete-account": {
+    title: "Delete account — Toeato",
+    description:
+      "Request deletion of your Toeato account and associated data in accordance with our data safety commitments.",
+    keywords:
+      "delete account, account deletion, privacy, data removal, Toeato account",
+    canonicalUrl: "https://toeato.com/delete_account",
+    ogTitle: "Delete account — Toeato",
+    ogDescription:
+      "Request deletion of your Toeato account and associated data in accordance with our data safety commitments.",
+    ogImage: "https://toeato.com/og-image-platform.png",
+    ogType: "website",
+    twitterTitle: "Delete account — Toeato",
+    twitterDescription:
+      "Request deletion of your Toeato account and associated data in accordance with our data safety commitments.",
+    structuredData: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          name: "Delete account — Toeato",
+          url: "https://toeato.com/delete_account",
+          description:
+            "Request deletion of your Toeato account and associated data.",
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://toeato.com/delete-account#breadcrumb",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: "https://toeato.com",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Delete Account",
+              item: "https://toeato.com/delete_account",
+            },
+          ],
+        },
+      ],
+    },
+  },
 };

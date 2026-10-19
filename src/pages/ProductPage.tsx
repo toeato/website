@@ -295,7 +295,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onOpenAppModal }) => {
           className="py-20 bg-white border-t border-slate-100"
           id="product-faqs"
         >
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
                 <HelpCircle className="w-3.5 h-3.5" />
