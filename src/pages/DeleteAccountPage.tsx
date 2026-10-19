@@ -290,9 +290,9 @@ export const DeleteAccountPage: React.FC = () => {
                       <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
                         Request Received
                       </span>
-                      <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 mt-2">
+                      <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 mt-2">
                         Account Deletion Requested
-                      </h3>
+                      </h2>
                       <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                         Your request has been successfully recorded. Our operations
                         team will review your identity and commence the deletion
@@ -499,6 +499,7 @@ export const DeleteAccountPage: React.FC = () => {
                     {/* Submit button */}
                     <button
                       type="submit"
+                      aria-label="Submit account deletion request"
                       disabled={
                         !name.trim() || !mobile.trim() || !email.trim() || loading || isApiLoading
                       }
@@ -697,9 +698,9 @@ export const DeleteAccountPage: React.FC = () => {
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#fe3c5b]">
                 Data Audit & Transparency
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900 mt-1">
                 Detailed Data Treatment Schedule
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 How every category of user information is handled upon deletion approval.
               </p>

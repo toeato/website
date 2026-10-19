@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -11,13 +11,35 @@ import { Footer } from "./components/Footer";
 import { ChatbotWidget } from "./components/ChatbotWidget";
 import { SEO } from "./components/SEO";
 import { HomePage } from "./pages/HomePage";
-import { ProductPage } from "./pages/ProductPage";
-import { SolutionsPage } from "./pages/SolutionsPage";
-import { AboutPage } from "./pages/AboutPage";
-import { ContactPage } from "./pages/ContactPage";
-import { RegistrationPage } from "./pages/RegistrationPage";
-import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
-import { DeleteAccountPage } from "./pages/DeleteAccountPage";
+
+// Lazy-loaded secondary routes for optimal initial page-load performance & TBT
+const ProductPage = lazy(() =>
+  import("./pages/ProductPage").then((m) => ({ default: m.ProductPage })),
+);
+const SolutionsPage = lazy(() =>
+  import("./pages/SolutionsPage").then((m) => ({ default: m.SolutionsPage })),
+);
+const AboutPage = lazy(() =>
+  import("./pages/AboutPage").then((m) => ({ default: m.AboutPage })),
+);
+const ContactPage = lazy(() =>
+  import("./pages/ContactPage").then((m) => ({ default: m.ContactPage })),
+);
+const RegistrationPage = lazy(() =>
+  import("./pages/RegistrationPage").then((m) => ({
+    default: m.RegistrationPage,
+  })),
+);
+const PrivacyPolicyPage = lazy(() =>
+  import("./pages/PrivacyPolicyPage").then((m) => ({
+    default: m.PrivacyPolicyPage,
+  })),
+);
+const DeleteAccountPage = lazy(() =>
+  import("./pages/DeleteAccountPage").then((m) => ({
+    default: m.DeleteAccountPage,
+  })),
+);
 
 // Scroll to top helper on route transition
 function ScrollToTop() {
@@ -62,35 +84,47 @@ function MainAppLayout() {
             }}
             className="flex-1 flex flex-col"
           >
-            <Routes location={location}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/product" element={<ProductPage />} />
-              <Route path="/solutions" element={<SolutionsPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/register" element={<RegistrationPage />} />
-              <Route
-                path="/partner-registration"
-                element={<RegistrationPage />}
-              />
-              <Route
-                path="/privacy-policy"
-                element={<PrivacyPolicyPage />}
-              />
-              <Route
-                path="/privacy"
-                element={<PrivacyPolicyPage />}
-              />
-              <Route
-                path="/delete_account"
-                element={<DeleteAccountPage />}
-              />
-              <Route
-                path="/delete-account"
-                element={<DeleteAccountPage />}
-              />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
+            <Suspense
+              fallback={
+                <div
+                  className="min-h-[50vh] flex items-center justify-center"
+                  role="status"
+                  aria-label="Loading page"
+                >
+                  <div className="w-8 h-8 border-3 border-[#fe3c5b] border-t-transparent rounded-full animate-spin" />
+                </div>
+              }
+            >
+              <Routes location={location}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/product" element={<ProductPage />} />
+                <Route path="/solutions" element={<SolutionsPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/register" element={<RegistrationPage />} />
+                <Route
+                  path="/partner-registration"
+                  element={<RegistrationPage />}
+                />
+                <Route
+                  path="/privacy-policy"
+                  element={<PrivacyPolicyPage />}
+                />
+                <Route
+                  path="/privacy"
+                  element={<PrivacyPolicyPage />}
+                />
+                <Route
+                  path="/delete_account"
+                  element={<DeleteAccountPage />}
+                />
+                <Route
+                  path="/delete-account"
+                  element={<DeleteAccountPage />}
+                />
+                <Route path="*" element={<HomePage />} />
+              </Routes>
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </div>

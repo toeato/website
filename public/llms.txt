@@ -1,0 +1,31 @@
+# Toeato — Food Delivery & Restaurant Platform
+
+> Toeato (To Eat, Order Us) is Nepal's premier hyper-local food delivery network and full-stack restaurant software platform based in Birgunj, Parsa, Nepal. It powers integrated customer ordering apps, smart Kitchen Order Ticketing (KOT), real-time courier dispatch logistics, and multi-unit administrative telemetry.
+
+## Platform Pages & Docs
+
+- [Home](https://toeato.com/): Comprehensive overview of Toeato food delivery ecosystem, live telemetry, and customer app features.
+- [Product Architecture](https://toeato.com/product): Deep dive into Kitchen Order Ticketing (KOT), batch dispatch algorithms, driver route optimization, and admin telemetry.
+- [Solutions](https://toeato.com/solutions): Tailored solutions for independent restaurants, multi-branch franchises, cloud kitchens, and delivery riders.
+- [Live Simulator](https://toeato.com/simulation): Interactive GIS simulation of order dispatch, rider matching, and telemetry in Birgunj.
+- [Partner Registration](https://toeato.com/register): Online onboarding for restaurants to digitize menus and riders to join the courier fleet.
+- [About Toeato](https://toeato.com/about): Mission, leadership team, operations hub at Adarshnagar, Birgunj, and tech stack details.
+- [Contact Support](https://toeato.com/contact): Direct phone, email, and office contact information for customer and merchant support.
+- [Privacy Policy](https://toeato.com/privacy-policy): Detailed privacy policy, data collection policies, user rights, and regulatory compliance.
+- [Account Deletion](https://toeato.com/delete_account): Self-service account deletion request portal and data retention procedures.
+
+## Key Capabilities
+
+- **Customer Ordering Apps**: Native Android & iOS apps with real-time GPS tracking, eSewa/Khalti digital wallets, and instant reordering.
+- **Kitchen Order Ticketing (KOT)**: Android tablet app for kitchen display systems, sound notifications, and instant prep status sync.
+- **Rider Fleet Dispatch**: Automated dispatch matrix assigning orders to nearest couriers based on distance, traffic, and thermal bag capacity.
+- **Administrative Telemetry**: Real-time business intelligence dashboard with live GMV, heatmaps, rider tracking, and financial reconciliation.
+
+## Contact & Location
+
+- **Company**: Toeato Pvt. Ltd.
+- **Address**: Main Road, Adarshnagar, Birgunj-10, Parsa, Madhesh Province, Nepal 44300
+- **Phone**: +977 9814245916
+- **Email**: toeato1@gmail.com
+- **Website**: https://toeato.com
+

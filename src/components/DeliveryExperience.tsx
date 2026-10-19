@@ -58,9 +58,9 @@ export const DeliveryExperience: React.FC = () => {
                     <Bike className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="text-xs font-extrabold text-white">
+                    <p className="text-xs font-extrabold text-white">
                       Rider: Ramesh Thapa
-                    </h5>
+                    </p>
                     <p className="text-[10px] text-slate-400 font-mono">
                       ID: RDR-042 • Birgunj Central Fleet
                     </p>
@@ -150,7 +150,10 @@ export const DeliveryExperience: React.FC = () => {
                   <button className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors">
                     Slide to Confirm Pickup
                   </button>
-                  <button className="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition-colors">
+                  <button
+                    className="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition-colors"
+                    aria-label="Call customer for delivery coordination"
+                  >
                     <PhoneCall className="w-4 h-4" />
                   </button>
                 </div>
@@ -192,9 +195,9 @@ export const DeliveryExperience: React.FC = () => {
                   <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                     <TrendingUp className="w-4 h-4" />
                   </div>
-                  <h4 className="text-base font-bold text-white">
+                  <h3 className="text-base font-bold text-white">
                     SalaryPayments & Transparent Compensation
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Every kilometer and delivery is systematically recorded in
@@ -212,9 +215,9 @@ export const DeliveryExperience: React.FC = () => {
                   <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
                     <Navigation className="w-4 h-4" />
                   </div>
-                  <h4 className="text-base font-bold text-white">
+                  <h3 className="text-base font-bold text-white">
                     Smart Traffic & Route Optimization
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Algorithms calculate shortest traversal times across local
@@ -228,9 +231,9 @@ export const DeliveryExperience: React.FC = () => {
                   <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
                     <Award className="w-4 h-4" />
                   </div>
-                  <h4 className="text-base font-bold text-white">
+                  <h3 className="text-base font-bold text-white">
                     Peak-Rush Delivery Incentives
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Surge incentives during monsoon showers, festival periods

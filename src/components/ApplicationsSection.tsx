@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import {
   Smartphone,
@@ -42,9 +43,12 @@ export const ApplicationsSection: React.FC = () => {
         {/* Interactive Application Container */}
         <div className="max-w-7xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/90 overflow-hidden">
           {/* Role Navigation Bar */}
-          <div className="grid grid-cols-3 border-b border-slate-200 bg-slate-50/70 p-2 gap-2">
+          <div className="grid grid-cols-3 border-b border-slate-200 bg-slate-50/70 p-2 gap-2" role="tablist" aria-label="Toeato Applications Suites">
             <button
               onClick={() => setSelectedRole("customer")}
+              role="tab"
+              aria-selected={selectedRole === "customer"}
+              aria-label="Customer Suite: Android, iOS, and Web ordering applications"
               className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                 selectedRole === "customer"
                   ? "bg-white text-[#FE3C5B] shadow-sm ring-1 ring-slate-200"
@@ -63,6 +67,9 @@ export const ApplicationsSection: React.FC = () => {
 
             <button
               onClick={() => setSelectedRole("restaurant")}
+              role="tab"
+              aria-selected={selectedRole === "restaurant"}
+              aria-label="Restaurant Suite: Web dashboard and Android KOT tablets"
               className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                 selectedRole === "restaurant"
                   ? "bg-white text-amber-700 shadow-sm ring-1 ring-slate-200"
@@ -81,6 +88,9 @@ export const ApplicationsSection: React.FC = () => {
 
             <button
               onClick={() => setSelectedRole("delivery")}
+              role="tab"
+              aria-selected={selectedRole === "delivery"}
+              aria-label="Rider Fleet: Android courier app and navigation"
               className={`py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                 selectedRole === "delivery"
                   ? "bg-white text-emerald-700 shadow-sm ring-1 ring-slate-200"
@@ -351,22 +361,22 @@ export const ApplicationsSection: React.FC = () => {
                     <span>Download Restaurant App</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </MagneticButton>
-                  <a
-                    href="/register?role=restaurant"
+                  <Link
+                    to="/register?role=restaurant"
                     className="flex items-center gap-2 px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shadow-md transition-all"
                     id="section-restaurant-register-btn"
                   >
                     <Store className="w-4 h-4 text-amber-400" />
                     <span>Register Restaurant Kitchen</span>
-                  </a>
+                  </Link>
 
-                  <a
-                    href="/contact?role=restaurant"
+                  <Link
+                    to="/contact?role=restaurant"
                     className="flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-colors ml-auto"
                   >
                     <span>Request Tablet APK</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
-                  </a>
+                  </Link>
                 </div>
               </motion.div>
             )}
@@ -473,22 +483,22 @@ export const ApplicationsSection: React.FC = () => {
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </MagneticButton>
 
-                  <a
-                    href="/register?role=rider"
+                  <Link
+                    to="/register?role=rider"
                     className="flex items-center gap-2 px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shadow-md transition-all"
                     id="section-rider-register-btn"
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     <span>Apply as Delivery Partner</span>
-                  </a>
+                  </Link>
 
-                  <a
-                    href="/contact?role=delivery"
+                  <Link
+                    to="/contact?role=delivery"
                     className="flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-colors ml-auto"
                   >
                     <span>Rider Support</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
-                  </a>
+                  </Link>
                 </div>
               </motion.div>
             )}

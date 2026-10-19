@@ -204,6 +204,8 @@ export const EcosystemDiagram: React.FC = () => {
                 <button
                   key={step.id}
                   onClick={() => setSelectedStep(step)}
+                  aria-label={`Step ${idx + 1}: ${step.name}`}
+                  aria-pressed={isSelected}
                   className={`flex flex-col items-center text-center p-3 rounded-2xl transition-all duration-200 group relative ${
                     isSelected
                       ? "bg-[#fe3c5b] text-white shadow-lg shadow-rose-600/25 scale-105 z-10"

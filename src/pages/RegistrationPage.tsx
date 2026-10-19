@@ -287,6 +287,7 @@ export const RegistrationPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleTypeChange("restaurant")}
+                      aria-label="Select Restaurant Partner Registration"
                       className={`flex items-center gap-3.5 p-3.5 rounded-2xl border text-left transition-all ${
                         formData.partnerType === "restaurant"
                           ? "bg-white border-[#fe3c5b] shadow-sm ring-2 ring-[#fe3c5b]/15"
@@ -321,6 +322,7 @@ export const RegistrationPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleTypeChange("delivery")}
+                      aria-label="Select Delivery Partner Registration"
                       className={`flex items-center gap-3.5 p-3.5 rounded-2xl border text-left transition-all ${
                         formData.partnerType === "delivery"
                           ? "bg-white border-emerald-600 shadow-sm ring-2 ring-emerald-600/15"
@@ -540,7 +542,7 @@ export const RegistrationPage: React.FC = () => {
                       {/* Full Name */}
                       <div className="sm:col-span-2">
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
+                          <label htmlFor="partner-fullname-input" className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
                             {formData.partnerType === "restaurant"
                               ? "Owner / Primary Contact Name *"
                               : "Full Legal Name *"}
@@ -592,7 +594,7 @@ export const RegistrationPage: React.FC = () => {
                       {/* Mobile Number (+977) */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
+                          <label htmlFor="partner-phone-input" className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
                             Mobile Number (+977) *
                           </label>
                           {getFieldFeedback("phone", formData.phone)
@@ -640,7 +642,7 @@ export const RegistrationPage: React.FC = () => {
                       {/* Email Address */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
+                          <label htmlFor="partner-email-input" className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
                             Email Address *
                           </label>
                           {getFieldFeedback("email", formData.email)
@@ -682,7 +684,7 @@ export const RegistrationPage: React.FC = () => {
                       {/* City */}
                       <div className="sm:col-span-2">
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
+                          <label htmlFor="partner-city-select" className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
                             Operating City / Hub *
                           </label>
                           {getFieldFeedback("city", formData.city).isValid && (
@@ -723,7 +725,7 @@ export const RegistrationPage: React.FC = () => {
                       {/* Address */}
                       <div className="sm:col-span-2">
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
+                          <label htmlFor="partner-address-input" className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
                             {formData.partnerType === "restaurant"
                               ? "Restaurant Location / Landmark / Ward *"
                               : "Residential Address / Tole / Ward *"}
@@ -797,6 +799,11 @@ export const RegistrationPage: React.FC = () => {
                       <button
                         type="submit"
                         disabled={isSubmitting || isApiSubmitting}
+                        aria-label={
+                          formData.partnerType === "restaurant"
+                            ? "Register Restaurant Partner"
+                            : "Register Delivery Partner"
+                        }
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#fe3c5b] hover:bg-[#e02847] text-white text-sm font-bold shadow-lg shadow-rose-600/25 transition-all hover:scale-102 disabled:opacity-70 cursor-pointer"
                         id="form-submit-registration-btn"
                       >

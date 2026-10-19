@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import {
   ShieldCheck,
@@ -30,7 +31,7 @@ const cardVariants = {
     scale: 1,
     transition: {
       duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
@@ -82,15 +83,13 @@ export const TrustAndSecuritySection: React.FC = () => {
               and consumer protection, users can request complete erasure of
               their account, saved addresses, and profile data anytime.
             </p>
-            <a
-              href={TOEATO_INFO.deleteAccount}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={TOEATO_INFO.deleteAccount}
               className="inline-flex items-center gap-1 text-xs font-bold text-[#fe3c5b] hover:text-[#e02847] transition-colors"
             >
               <span>Visit Account Deletion Portal</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            </Link>
           </motion.div>
 
           {/* Card 2: Transit Encryption & Telemetry Privacy */}
@@ -109,15 +108,13 @@ export const TrustAndSecuritySection: React.FC = () => {
               Location telemetry is only gathered during active order delivery
               cycles and never sold or shared with third-party advertisers.
             </p>
-            <a
-              href={TOEATO_INFO.privacyPolicy}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={TOEATO_INFO.privacyPolicy}
               className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors"
             >
               <span>Read Official Privacy Policy</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            </Link>
           </motion.div>
 
           {/* Card 3: Registered Office & Verified Legal Entity */}

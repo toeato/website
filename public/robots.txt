@@ -10,6 +10,8 @@ Allow: /about
 Allow: /contact
 Allow: /register
 Allow: /partner-registration
+Allow: /privacy-policy
+Allow: /delete_account
 
 # Disallow internal API endpoints and utility assets from search index
 Disallow: /api/

@@ -107,14 +107,18 @@ export const AdminDashboardPreview: React.FC = () => {
                   <img
                     src="/logo.png"
                     alt="Toeato Admin"
+                    width="36"
+                    height="36"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="text-sm font-extrabold text-slate-900 tracking-tight font-display">
+                    <h3 className="text-sm font-extrabold text-slate-900 tracking-tight font-display">
                       Toeato Admin
-                    </h4>
+                    </h3>
                     <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-rose-50 text-[#FE3C5B] border border-rose-200 font-mono">
                       {selectedRole.key}
                     </span>

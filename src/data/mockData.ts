@@ -8,6 +8,7 @@ export const TOEATO_INFO = {
   email: "toeato1@gmail.com",
   website: "https://toeato.com",
   customerWeb: "https://app.toeato.com",
+  dashboard: "https://admin.toeato.com",
   privacyPolicy: "/privacy-policy",
   deleteAccount: "/delete_account",
   // googlePlay: ,
@@ -98,7 +99,7 @@ export const SAMPLE_RESTAURANTS: Restaurant[] = [
     address: "Ghantaghar Chowk, Birgunj-10",
     status: "open",
     image:
-      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=200&auto=format&fit=crop&q=70&fm=webp",
   },
   {
     id: "rest-2",
@@ -116,7 +117,7 @@ export const SAMPLE_RESTAURANTS: Restaurant[] = [
     address: "Adarshanagar, Birgunj",
     status: "open",
     image:
-      "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=200&auto=format&fit=crop&q=70&fm=webp",
   },
   {
     id: "rest-3",
@@ -134,7 +135,7 @@ export const SAMPLE_RESTAURANTS: Restaurant[] = [
     address: "Link Road, Birgunj",
     status: "open",
     image:
-      "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200&auto=format&fit=crop&q=70&fm=webp",
   },
   {
     id: "rest-4",
@@ -152,7 +153,7 @@ export const SAMPLE_RESTAURANTS: Restaurant[] = [
     address: "Maisthan Chowk, Birgunj",
     status: "open",
     image:
-      "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=200&auto=format&fit=crop&q=70&fm=webp",
   },
   {
     id: "rest-5",
@@ -170,7 +171,7 @@ export const SAMPLE_RESTAURANTS: Restaurant[] = [
     address: "Bharat Chowk, Kalaiya-1, Bara",
     status: "open",
     image:
-      "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1544025162-d76694265947?w=200&auto=format&fit=crop&q=70&fm=webp",
   },
 ];
 

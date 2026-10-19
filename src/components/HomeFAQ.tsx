@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ChevronDown,
@@ -131,9 +132,11 @@ export const HomeFAQ: React.FC = () => {
               >
                 <button
                   type="button"
+                  id={`faq-btn-${idx}`}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 bg-white hover:bg-slate-50/80 transition-colors focus:outline-none"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
                 >
                   <span className="font-bold text-slate-900 text-sm sm:text-base font-display">
                     {faq.question}
@@ -161,7 +164,12 @@ export const HomeFAQ: React.FC = () => {
                       }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 sm:px-6 pb-6 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 bg-slate-50/40 whitespace-pre-line">
+                      <div
+                        id={`faq-answer-${idx}`}
+                        role="region"
+                        aria-labelledby={`faq-btn-${idx}`}
+                        className="px-5 sm:px-6 pb-6 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 bg-slate-50/40 whitespace-pre-line"
+                      >
                         {faq.answer}
                       </div>
                     </motion.div>
@@ -173,14 +181,14 @@ export const HomeFAQ: React.FC = () => {
         </div>
 
         {/* Still have questions? */}
-        <div className="mt-12 text-center text-xs text-slate-500">
+        <div className="mt-12 text-center text-xs text-slate-600">
           <span>Still have questions about our restaurant platform? </span>
-          <a
-            href="/contact"
+          <Link
+            to="/contact"
             className="font-bold text-[#FE3C5B] hover:underline"
           >
             Contact our operations team in Birgunj
-          </a>
+          </Link>
         </div>
       </div>
     </section>

@@ -78,6 +78,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAppModal }) => {
               <img
                 src="/logo.png"
                 alt="Toeato"
+                width="36"
+                height="36"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -205,6 +207,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAppModal }) => {
             <div className="relative" ref={appsDropdownRef}>
               <button
                 onClick={() => setAppsOpen(!appsOpen)}
+                aria-label="Toggle Toeato applications menu"
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                   appsOpen
                     ? "bg-[#e02847] text-white shadow-lg ring-2 ring-rose-300"

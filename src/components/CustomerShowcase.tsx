@@ -97,9 +97,9 @@ export const CustomerShowcase: React.FC = () => {
                   <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">
                     VEG
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-slate-900">
                     Veg & Dietary Transparency
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Strict green-dot and red-dot culinary classification across
@@ -112,9 +112,9 @@ export const CustomerShowcase: React.FC = () => {
                   <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs">
                     COD
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-slate-900">
                     Cash on Delivery & Vouchers
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Pay cash at your doorstep upon hot meal delivery, or apply
@@ -127,9 +127,9 @@ export const CustomerShowcase: React.FC = () => {
                   <div className="w-8 h-8 rounded-lg bg-[#fe3c5b]/10 text-[#fe3c5b] flex items-center justify-center font-bold text-xs">
                     GPS
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-slate-900">
                     Minute-by-Minute Live Route
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Real-time rider scooter coordinates streamed directly to the
@@ -215,6 +215,10 @@ export const CustomerShowcase: React.FC = () => {
                         <img
                           src="/logo.png"
                           alt="Toeato"
+                          width="20"
+                          height="20"
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -232,6 +236,7 @@ export const CustomerShowcase: React.FC = () => {
                       type="text"
                       readOnly
                       value="Search momo, biryani, thali..."
+                      aria-label="Search restaurants and cuisines"
                       className="w-full bg-white text-slate-700 text-xs px-8 py-2 rounded-xl focus:outline-none shadow-sm"
                     />
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
@@ -254,6 +259,7 @@ export const CustomerShowcase: React.FC = () => {
                         </span>
                         <button
                           onClick={() => setSelectedVegOnly(!selectedVegOnly)}
+                          aria-label="Filter pure vegetarian restaurants only"
                           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold transition-colors ${
                             selectedVegOnly
                               ? "bg-emerald-600 text-white"
@@ -278,12 +284,16 @@ export const CustomerShowcase: React.FC = () => {
                             <img
                               src={restaurant.image}
                               alt={restaurant.name}
+                              width="64"
+                              height="64"
+                              loading="lazy"
+                              decoding="async"
                               className="w-16 h-16 rounded-xl object-cover shrink-0"
                             />
                             <div className="flex-1 min-w-0">
-                              <h5 className="text-xs font-bold text-slate-900 truncate group-hover:text-[#fe3c5b] transition-colors">
+                              <h4 className="text-xs font-bold text-slate-900 truncate group-hover:text-[#fe3c5b] transition-colors">
                                 {restaurant.name}
-                              </h5>
+                              </h4>
                               <p className="text-[10px] text-slate-500 truncate mt-0.5">
                                 {restaurant.cuisine.join(" • ")}
                               </p>
@@ -318,9 +328,9 @@ export const CustomerShowcase: React.FC = () => {
                     >
                       <div className="flex items-center justify-between pb-1">
                         <div>
-                          <h5 className="text-xs font-bold text-slate-900">
+                          <h4 className="text-xs font-bold text-slate-900">
                             Himalayan Momo & Sekuwa
-                          </h5>
+                          </h4>
                           <p className="text-[10px] text-emerald-600 font-semibold">
                             Open Now • Birgunj-10
                           </p>

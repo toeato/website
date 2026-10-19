@@ -148,10 +148,11 @@ export const ContactForm: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 mb-1">
                   Your Full Name *
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
                   required
                   value={name}
@@ -162,10 +163,11 @@ export const ContactForm: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-700 mb-1">
                   Phone Number (+977) *
                 </label>
                 <input
+                  id="contact-phone"
                   type="tel"
                   required
                   value={phone}
@@ -178,10 +180,11 @@ export const ContactForm: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 mb-1">
                   Email Address *
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
                   required
                   value={email}
@@ -192,10 +195,11 @@ export const ContactForm: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="contact-city" className="block text-xs font-semibold text-slate-700 mb-1">
                   City / Region *
                 </label>
                 <select
+                  id="contact-city"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] bg-white"
@@ -217,10 +221,11 @@ export const ContactForm: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="contact-subject" className="block text-xs font-semibold text-slate-700 mb-1">
                   Inquiry Subject / Topic *
                 </label>
                 <select
+                  id="contact-subject"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] bg-white"
@@ -241,11 +246,12 @@ export const ContactForm: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="contact-org" className="block text-xs font-semibold text-slate-700 mb-1">
                   Organization / Business Name{" "}
                   <span className="text-slate-400 font-normal">(Optional)</span>
                 </label>
                 <input
+                  id="contact-org"
                   type="text"
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
@@ -256,10 +262,11 @@ export const ContactForm: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 mb-1">
                 Your Message / Inquiry Details *
               </label>
               <textarea
+                id="contact-message"
                 rows={4}
                 required
                 value={message}
@@ -272,6 +279,7 @@ export const ContactForm: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting || isApiSubmitting}
+              aria-label="Submit Inquiry to Toeato"
               className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#fe3c5b] hover:bg-[#e02847] disabled:opacity-75 text-white font-bold text-xs shadow-md transition-colors cursor-pointer"
             >
               {isSubmitting || isApiSubmitting ? (

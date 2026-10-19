@@ -101,14 +101,18 @@ export const RestaurantSuite: React.FC = () => {
                   <img
                     src="/logo.png"
                     alt="Toeato Kitchen"
+                    width="36"
+                    height="36"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="text-sm font-extrabold text-white tracking-tight font-display">
+                    <h3 className="text-sm font-extrabold text-white tracking-tight font-display">
                       Toeato Kitchen Terminal
-                    </h4>
+                    </h3>
                     <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
                       KOT Live
                     </span>
@@ -151,9 +155,9 @@ export const RestaurantSuite: React.FC = () => {
                         <span className="text-xs text-slate-400 font-mono">
                           Order #ORD-98124
                         </span>
-                        <h5 className="text-base font-bold text-white mt-0.5">
+                        <h4 className="text-base font-bold text-white mt-0.5">
                           Customer: Aarav Sharma (Birgunj-10)
-                        </h5>
+                        </h4>
                       </div>
                       <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30">
                         Payment: Cash on Delivery (COD)

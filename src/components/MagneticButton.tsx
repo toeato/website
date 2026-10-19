@@ -9,6 +9,7 @@ interface MagneticButtonProps {
   target?: string;
   rel?: string;
   id?: string;
+  ariaLabel?: string;
   strength?: number; // Distance multiplier (default 0.3)
   as?: "button" | "a" | "div";
 }
@@ -27,6 +28,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   target,
   rel,
   id,
+  ariaLabel,
   strength = 0.28,
   as = "button",
 }) => {
@@ -81,6 +83,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
           target={target}
           rel={rel}
           id={id}
+          aria-label={ariaLabel}
           onClick={onClick}
           className={className}
         >
@@ -100,6 +103,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
         transition={springConfig}
         onClick={onClick}
         id={id}
+        aria-label={ariaLabel}
         className={`cursor-pointer ${className}`}
       >
         {content}
@@ -116,7 +120,13 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       transition={springConfig}
       className="inline-block"
     >
-      <button type="button" id={id} onClick={onClick} className={className}>
+      <button
+        type="button"
+        id={id}
+        aria-label={ariaLabel}
+        onClick={onClick}
+        className={className}
+      >
         {content}
       </button>
     </motion.div>

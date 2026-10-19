@@ -742,6 +742,7 @@ export const RestaurantLocationPicker: React.FC<
               }}
               className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
               title={isFullscreen ? "Exit full screen" : "Expand map view"}
+              aria-label={isFullscreen ? "Exit full screen" : "Expand map view"}
               id="restaurant-map-fullscreen-btn"
             >
               {isFullscreen ? (
@@ -760,6 +761,7 @@ export const RestaurantLocationPicker: React.FC<
             <input
               type="text"
               value={searchQuery}
+              aria-label="Search area, landmark, street, or coordinates"
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 if (e.target.value.length >= 2) {
@@ -806,6 +808,7 @@ export const RestaurantLocationPicker: React.FC<
                   key={idx}
                   type="button"
                   onClick={() => handleSelectSearchResult(result)}
+                  aria-label={`Select location: ${result.displayName.split("(")[0]}`}
                   className="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 transition-colors flex items-start gap-2.5 text-xs text-slate-200 cursor-pointer group"
                 >
                   <MapPin className="w-4 h-4 text-[#fe3c5b] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />

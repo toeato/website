@@ -60,4 +60,20 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Privacy Policy -->
+  <url>
+    <loc>https://toeato.com/privacy-policy</loc>
+    <lastmod>2026-10-19T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Account Deletion Request Portal -->
+  <url>
+    <loc>https://toeato.com/delete_account</loc>
+    <lastmod>2026-10-19T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>

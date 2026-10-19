@@ -99,7 +99,7 @@ export const DASHBOARD_FEATURES: DashboardFeatureItem[] = [
       value: "21.4 mins",
     },
     ctaText: "Explore Logistics Fleet",
-    ctaLink: "#delivery-experience",
+    ctaLink: "#delivery-partner",
   },
   // {
   //   id: "admin-telemetry",

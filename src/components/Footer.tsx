@@ -21,6 +21,10 @@ export const Footer: React.FC = () => {
                 <img
                   src="/logo.png"
                   alt="Toeato"
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -71,9 +75,9 @@ export const Footer: React.FC = () => {
 
           {/* Navigation */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5 font-display">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5 font-display">
               Platform
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
                 <Link
@@ -112,9 +116,9 @@ export const Footer: React.FC = () => {
 
           {/* Partner Onboarding */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5 font-display">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5 font-display">
               Partners
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
                 <Link
@@ -142,7 +146,7 @@ export const Footer: React.FC = () => {
                       ★ 4.5+ (500+)
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-slate-500">
+                  <div className="flex flex-wrap items-center gap-2 text-slate-600">
                     <a
                       href={TOEATO_INFO.customerWeb}
                       target="_blank"
@@ -152,7 +156,7 @@ export const Footer: React.FC = () => {
                       <span>Web (app.toeato.com)</span>
                       <ArrowUpRight className="w-3 h-3 text-[#fe3c5b]" />
                     </a>
-                    <span className="text-slate-300">•</span>
+                    <span className="text-slate-400">•</span>
                     <a
                       href={TOEATO_INFO.apps.userAndroid}
                       target="_blank"
@@ -160,9 +164,9 @@ export const Footer: React.FC = () => {
                       className="inline-flex items-center gap-0.5 hover:text-slate-900 transition-colors"
                     >
                       <span>Google Play</span>
-                      <ArrowUpRight className="w-3 h-3 text-slate-400" />
+                      <ArrowUpRight className="w-3 h-3 text-slate-500" />
                     </a>
-                    <span className="text-slate-300">•</span>
+                    <span className="text-slate-400">•</span>
                     <a
                       href={TOEATO_INFO.apps.userIOS}
                       target="_blank"
@@ -170,7 +174,7 @@ export const Footer: React.FC = () => {
                       className="inline-flex items-center gap-0.5 hover:text-slate-900 transition-colors"
                     >
                       <span>App Store</span>
-                      <ArrowUpRight className="w-3 h-3 text-slate-400" />
+                      <ArrowUpRight className="w-3 h-3 text-slate-500" />
                     </a>
                   </div>
                 </div>
@@ -180,9 +184,9 @@ export const Footer: React.FC = () => {
 
           {/* Legal & Trust */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5 font-display">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5 font-display">
               Trust & Legal
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
                 <Link
@@ -213,12 +217,12 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom bar with dynamic copyright year */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
           <p id="footer-copyright-notice">
             © {currentYear} Toeato Pvt. Ltd. All rights reserved. Birgunj,
             Nepal.
           </p>
-          <div className="flex items-center gap-2 text-slate-400 text-[11px]">
+          <div className="flex items-center gap-2 text-slate-600 text-[11px]">
             <span>
               Customer App available for <strong>Android & iOS</strong>
             </span>
