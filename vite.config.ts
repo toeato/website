@@ -14,44 +14,68 @@ function apiDevMiddleware(): Plugin {
         res.end(JSON.stringify({ status: 'ok', timestamp: new Date().toISOString() }));
       });
 
-      // Partner Inquiry endpoint
-      server.middlewares.use('/api/inquiry', (req, res) => {
+      // Partner Inquiry endpoints
+      const handleContactInquiry = (req: any, res: any) => {
         if (req.method === 'POST') {
-          res.statusCode = 200;
-          res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ success: true, message: 'Inquiry received successfully' }));
+          let body = '';
+          req.on('data', (chunk: any) => {
+            body += chunk;
+          });
+          req.on('end', () => {
+            const trackingId = `TOEATO-INQ-${Math.floor(10000 + Math.random() * 90000)}`;
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(
+              JSON.stringify({
+                success: true,
+                trackingId,
+                data: { id: trackingId, trackingId, status: 'new', createdAt: new Date().toISOString() },
+                message: 'Inquiry received successfully',
+              }),
+            );
+          });
         } else {
           res.statusCode = 405;
           res.end();
         }
-      });
+      };
+      server.middlewares.use('/api/v1/contact-inquiries', handleContactInquiry);
+      server.middlewares.use('/api/inquiry', handleContactInquiry);
 
-      // Partner Registration endpoint
-      server.middlewares.use('/api/register', (req, res) => {
+      // Partner Registration endpoints
+      const handlePartnerRegistration = (req: any, res: any) => {
         if (req.method === 'POST') {
           let body = '';
-          req.on('data', (chunk) => {
+          req.on('data', (chunk: any) => {
             body += chunk;
           });
           req.on('end', () => {
             let role = 'rider';
             try {
               const parsed = JSON.parse(body || '{}');
-              if (parsed.role) role = parsed.role;
+              if (parsed.partnerType) role = parsed.partnerType;
+              else if (parsed.role) role = parsed.role;
             } catch {}
-            const trackingId =
-              role === 'rider'
-                ? `TOEATO-RID-${Math.floor(10000 + Math.random() * 90000)}`
-                : `TOEATO-RES-${Math.floor(10000 + Math.random() * 90000)}`;
+            const prefix = role === 'restaurant' ? 'RES' : 'DEL';
+            const trackingId = `TOEATO-${prefix}-${Math.floor(10000 + Math.random() * 90000)}`;
             res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json');
-            res.end(JSON.stringify({ success: true, trackingId, timestamp: new Date().toISOString() }));
+            res.end(
+              JSON.stringify({
+                success: true,
+                trackingId,
+                data: { id: trackingId, trackingId, partnerType: role, status: 'pending', createdAt: new Date().toISOString() },
+                timestamp: new Date().toISOString(),
+              }),
+            );
           });
         } else {
           res.statusCode = 405;
           res.end();
         }
-      });
+      };
+      server.middlewares.use('/api/v1/partner-registrations', handlePartnerRegistration);
+      server.middlewares.use('/api/register', handlePartnerRegistration);
 
       // Account Deletion endpoints
       const handleAccountDeletion = (req: any, res: any) => {
@@ -86,11 +110,11 @@ function apiDevMiddleware(): Plugin {
       server.middlewares.use('/api/v1/account-deletions', handleAccountDeletion);
       server.middlewares.use('/api/delete-account', handleAccountDeletion);
 
-      // Chat API endpoint
-      server.middlewares.use('/api/chat', (req, res) => {
+      // Chat API endpoints
+      const handleChat = (req: any, res: any) => {
         if (req.method === 'POST') {
           let body = '';
-          req.on('data', (chunk) => {
+          req.on('data', (chunk: any) => {
             body += chunk;
           });
           req.on('end', () => {
@@ -126,7 +150,10 @@ function apiDevMiddleware(): Plugin {
           res.statusCode = 405;
           res.end();
         }
-      });
+      };
+
+      server.middlewares.use('/api/v1/chat', handleChat);
+      server.middlewares.use('/api/chat', handleChat);
     },
   };
 }

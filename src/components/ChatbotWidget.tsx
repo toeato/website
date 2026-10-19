@@ -15,6 +15,7 @@ import {
   Square,
 } from "lucide-react";
 import { TOEATO_KNOWLEDGE_BASE, matchKnowledge } from "../data/toeatoKnowledge";
+import { useSendChatMessageMutation } from "../store/api/chatApi";
 
 interface ChatMessage {
   id: string;
@@ -52,6 +53,8 @@ export const ChatbotWidget: React.FC = () => {
   const [isTyping, setIsTyping] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const [sendChatMessage, { isLoading: isChatSending }] = useSendChatMessageMutation();
 
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -226,35 +229,27 @@ export const ChatbotWidget: React.FC = () => {
     setInputText("");
     setIsLoading(true);
 
-    // 1. Try server-side Gemini API (/api/chat)
+    // 1. Try server-side Gemini API via RTK Query (/api/v1/chat or /api/chat)
     try {
       const historyPayload = messages.slice(-5).map((m) => ({
         role: m.role,
         content: m.content,
       }));
 
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(4000),
-        body: JSON.stringify({
-          message: query,
-          history: historyPayload,
-        }),
-      });
+      const data = await sendChatMessage({
+        message: query,
+        history: historyPayload,
+      }).unwrap();
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.reply) {
-          // Check if knowledge base has an action button matching the query
-          const matched = matchKnowledge(query);
-          streamBotResponse(data.reply, matched?.action, data.source);
-          return;
-        }
+      if (data?.reply) {
+        // Check if knowledge base has an action button matching the query
+        const matched = matchKnowledge(query);
+        streamBotResponse(data.reply, matched?.action, data.source);
+        return;
       }
     } catch (err) {
       console.warn(
-        "Server chat API unreachable, utilizing local knowledge engine:",
+        "RTK Query chat API call failed/unreachable, utilizing local knowledge engine:",
         err,
       );
     }

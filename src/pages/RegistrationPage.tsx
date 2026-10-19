@@ -21,8 +21,11 @@ import { ScrollReveal } from "../components/ScrollReveal";
 import { RegisterFaqs } from "../components/faqs/RegisterFaqs";
 import { NEPAL_CITIES } from "../config/constants";
 import { PartnerFormData, PartnerType } from "../config/types";
+import { useCreatePartnerRegistrationMutation } from "../store/api/partnerRegistrationApi";
 
 export const RegistrationPage: React.FC = () => {
+  const [createPartnerRegistration, { isLoading: isApiSubmitting }] =
+    useCreatePartnerRegistrationMutation();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialRoleParam = searchParams.get("role");
 
@@ -185,28 +188,20 @@ export const RegistrationPage: React.FC = () => {
     let generatedId = `TOEATO-${prefix}-${Math.floor(10000 + Math.random() * 90000)}`;
 
     try {
-      const apiUrl = (import.meta as any).env?.VITE_API_URL || "/api/v1";
-      const res = await fetch(`${apiUrl}/partner-registrations`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-        signal: AbortSignal.timeout(4000),
-      });
-      if (res.ok) {
-        const json = await res.json();
-        if (json?.data?.id || json?.data?.trackingId) {
-          generatedId = json.data.trackingId || json.data.id;
-        }
+      const response = await createPartnerRegistration(formData).unwrap();
+      if (response?.data?.trackingId || response?.data?.id) {
+        generatedId = response.data.trackingId || response.data.id;
       }
-    } catch {
-      // Graceful fallback if backend is offline or static deploy
-      await new Promise((resolve) => setTimeout(resolve, 600));
+    } catch (err) {
+      console.warn("RTK query partner registration failed, using local tracking reference:", err);
+      // Graceful fallback for offline or standalone preview
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    } finally {
+      setTrackingId(generatedId);
+      setIsSubmitting(false);
+      setSubmissionSuccess(true);
+      window.scrollTo({ top: 220, behavior: "smooth" });
     }
-
-    setTrackingId(generatedId);
-    setIsSubmitting(false);
-    setSubmissionSuccess(true);
-    window.scrollTo({ top: 220, behavior: "smooth" });
   };
 
   const copyTrackingToClipboard = () => {
@@ -801,11 +796,11 @@ export const RegistrationPage: React.FC = () => {
                     <div className="pt-2">
                       <button
                         type="submit"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || isApiSubmitting}
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#fe3c5b] hover:bg-[#e02847] text-white text-sm font-bold shadow-lg shadow-rose-600/25 transition-all hover:scale-102 disabled:opacity-70 cursor-pointer"
                         id="form-submit-registration-btn"
                       >
-                        {isSubmitting ? (
+                        {isSubmitting || isApiSubmitting ? (
                           <>
                             <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                             <span>Submitting Request...</span>

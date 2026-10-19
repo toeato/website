@@ -4,7 +4,11 @@ import { CheckCircle2, MessageSquare, Send, Copy, Check } from "lucide-react";
 import { motion } from "motion/react";
 import { ScrollReveal } from "../ScrollReveal";
 
+import { useCreateContactInquiryMutation } from "../../store/api/contactInquiryApi";
+
 export const ContactForm: React.FC = () => {
+  const [createContactInquiry, { isLoading: isApiSubmitting }] =
+    useCreateContactInquiryMutation();
   const [searchParams] = useSearchParams();
   const initialRole = searchParams.get("role");
   const defaultSubject =
@@ -31,31 +35,26 @@ export const ContactForm: React.FC = () => {
     let generatedId = `TOEATO-INQ-${Math.floor(10000 + Math.random() * 90000)}`;
 
     try {
-      const apiUrl = (import.meta as any).env?.VITE_API_URL || "/api/v1";
-      const res = await fetch(`${apiUrl}/contact-inquiries`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(4000),
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          city: city.trim(),
-          subject: subject.trim(),
-          organization: organization.trim(),
-          message: message.trim(),
-        }),
-      });
+      const response = await createContactInquiry({
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        city: city.trim(),
+        subject: subject.trim(),
+        organization: organization.trim() || undefined,
+        message: message.trim(),
+      }).unwrap();
 
-      if (res.ok) {
-        const json = await res.json();
-        if (json?.data?.id || json?.data?.trackingId) {
-          generatedId = json.data.trackingId || json.data.id;
-        }
+      if (response?.data?.trackingId || response?.data?.id) {
+        generatedId = response.data.trackingId || response.data.id;
       }
-    } catch {
+    } catch (err) {
+      console.warn(
+        "RTK query contact inquiry failed, using local reference:",
+        err,
+      );
       // Graceful fallback for static/offline environments
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      await new Promise((resolve) => setTimeout(resolve, 500));
     } finally {
       setTrackingId(generatedId);
       setIsSubmitting(false);
@@ -106,15 +105,17 @@ export const ContactForm: React.FC = () => {
                 Our team in Birgunj has received your message regarding{" "}
                 <strong className="font-semibold">{subject}</strong> and will
                 reach out to you at{" "}
-                <strong className="font-mono">{phone || email}</strong> within 24
-                business hours.
+                <strong className="font-mono">{phone || email}</strong> within
+                24 business hours.
               </p>
             </div>
 
             {/* Reference Badge */}
             {trackingId && (
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-xs font-mono text-emerald-900 shadow-2xs">
-                <span>Reference: <strong>{trackingId}</strong></span>
+                <span>
+                  Reference: <strong>{trackingId}</strong>
+                </span>
                 <button
                   type="button"
                   onClick={copyTracking}
@@ -270,10 +271,10 @@ export const ContactForm: React.FC = () => {
 
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isApiSubmitting}
               className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#fe3c5b] hover:bg-[#e02847] disabled:opacity-75 text-white font-bold text-xs shadow-md transition-colors cursor-pointer"
             >
-              {isSubmitting ? (
+              {isSubmitting || isApiSubmitting ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   <span>Submitting Inquiry...</span>

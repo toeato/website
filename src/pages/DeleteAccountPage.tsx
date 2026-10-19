@@ -30,6 +30,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { TOEATO_INFO } from "../data/mockData";
+import { useCreateAccountDeletionMutation } from "../store/api/accountDeletionApi";
 
 const DELETION_FAQS = [
   {
@@ -75,6 +76,8 @@ const DELETION_FAQS = [
 ];
 
 export const DeleteAccountPage: React.FC = () => {
+  const [createAccountDeletion, { isLoading: isApiLoading }] =
+    useCreateAccountDeletionMutation();
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [email, setEmail] = useState("");
@@ -89,7 +92,7 @@ export const DeleteAccountPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !mobile.trim() || !email.trim() || loading) return;
+    if (!name.trim() || !mobile.trim() || !email.trim() || loading || isApiLoading) return;
 
     setLoading(true);
     setErrorMessage(null);
@@ -98,85 +101,23 @@ export const DeleteAccountPage: React.FC = () => {
 
     try {
       let finalRequestId = generatedReqId;
-      let success = false;
 
-      // 1. Try primary backend API endpoint /api/v1/account-deletions
       try {
-        const primaryRes = await fetch("/api/v1/account-deletions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: AbortSignal.timeout(4000),
-          body: JSON.stringify({
-            name: name.trim(),
-            mobile: mobile.trim(),
-            email: email.trim(),
-            reason: reason.trim() || undefined,
-            notes: notes.trim() || undefined,
-          }),
-        });
+        const response = await createAccountDeletion({
+          name: name.trim(),
+          mobile: mobile.trim(),
+          email: email.trim(),
+          reason: reason.trim() || undefined,
+          notes: notes.trim() || undefined,
+        }).unwrap();
 
-        if (primaryRes.ok) {
-          const resData = await primaryRes.json().catch(() => ({}));
-          if (resData.success !== false) {
-            success = true;
-            if (resData.data?.referenceId) {
-              finalRequestId = resData.data.referenceId;
-            } else if (resData.data?.id) {
-              finalRequestId = resData.data.id;
-            }
-          }
+        if (response?.data?.referenceId) {
+          finalRequestId = response.data.referenceId;
+        } else if (response?.data?.id) {
+          finalRequestId = response.data.id;
         }
       } catch (err) {
-        console.warn("Primary account deletions API unreachable, falling back:", err);
-      }
-
-      // 2. Try remote Node.js API (used by docs.toeato.com)
-      if (!success) {
-        const apiUrl = "https://toeatonodejs.onrender.com";
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4000);
-
-        try {
-          const res = await fetch(`${apiUrl}/docs/delete-account`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: controller.signal,
-            body: JSON.stringify({
-              name: name.trim(),
-              mobile: mobile.trim(),
-              email: email.trim(),
-            }),
-          });
-          clearTimeout(timeoutId);
-
-          if (res.ok) {
-            const data = await res.json().catch(() => ({}));
-            if (data.success !== false) {
-              success = true;
-              if (data.data?.referenceId) finalRequestId = data.data.referenceId;
-            }
-          }
-        } catch (err) {
-          console.warn("Direct docs endpoint unreachable, falling back:", err);
-        }
-      }
-
-      // 3. Fallback dev endpoint /api/delete-account
-      if (!success) {
-        const localRes = await fetch("/api/delete-account", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: AbortSignal.timeout(3000),
-          body: JSON.stringify({
-            name: name.trim(),
-            mobile: mobile.trim(),
-            email: email.trim(),
-          }),
-        }).catch(() => null);
-
-        if (localRes && localRes.ok) {
-          success = true;
-        }
+        console.warn("RTK mutation failed, falling back locally:", err);
       }
 
       // Record request ID and transition to success state
@@ -559,11 +500,11 @@ export const DeleteAccountPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={
-                        !name.trim() || !mobile.trim() || !email.trim() || loading
+                        !name.trim() || !mobile.trim() || !email.trim() || loading || isApiLoading
                       }
                       className="w-full py-3.5 px-6 rounded-xl bg-[#fe3c5b] hover:bg-[#e02847] disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-sm shadow-md shadow-rose-600/20 flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
                     >
-                      {loading ? (
+                      {loading || isApiLoading ? (
                         <>
                           <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                           <span>Submitting deletion request...</span>
