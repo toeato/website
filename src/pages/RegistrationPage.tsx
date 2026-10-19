@@ -71,10 +71,7 @@ export const RegistrationPage: React.FC = () => {
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
   // Real-time single field validation
-  const validateField = (
-    field: keyof PartnerFormData,
-    value: any,
-  ): string => {
+  const validateField = (field: keyof PartnerFormData, value: any): string => {
     switch (field) {
       case "fullName": {
         const val = (value ?? "").toString().trim();
@@ -116,8 +113,7 @@ export const RegistrationPage: React.FC = () => {
             ? "Restaurant physical address / landmark is required"
             : "Current residential address / tole / ward is required";
         }
-        if (val.length < 5)
-          return "Address must be at least 5 characters";
+        if (val.length < 5) return "Address must be at least 5 characters";
         return "";
       }
       default:
@@ -292,11 +288,6 @@ export const RegistrationPage: React.FC = () => {
               {/* Partner Type Selector Header */}
               {!submissionSuccess && (
                 <div className="border-b border-slate-100 bg-slate-50/70 p-4 sm:p-6">
-                  <div className="mb-2">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
-                      Step 1 • Select Partner Type
-                    </span>
-                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button
                       type="button"
@@ -498,10 +489,12 @@ export const RegistrationPage: React.FC = () => {
                       <Phone className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                       <p className="text-xs text-amber-900 leading-relaxed">
                         Our onboarding specialist will call you at{" "}
-                        <strong className="font-mono">+977 {formData.phone}</strong>{" "}
-                        to verify your location and collect remaining
-                        details. Your partner account will be created directly
-                        after the call.
+                        <strong className="font-mono">
+                          +977 {formData.phone}
+                        </strong>{" "}
+                        to verify your location and collect remaining details.
+                        Your partner account will be created directly after the
+                        call.
                       </p>
                     </div>
 
@@ -543,8 +536,8 @@ export const RegistrationPage: React.FC = () => {
                       </h3>
                       <p className="text-xs text-slate-500 mt-0.5">
                         Please provide your contact details. We'll contact you
-                        directly to collect the rest of the information and setup
-                        your account.
+                        directly to collect the rest of the information and
+                        setup your account.
                       </p>
                     </div>
 
@@ -593,10 +586,8 @@ export const RegistrationPage: React.FC = () => {
                             <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
                             <span>
                               {
-                                getFieldFeedback(
-                                  "fullName",
-                                  formData.fullName,
-                                ).error
+                                getFieldFeedback("fullName", formData.fullName)
+                                  .error
                               }
                             </span>
                           </motion.p>
@@ -645,10 +636,7 @@ export const RegistrationPage: React.FC = () => {
                           >
                             <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
                             <span>
-                              {
-                                getFieldFeedback("phone", formData.phone)
-                                  .error
-                              }
+                              {getFieldFeedback("phone", formData.phone).error}
                             </span>
                           </motion.p>
                         )}
@@ -677,8 +665,7 @@ export const RegistrationPage: React.FC = () => {
                           onBlur={() => handleBlur("email")}
                           placeholder="e.g., contact@kitchen.com"
                           className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-hidden ${
-                            getFieldFeedback("email", formData.email)
-                              .inputClass
+                            getFieldFeedback("email", formData.email).inputClass
                           }`}
                           id="partner-email-input"
                         />
@@ -691,10 +678,7 @@ export const RegistrationPage: React.FC = () => {
                           >
                             <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
                             <span>
-                              {
-                                getFieldFeedback("email", formData.email)
-                                  .error
-                              }
+                              {getFieldFeedback("email", formData.email).error}
                             </span>
                           </motion.p>
                         )}
@@ -706,8 +690,7 @@ export const RegistrationPage: React.FC = () => {
                           <label className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
                             Operating City / Hub *
                           </label>
-                          {getFieldFeedback("city", formData.city)
-                            .isValid && (
+                          {getFieldFeedback("city", formData.city).isValid && (
                             <span className="text-[11px] font-medium text-emerald-600 flex items-center gap-1">
                               <Check className="w-3 h-3" /> Selected
                             </span>
@@ -786,10 +769,8 @@ export const RegistrationPage: React.FC = () => {
                             <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
                             <span>
                               {
-                                getFieldFeedback(
-                                  "address",
-                                  formData.address,
-                                ).error
+                                getFieldFeedback("address", formData.address)
+                                  .error
                               }
                             </span>
                           </motion.p>
@@ -809,9 +790,9 @@ export const RegistrationPage: React.FC = () => {
                         <p>
                           After submitting, our onboarding team in Birgunj will
                           call you to confirm your details. We'll collect any
-                          remaining information (such as your menu for restaurants
-                          or vehicle details for couriers) and activate your
-                          account.
+                          remaining information (such as your menu for
+                          restaurants or vehicle details for couriers) and
+                          activate your account.
                         </p>
                       </div>
                     </div>
@@ -867,7 +848,8 @@ export const RegistrationPage: React.FC = () => {
                       Submit Basic Details
                     </strong>
                     <span className="text-slate-500">
-                      Provide your name, phone number, email, and city in this form.
+                      Provide your name, phone number, email, and city in this
+                      form.
                     </span>
                   </div>
                 </div>
@@ -983,8 +965,8 @@ export const RegistrationPage: React.FC = () => {
                           Weekly Guaranteed Payouts
                         </strong>
                         <span>
-                          Direct bank or eSewa/Khalti transfers every single week
-                          with zero delays.
+                          Direct bank or eSewa/Khalti transfers every single
+                          week with zero delays.
                         </span>
                       </div>
                     </div>
