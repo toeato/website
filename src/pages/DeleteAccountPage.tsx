@@ -92,10 +92,8 @@ export const DeleteAccountPage: React.FC = () => {
     setLoading(true);
     setErrorMessage(null);
 
-    const generatedReqId = `TOEATO-DEL-${Math.floor(10000 + Math.random() * 90000)}`;
-
     try {
-      let finalRequestId = generatedReqId;
+      let finalRequestId = "";
 
       try {
         const response = await createAccountDeletion({
@@ -106,13 +104,26 @@ export const DeleteAccountPage: React.FC = () => {
           notes: notes.trim() || undefined,
         }).unwrap();
 
-        if (response?.data?.referenceId) {
-          finalRequestId = response.data.referenceId;
+        if (response?.data?.trackingId) {
+          finalRequestId = response.data.trackingId;
         } else if (response?.data?.id) {
           finalRequestId = response.data.id;
+        } else if (response?.data?.referenceId) {
+          finalRequestId = response.data.referenceId;
         }
       } catch (err) {
         console.warn("RTK mutation failed, falling back locally:", err);
+      }
+
+      // If backend didn't return an ID (e.g. offline fallback), generate a 20-character Firestore-style ID
+      if (!finalRequestId) {
+        const chars =
+          "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        for (let i = 0; i < 20; i++) {
+          finalRequestId += chars.charAt(
+            Math.floor(Math.random() * chars.length),
+          );
+        }
       }
 
       // Record request ID and transition to success state

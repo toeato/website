@@ -14,6 +14,7 @@ export interface AccountDeletionResponse {
   message?: string;
   data: {
     id: string;
+    trackingId?: string;
     referenceId?: string;
     name: string;
     mobile: string;
