@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { RegisterFaqs } from "../components/faqs/RegisterFaqs";
-import { NEPAL_CITIES } from "../config/constants";
+import { NEPAL_CITIES, TOEATO_INFO } from "../config/constants";
 import { PartnerFormData, PartnerType } from "../config/types";
 import { useCreatePartnerRegistrationMutation } from "../store/api/partnerRegistrationApi";
 
@@ -1002,22 +1002,22 @@ export const RegistrationPage: React.FC = () => {
               </p>
               <div className="pt-1 space-y-2 text-xs font-mono">
                 <a
-                  href="tel:+9779800000000"
+                  href={`tel:${TOEATO_INFO.phoneRaw}`}
                   className="flex items-center gap-2 text-slate-200 hover:text-white transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                  <span>+977-9800000000</span>
+                  <span>{TOEATO_INFO.phone}</span>
                 </a>
                 <a
-                  href="mailto:partner@toeato.com"
+                  href={`mailto:${TOEATO_INFO.partnerEmail || TOEATO_INFO.email}`}
                   className="flex items-center gap-2 text-slate-200 hover:text-white transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                  <span>partner@toeato.com</span>
+                  <span>{TOEATO_INFO.partnerEmail || TOEATO_INFO.email}</span>
                 </a>
                 <div className="flex items-center gap-2 text-slate-400 text-[11px]">
                   <MapPin className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                  <span>Adarshnagar, Birgunj, Nepal</span>
+                  <span>{TOEATO_INFO.headquarters}</span>
                 </div>
               </div>
             </div>

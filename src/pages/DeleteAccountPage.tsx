@@ -36,7 +36,7 @@ const DELETION_FAQS = [
   {
     question: "Can I cancel my account deletion request after submitting?",
     answer:
-      "Yes. If you submitted the request by mistake or changed your mind, you can cancel it within 48 hours by emailing toeato1@gmail.com or calling our Birgunj hub at +977 9814245916 with your Reference ID.",
+      `Yes. If you submitted the request by mistake or changed your mind, you can cancel it within 48 hours by emailing ${TOEATO_INFO.email} or calling our Birgunj hub at ${TOEATO_INFO.phone} with your Reference ID.`,
   },
   {
     question: "What happens to active orders or pending deliveries?",

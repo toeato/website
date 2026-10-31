@@ -388,7 +388,7 @@ Visit **/register?role=restaurant** and complete the simple 3-step wizard in und
     badge: "Account",
     summary:
       "Submit an account deletion request for your Toeato user account and associated data.",
-    answer: `### Requesting Toeato Account Deletion 🗑️\n\nUsers can request permanent deletion of their Toeato account and associated records in accordance with our data-safety commitments.\n\n• **Submit Online Form**: Complete the request at **/delete_account** with your registered Name, Mobile Number, and Email.\n• **Verification**: Our support team will verify your identity before processing.\n• **Permanent Action**: Account deletion is permanent once completed.\n• **Support Desk**: You can also email us directly at **toeato1@gmail.com** or call **+977 9814245916**.`,
+    answer: `### Requesting Toeato Account Deletion 🗑️\n\nUsers can request permanent deletion of their Toeato account and associated records in accordance with our data-safety commitments.\n\n• **Submit Online Form**: Complete the request at **/delete_account** with your registered Name, Mobile Number, and Email.\n• **Verification**: Our support team will verify your identity before processing.\n• **Permanent Action**: Account deletion is permanent once completed.\n• **Support Desk**: You can also email us directly at **${TOEATO_INFO.email}** or call **${TOEATO_INFO.phone}**.`,
     action: {
       text: "Open Deletion Form",
       link: "/delete_account",

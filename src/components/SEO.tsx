@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { SEO_DATA, RouteSEOConfig } from "../data/seoData";
+import { TOEATO_INFO } from "../config/constants";
 
 interface SEOProps {
   config?: Partial<RouteSEOConfig>;
@@ -161,12 +162,17 @@ export const SEO: React.FC<SEOProps> = ({ config }) => {
       "twitter:image:alt",
       routeConfig.twitterTitle,
     );
-    setMetaTag('meta[name="twitter:site"]', "name", "twitter:site", "@toeato");
+    setMetaTag(
+      'meta[name="twitter:site"]',
+      "name",
+      "twitter:site",
+      TOEATO_INFO.social.twitter,
+    );
     setMetaTag(
       'meta[name="twitter:creator"]',
       "name",
       "twitter:creator",
-      "@toeato",
+      TOEATO_INFO.social.twitter,
     );
 
     // 5. Regional & Geographic Meta Tags (Local SEO for Nepal / Madhesh Province / Birgunj)

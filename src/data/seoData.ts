@@ -1,3 +1,5 @@
+import { TOEATO_INFO } from "../config/constants";
+
 export interface RouteSEOConfig {
   title: string;
   description: string;
@@ -90,16 +92,16 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
           contactPoint: [
             {
               "@type": "ContactPoint",
-              telephone: "+977 9814245916",
+              telephone: TOEATO_INFO.phone,
               contactType: "customer support",
-              email: "toeato1@gmail.com",
+              email: TOEATO_INFO.email,
               availableLanguage: ["en", "ne"],
             },
             {
               "@type": "ContactPoint",
-              telephone: "+977 9814245916",
+              telephone: TOEATO_INFO.phone,
               contactType: "sales",
-              email: "toeato1@gmail.com",
+              email: TOEATO_INFO.email,
               availableLanguage: ["en", "ne"],
             },
           ],
@@ -485,9 +487,9 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
           url: "https://toeato.com/contact",
           mainEntity: {
             "@type": "Organization",
-            name: "Toeato Pvt. Ltd.",
-            telephone: "+977 9814245916",
-            email: "toeato1@gmail.com",
+            name: TOEATO_INFO.company,
+            telephone: TOEATO_INFO.phone,
+            email: TOEATO_INFO.email,
             address: {
               "@type": "PostalAddress",
               streetAddress: "Birgunj-10",

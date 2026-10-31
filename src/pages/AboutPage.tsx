@@ -157,7 +157,7 @@ export const AboutPage: React.FC = () => {
                 local communities create the most durable economic impact.
               </p>
               <div className="pt-2 border-t border-slate-200 text-xs text-slate-600 space-y-1">
-                <p>📍 Adarshnagar / Main Road, Birgunj, Parsa, Nepal</p>
+                <p>📍 {TOEATO_INFO.address.full}</p>
                 <p>📞 {TOEATO_INFO.phone}</p>
                 <p>✉️ {TOEATO_INFO.email}</p>
               </div>

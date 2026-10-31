@@ -1,32 +1,5 @@
 import { Restaurant, MenuItem, EcosystemNode, AdminRole } from "../types";
-
-export const TOEATO_INFO = {
-  name: "Toeato",
-  company: "Toeato Pvt. Ltd.",
-  headquarters: "Birgunj-10, Madhesh Province, Nepal",
-  phone: "+977 9814245916",
-  email: "toeato1@gmail.com",
-  website: "https://toeato.com",
-  customerWeb: "https://app.toeato.com",
-  dashboard: "https://admin.toeato.com",
-  privacyPolicy: "/privacy-policy",
-  deleteAccount: "/delete_account",
-  apps: {
-    userAndroid:
-      "https://play.google.com/store/apps/details?id=com.toeato.toeato",
-    userIOS: "https://apps.apple.com/app/toeato-food-delivery/id123456789",
-    restaurant:
-      "https://play.google.com/store/apps/details?id=com.toeato.restaurant",
-    delivery:
-      "https://play.google.com/store/apps/details?id=com.toeato.delivery",
-    admin: "https://play.google.com/store/apps/details?id=com.toeato.admin",
-  },
-  appPackage: "com.toeato.toeato",
-  motto: "To Eat, Order Us",
-  tagline: "To Eat, Order Us — Modern Food Delivery & Restaurant Platform",
-  mission:
-    "Build a trusted food delivery ecosystem where customers get fast service, restaurants grow their business, and delivery partners have steady earning opportunities.",
-};
+export { TOEATO_INFO, CONTACT_INFO } from "../config/constants";
 
 export const PLATFORM_STATS = {
   totalOrders: {
