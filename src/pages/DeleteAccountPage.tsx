@@ -192,7 +192,7 @@ export const DeleteAccountPage: React.FC = () => {
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Account Deletion & Data Privacy</span>
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-display mb-4">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-display mb-4 text-balance leading-[1.15] sm:leading-[1.1]">
                 Request account deletion
               </h1>
               <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-4">

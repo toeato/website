@@ -94,7 +94,7 @@ export const ProductPage: React.FC = () => {
               <Layers className="w-3.5 h-3.5" />
               <span>Full-Stack Food Delivery Software & Platform</span>
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-display">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-display text-balance leading-[1.15] sm:leading-[1.1]">
               A cohesive suite of four specialized applications.
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -134,6 +134,9 @@ export const ProductPage: React.FC = () => {
                 },
               ].map((btn) => (
                 <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeSection === btn.id}
                   key={btn.id}
                   onClick={() => setActiveSection(btn.id as any)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
@@ -318,6 +321,8 @@ export const ProductPage: React.FC = () => {
                     className="border border-slate-200 rounded-2xl overflow-hidden transition-colors"
                   >
                     <button
+                      type="button"
+                      aria-expanded={isOpen}
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                       className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 bg-white hover:bg-slate-50 transition-colors"
                     >

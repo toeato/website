@@ -8,11 +8,17 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
-import { ChatbotWidget } from "./components/ChatbotWidget";
 import { SEO } from "./components/SEO";
-import { HomePage } from "./pages/HomePage";
 
-// Lazy-loaded secondary routes for optimal initial page-load performance & TBT
+// Lazy-loaded routes and non-critical interactive widgets for optimal initial page-load performance & TBT
+const HomePage = lazy(() =>
+  import("./pages/HomePage").then((m) => ({ default: m.HomePage })),
+);
+const ChatbotWidget = lazy(() =>
+  import("./components/ChatbotWidget").then((m) => ({
+    default: m.ChatbotWidget,
+  })),
+);
 const ProductPage = lazy(() =>
   import("./pages/ProductPage").then((m) => ({ default: m.ProductPage })),
 );
@@ -132,8 +138,10 @@ function MainAppLayout() {
       {/* Global Footer */}
       <Footer />
 
-      {/* Persistent AI Assistant Chatbot Widget */}
-      <ChatbotWidget />
+      {/* Persistent AI Assistant Chatbot Widget (Lazy-loaded with non-blocking fallback) */}
+      <Suspense fallback={null}>
+        <ChatbotWidget />
+      </Suspense>
     </div>
   );
 }

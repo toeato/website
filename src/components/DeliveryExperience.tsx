@@ -138,10 +138,14 @@ export const DeliveryExperience: React.FC = () => {
 
                 {/* Delivery Action Bar */}
                 <div className="flex items-center gap-2 pt-1">
-                  <button className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors">
+                  <button
+                    type="button"
+                    className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors"
+                  >
                     Slide to Confirm Pickup
                   </button>
                   <button
+                    type="button"
                     className="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition-colors"
                     aria-label="Call customer for delivery coordination"
                   >

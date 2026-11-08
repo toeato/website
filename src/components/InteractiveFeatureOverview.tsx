@@ -379,6 +379,10 @@ export const InteractiveFeatureOverview: React.FC = () => {
                     <img
                       src={activeFeature.image}
                       alt={activeFeature.imageAlt}
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />

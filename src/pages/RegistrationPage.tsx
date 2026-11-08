@@ -245,7 +245,7 @@ export const RegistrationPage: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5 text-[#fe3c5b]" />
                 Official Partner Portal • Nepal
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-display">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-display text-balance leading-[1.15] sm:leading-[1.1]">
                 Partner with Nepal's Modern Food Delivery Platform
               </h1>
               <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">

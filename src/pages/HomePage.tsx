@@ -23,39 +23,34 @@ export const HomePage: React.FC = () => {
 
       {/* Platform Real-Time Telemetry & Milestone Highlights Ticker */}
       <ScrollReveal direction="up" distance={24} delay={0.05}>
-        <div className="bg-white border-y border-slate-200/90 py-3.5 px-4 overflow-x-auto text-slate-800 shadow-xs">
-          <div className="max-w-7xl mx-auto flex items-center justify-center gap-6 sm:gap-10 text-xs font-semibold whitespace-nowrap text-slate-700">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#fe3c5b] animate-pulse" />
-              <strong className="text-slate-900">50,000+</strong> Total Orders
+        <div className="bg-white border-y border-slate-200/90 py-3 px-4 overflow-x-auto no-scrollbar text-slate-800 shadow-2xs">
+          <div className="max-w-7xl mx-auto flex items-center justify-start md:justify-center gap-5 sm:gap-8 text-xs font-medium whitespace-nowrap text-slate-600">
+            <span className="flex items-center gap-1.5">
+              <strong className="text-slate-900 font-mono tabular-nums font-bold">50,000+</strong> Orders
             </span>
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-500" />
-              <strong className="text-slate-900">15,000+</strong> Active Users
+            <span className="text-slate-300" aria-hidden="true">·</span>
+            <span className="flex items-center gap-1.5">
+              <strong className="text-slate-900 font-mono tabular-nums font-bold">15,000+</strong> Active Diners
             </span>
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <strong className="text-slate-900">2</strong> Cities (Birgunj,
-              Kalaiya)
+            <span className="text-slate-300" aria-hidden="true">·</span>
+            <span className="flex items-center gap-1.5">
+              <strong className="text-slate-900 font-mono tabular-nums font-bold">2</strong> Cities (Birgunj, Kalaiya)
             </span>
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-500" />
-              <strong className="text-slate-900">150+</strong> Verified
-              Restaurants
+            <span className="text-slate-300" aria-hidden="true">·</span>
+            <span className="flex items-center gap-1.5">
+              <strong className="text-slate-900 font-mono tabular-nums font-bold">150+</strong> Restaurants
             </span>
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              <strong className="text-slate-900">4.5+ ★</strong> Play & App
-              Store (500+ Reviews)
+            <span className="text-slate-300" aria-hidden="true">·</span>
+            <span className="flex items-center gap-1.5">
+              <strong className="text-slate-900 font-mono tabular-nums font-bold">4.5+ ★</strong> Store Rating
             </span>
-            <span className="hidden sm:flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-indigo-500" />
-              <strong className="text-slate-900">200+</strong> Delivery Couriers
+            <span className="hidden sm:inline-block text-slate-300" aria-hidden="true">·</span>
+            <span className="hidden sm:flex items-center gap-1.5">
+              <strong className="text-slate-900 font-mono tabular-nums font-bold">20+</strong> Delivery Couriers
             </span>
-            <span className="hidden md:flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-rose-400" />
-              <strong className="text-slate-900">21.4 mins</strong> Avg Doorstep
-              Handover
+            <span className="hidden md:inline-block text-slate-300" aria-hidden="true">·</span>
+            <span className="hidden md:flex items-center gap-1.5">
+              <strong className="text-slate-900 font-mono tabular-nums font-bold">21.4 min</strong> Avg Handover
             </span>
           </div>
         </div>

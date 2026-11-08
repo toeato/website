@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import {
   ShieldCheck,
   Lock,
-  FileText,
   CheckCircle2,
   ExternalLink,
   Mail,
@@ -27,66 +26,7 @@ import {
 import { ScrollReveal } from "../components/ScrollReveal";
 import { TOEATO_INFO } from "../data/mockData";
 
-interface TocItem {
-  id: string;
-  label: string;
-}
-
-const TOC_ITEMS: TocItem[] = [
-  { id: "scope", label: "Scope & Applicability" },
-  { id: "who", label: "Who We Are" },
-  { id: "information-collected", label: "Information We Collect" },
-  { id: "how-we-use", label: "How We Use Data" },
-  { id: "permissions", label: "Device Permissions" },
-  { id: "collection", label: "Data Sharing & Third Parties" },
-  { id: "snapshot", label: "Data Safety Snapshot" },
-  { id: "security", label: "Security & Encryption" },
-  { id: "retention", label: "Data Retention" },
-  { id: "deletion", label: "Account Deletion" },
-  { id: "rights", label: "Your Legal Rights" },
-  { id: "cookies", label: "Cookies & Storage" },
-  { id: "children", label: "Children's Privacy" },
-  { id: "compliance", label: "Nepal Law Compliance" },
-  { id: "updates", label: "Policy Updates" },
-  { id: "contact", label: "Contact Us" },
-];
-
 export const PrivacyPolicyPage: React.FC = () => {
-  const [activeId, setActiveId] = useState<string>("scope");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 180;
-
-      for (let i = TOC_ITEMS.length - 1; i >= 0; i--) {
-        const item = TOC_ITEMS[i];
-        const element = document.getElementById(item.id);
-        if (element) {
-          const top = element.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveId(item.id);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -100;
-      const y =
-        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-      history.replaceState(null, "", `#${id}`);
-      setActiveId(id);
-    }
-  };
 
   return (
     <div
@@ -116,7 +56,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 <ShieldCheck className="w-3.5 h-3.5 fill-[#fe3c5b]" />
                 Legal & Data Safety
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-display mb-4">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-display mb-4 text-balance leading-[1.15] sm:leading-[1.1]">
                 Privacy policy
               </h1>
               <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-4">
@@ -141,101 +81,10 @@ export const PrivacyPolicyPage: React.FC = () => {
         </section>
       </ScrollReveal>
 
-      {/* 2. Main Container with Sticky TOC & Content */}
+      {/* 2. Main Policy Content Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        {/* Mobile Horizontal Quick-Jump Nav */}
-        <div className="lg:hidden mb-8 p-3 rounded-2xl bg-white border border-slate-200 shadow-xs">
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 font-mono px-1">
-            Jump to section:
-          </div>
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
-            {TOC_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToSection(item.id)}
-                className={`px-3 py-1.5 rounded-lg whitespace-nowrap font-medium transition-all shrink-0 ${
-                  activeId === item.id
-                    ? "bg-[#fe3c5b] text-white shadow-xs"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Desktop Sticky Table of Contents */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-28">
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 text-slate-900 font-bold text-xs uppercase tracking-wider font-mono">
-                <FileText className="w-4 h-4 text-[#fe3c5b]" />
-                <span>On this page</span>
-              </div>
-              <nav
-                className="space-y-1 text-xs"
-                aria-label="Policy table of contents"
-              >
-                {TOC_ITEMS.map((item) => {
-                  const isActive = activeId === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => scrollToSection(item.id)}
-                      className={`w-full text-left px-3 py-2 rounded-xl transition-all flex items-center justify-between font-medium ${
-                        isActive
-                          ? "bg-rose-50 text-[#fe3c5b] font-bold shadow-2xs"
-                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                      }`}
-                    >
-                      <span className="truncate">{item.label}</span>
-                      {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#fe3c5b] shrink-0 ml-1.5" />
-                      )}
-                    </button>
-                  );
-                })}
-              </nav>
-
-              {/* Account Deletion Quick Link Box */}
-              <div className="mt-4 pt-4 border-t border-slate-100 p-3 rounded-xl bg-slate-50 border border-slate-200/60 space-y-2 text-xs">
-                <div className="flex items-center gap-1.5 font-bold text-slate-900">
-                  <Trash2 className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                  <span>Looking to Delete?</span>
-                </div>
-                <p className="text-[11px] text-slate-600 leading-relaxed">
-                  You can submit an instant account deletion request anytime.
-                </p>
-                <Link
-                  to="/delete_account"
-                  className="block text-center py-1.5 px-3 rounded-lg bg-[#fe3c5b] text-white font-bold text-[11px] hover:bg-[#e02847] transition-colors"
-                >
-                  Delete Account Form
-                </Link>
-              </div>
-
-              {/* Questions Box */}
-              <div className="pt-2 text-xs text-slate-500 space-y-1.5">
-                <span className="font-semibold text-slate-700 block">
-                  Privacy Inquiries?
-                </span>
-                <a
-                  href={`mailto:${TOEATO_INFO.email}`}
-                  className="inline-flex items-center gap-1.5 text-[#fe3c5b] font-semibold hover:underline text-[11px]"
-                >
-                  <Mail className="w-3 h-3" />
-                  <span>{TOEATO_INFO.email}</span>
-                </a>
-              </div>
-            </div>
-          </aside>
-
-          {/* Right Column: Policy Document Articles */}
-          <main className="lg:col-span-9 space-y-8">
-            <div className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm divide-y divide-slate-100 space-y-8 text-sm text-slate-600 leading-relaxed">
+        <main className="max-w-7xl mx-auto space-y-8">
+          <div className="p-6 sm:p-10 lg:p-12 rounded-3xl bg-white border border-slate-200/90 shadow-sm divide-y divide-slate-100 space-y-8 text-sm text-slate-600 leading-relaxed">
               {/* 1. Scope & Applicability */}
               <section id="scope" className="scroll-mt-28 space-y-3 pt-0">
                 <div className="flex items-center gap-2">
@@ -962,7 +811,6 @@ export const PrivacyPolicyPage: React.FC = () => {
               </section>
             </div>
           </main>
-        </div>
       </div>
     </div>
   );

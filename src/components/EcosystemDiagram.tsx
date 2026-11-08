@@ -202,6 +202,7 @@ export const EcosystemDiagram: React.FC = () => {
               const isSelected = selectedStep.id === step.id;
               return (
                 <button
+                  type="button"
                   key={step.id}
                   onClick={() => setSelectedStep(step)}
                   aria-label={`Step ${idx + 1}: ${step.name}`}

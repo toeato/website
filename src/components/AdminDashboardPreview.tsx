@@ -80,9 +80,12 @@ export const AdminDashboardPreview: React.FC = () => {
           </p>
 
           {/* Role selector chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-8" role="tablist" aria-label="Administrator Roles">
             {ADMIN_ROLES.map((role) => (
               <button
+                type="button"
+                role="tab"
+                aria-selected={selectedRole.key === role.key}
                 key={role.key}
                 onClick={() => setSelectedRole(role)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${

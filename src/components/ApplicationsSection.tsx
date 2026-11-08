@@ -45,6 +45,7 @@ export const ApplicationsSection: React.FC = () => {
           {/* Role Navigation Bar */}
           <div className="grid grid-cols-3 border-b border-slate-200 bg-slate-50/70 p-2 gap-2" role="tablist" aria-label="Toeato Applications Suites">
             <button
+              type="button"
               onClick={() => setSelectedRole("customer")}
               role="tab"
               aria-selected={selectedRole === "customer"}
@@ -66,6 +67,7 @@ export const ApplicationsSection: React.FC = () => {
             </button>
 
             <button
+              type="button"
               onClick={() => setSelectedRole("restaurant")}
               role="tab"
               aria-selected={selectedRole === "restaurant"}
@@ -87,6 +89,7 @@ export const ApplicationsSection: React.FC = () => {
             </button>
 
             <button
+              type="button"
               onClick={() => setSelectedRole("delivery")}
               role="tab"
               aria-selected={selectedRole === "delivery"}

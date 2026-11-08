@@ -58,13 +58,16 @@ export const AnalyticsSection: React.FC = () => {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center justify-center gap-2 mb-12">
+        <div className="flex items-center justify-center gap-2 mb-12" role="tablist" aria-label="Platform Telemetry Filter">
           {[
             { id: "overview", label: "Platform Scale Highlights" },
             { id: "efficiency", label: "Kitchen & Dispatch Speed" },
             { id: "financial", label: "COD & Payment Reliability" },
           ].map((tab) => (
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${

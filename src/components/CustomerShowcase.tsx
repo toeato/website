@@ -50,8 +50,11 @@ export const CustomerShowcase: React.FC = () => {
           </p>
 
           {/* Interactive Feature Switcher Tabs */}
-          <div className="flex items-center justify-center gap-2 mt-8">
+          <div className="flex items-center justify-center gap-2 mt-8" role="tablist" aria-label="Customer App Modules">
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "discovery"}
               onClick={() => setActiveTab("discovery")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "discovery"
@@ -63,6 +66,9 @@ export const CustomerShowcase: React.FC = () => {
               1. Restaurant Discovery & Search
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "menu"}
               onClick={() => setActiveTab("menu")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "menu"
@@ -74,6 +80,9 @@ export const CustomerShowcase: React.FC = () => {
               2. Interactive Menu & Cart
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "tracking"}
               onClick={() => setActiveTab("tracking")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "tracking"

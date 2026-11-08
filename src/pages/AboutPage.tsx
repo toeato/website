@@ -15,7 +15,7 @@ export const AboutPage: React.FC = () => {
               <Flame className="w-3.5 h-3.5 fill-[#fe3c5b]" />
               Our Motto: To Eat, Order Us
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-display">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-display text-balance leading-[1.15] sm:leading-[1.1]">
               Modernizing food delivery from the heart of Nepal.
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">

@@ -42,8 +42,11 @@ export const RestaurantSuite: React.FC = () => {
           </p>
 
           {/* Tab buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-8" role="tablist" aria-label="Restaurant Suite Modules">
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "orders"}
               onClick={() => setActiveTab("orders")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "orders"
@@ -55,6 +58,9 @@ export const RestaurantSuite: React.FC = () => {
               1. Live Kitchen Order Display (KOT)
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "menu"}
               onClick={() => setActiveTab("menu")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "menu"
@@ -66,6 +72,9 @@ export const RestaurantSuite: React.FC = () => {
               2. Menu Catalog & 86 Item Toggles
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "vouchers"}
               onClick={() => setActiveTab("vouchers")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "vouchers"
@@ -77,6 +86,9 @@ export const RestaurantSuite: React.FC = () => {
               3. Vouchers & Campaigns
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "payouts"}
               onClick={() => setActiveTab("payouts")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "payouts"

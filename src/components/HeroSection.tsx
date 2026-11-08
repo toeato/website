@@ -113,7 +113,7 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.08] font-display"
+              className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.12] sm:leading-[1.08] font-display text-balance"
             >
               Everything you need to power{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fe3c5b] to-[#e02847]">
@@ -260,7 +260,7 @@ export const HeroSection: React.FC = () => {
                     <div className="w-3 h-3 rounded-full bg-amber-400" />
                     <div className="w-3 h-3 rounded-full bg-emerald-400" />
                     <span className="ml-2 text-xs font-mono text-[#35485d] font-bold">
-                      live_pipeline // ORD-2026-98124
+                      Order #98124 · Live Pipeline
                     </span>
                   </div>
                   <span className="px-2.5 py-1 rounded-md bg-rose-50 text-[#FE3C5B] text-[11px] font-bold border border-rose-200 flex items-center gap-1.5">

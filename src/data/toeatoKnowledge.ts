@@ -161,7 +161,7 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
     badge: "Logistics Fleet",
     summary:
       "Algorithmic proximity dispatch with 100% tipping pass-through and weekly settlements.",
-    answer: `Toeato’s logistics network powers over **200+ active delivery couriers** across Birgunj and Kalaiya.
+    answer: `Toeato’s logistics network powers over **20+ active delivery couriers** across Birgunj and Kalaiya.
 
 ### Courier Advantages:
 • **Algorithmic Proximity Routing**: Couriers receive dispatch alerts based on live street proximity and kitchen stove readiness, eliminating cold food wait time.
