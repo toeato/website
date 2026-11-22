@@ -1,10 +1,33 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CheckCircle2, MessageSquare, Send, Copy, Check } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  MessageSquare,
+  Send,
+  Copy,
+  Check,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { ScrollReveal } from "../ScrollReveal";
 
 import { useCreateContactInquiryMutation } from "../../store/api/contactInquiryApi";
+
+const normalizeMobileNumber = (value: string): string => {
+  const cleaned = value.trim().replace(/[\s\-()]/g, "");
+  if (cleaned.startsWith("+977")) {
+    return cleaned.slice(4);
+  }
+  if (cleaned.startsWith("977") && cleaned.length === 13) {
+    return cleaned.slice(3);
+  }
+  return cleaned;
+};
+
+const isValidMobileNumber = (value: string): boolean => {
+  const normalized = normalizeMobileNumber(value);
+  return /^\d{10}$/.test(normalized);
+};
 
 export const ContactForm: React.FC = () => {
   const [createContactInquiry, { isLoading: isApiSubmitting }] =
@@ -26,39 +49,97 @@ export const ContactForm: React.FC = () => {
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [successMessage, setSuccessMessage] = useState(
+    "Inquiry Received Successfully",
+  );
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [trackingId, setTrackingId] = useState("");
   const [copiedTracking, setCopiedTracking] = useState(false);
 
+  const handlePhoneChange = (value: string) => {
+    setPhone(value);
+    if (errorMessage) setErrorMessage(null);
+    if (phoneError) {
+      if (isValidMobileNumber(value)) {
+        setPhoneError(null);
+      }
+    }
+  };
+
+  const handlePhoneBlur = () => {
+    if (phone.trim() && !isValidMobileNumber(phone)) {
+      setPhoneError("Enter a valid 10-digit mobile number");
+    } else {
+      setPhoneError(null);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMessage(null);
+
+    const normalizedPhone = normalizeMobileNumber(phone);
+    if (!/^\d{10}$/.test(normalizedPhone)) {
+      const validationMsg = "Enter a valid 10-digit mobile number";
+      setPhoneError(validationMsg);
+      setErrorMessage(validationMsg);
+      return;
+    }
+
+    setPhoneError(null);
     setIsSubmitting(true);
-    let generatedId = `TOEATO-INQ-${Math.floor(10000 + Math.random() * 90000)}`;
 
     try {
       const response = await createContactInquiry({
         name: name.trim(),
         email: email.trim(),
-        phone: phone.trim(),
+        phone: normalizedPhone,
         city: city.trim(),
         subject: subject.trim(),
         organization: organization.trim() || undefined,
         message: message.trim(),
       }).unwrap();
 
-      if (response?.data?.trackingId || response?.data?.id) {
-        generatedId = response.data.trackingId || response.data.id;
+      if (response?.success === false) {
+        const apiError =
+          response.message ||
+          "Unable to submit inquiry. Please verify your details and try again.";
+        setErrorMessage(apiError);
+        if (
+          apiError.toLowerCase().includes("mobile") ||
+          apiError.toLowerCase().includes("phone")
+        ) {
+          setPhoneError(apiError);
+        }
+        return;
       }
-    } catch (err) {
-      console.warn(
-        "RTK query contact inquiry failed, using local reference:",
-        err,
-      );
-      // Graceful fallback for static/offline environments
-      await new Promise((resolve) => setTimeout(resolve, 500));
-    } finally {
-      setTrackingId(generatedId);
-      setIsSubmitting(false);
+
+      const resolvedId =
+        response?.data?.trackingId ||
+        response?.data?.id ||
+        response?.trackingId ||
+        `TOEATO-INQ-${Math.floor(10000 + Math.random() * 90000)}`;
+
+      setTrackingId(resolvedId);
+      setSuccessMessage(response?.message || "Inquiry Received Successfully");
       setIsSubmitted(true);
+    } catch (err: any) {
+      const apiError =
+        err?.data?.message ||
+        err?.error ||
+        err?.message ||
+        "Unable to submit inquiry. Please check your details and try again.";
+      setErrorMessage(apiError);
+      if (
+        typeof apiError === "string" &&
+        (apiError.toLowerCase().includes("mobile") ||
+          apiError.toLowerCase().includes("phone"))
+      ) {
+        setPhoneError(apiError);
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -97,7 +178,7 @@ export const ContactForm: React.FC = () => {
             </div>
             <div>
               <h3 className="text-lg font-bold text-emerald-900 font-display">
-                Inquiry Received Successfully
+                {successMessage}
               </h3>
               <p className="text-xs text-emerald-700 max-w-md mx-auto mt-1 leading-relaxed">
                 Thank you,{" "}
@@ -146,6 +227,16 @@ export const ContactForm: React.FC = () => {
           </motion.div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
+            {errorMessage && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium"
+              >
+                <AlertCircle className="w-4 h-4 text-[#fe3c5b] shrink-0 mt-0.5" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 mb-1">
@@ -156,7 +247,10 @@ export const ContactForm: React.FC = () => {
                   type="text"
                   required
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (errorMessage) setErrorMessage(null);
+                  }}
                   placeholder="e.g. Binod Shrestha"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b]"
                 />
@@ -169,12 +263,28 @@ export const ContactForm: React.FC = () => {
                 <input
                   id="contact-phone"
                   type="tel"
+                  inputMode="numeric"
                   required
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => handlePhoneChange(e.target.value)}
+                  onBlur={handlePhoneBlur}
+                  aria-invalid={Boolean(phoneError)}
+                  aria-describedby={phoneError ? "contact-phone-error" : undefined}
                   placeholder="98XXXXXXXX"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] font-mono"
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 font-mono ${
+                    phoneError
+                      ? "border-rose-400 bg-rose-50/30 focus:ring-rose-500/20 focus:border-rose-500"
+                      : "border-slate-200 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b]"
+                  }`}
                 />
+                {phoneError && (
+                  <p
+                    id="contact-phone-error"
+                    className="mt-1 text-[11px] font-medium text-rose-600"
+                  >
+                    {phoneError}
+                  </p>
+                )}
               </div>
             </div>
 

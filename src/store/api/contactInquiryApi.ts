@@ -13,16 +13,17 @@ export interface ContactInquiryPayload {
 export interface ContactInquiryResponse {
   success: boolean;
   message?: string;
-  data: {
+  trackingId?: string;
+  data?: {
     id: string;
     trackingId?: string;
-    name: string;
-    email: string;
-    phone: string;
-    city: string;
-    subject: string;
+    name?: string;
+    email?: string;
+    phone?: string;
+    city?: string;
+    subject?: string;
     organization?: string;
-    message: string;
+    message?: string;
     status: string;
     createdAt?: string;
   };

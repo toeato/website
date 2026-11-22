@@ -24,22 +24,55 @@ function apiDevMiddleware(): Plugin {
             body += chunk;
           });
           req.on("end", () => {
-            const trackingId = `TOEATO-INQ-${Math.floor(10000 + Math.random() * 90000)}`;
-            res.statusCode = 200;
-            res.setHeader("Content-Type", "application/json");
-            res.end(
-              JSON.stringify({
-                success: true,
-                trackingId,
-                data: {
-                  id: trackingId,
+            try {
+              const parsed = JSON.parse(body || "{}");
+              const rawPhone = String(parsed.phone || "")
+                .trim()
+                .replace(/[\s\-()]/g, "");
+              const normalizedPhone = rawPhone.startsWith("+977")
+                ? rawPhone.slice(4)
+                : rawPhone.startsWith("977") && rawPhone.length === 13
+                  ? rawPhone.slice(3)
+                  : rawPhone;
+
+              if (!/^\d{10}$/.test(normalizedPhone)) {
+                res.statusCode = 400;
+                res.setHeader("Content-Type", "application/json");
+                res.end(
+                  JSON.stringify({
+                    success: false,
+                    message: "Enter a valid 10-digit mobile number",
+                  }),
+                );
+                return;
+              }
+
+              const trackingId = `TOEATO-INQ-${Math.floor(10000 + Math.random() * 90000)}`;
+              res.statusCode = 200;
+              res.setHeader("Content-Type", "application/json");
+              res.end(
+                JSON.stringify({
+                  success: true,
                   trackingId,
-                  status: "new",
-                  createdAt: new Date().toISOString(),
-                },
-                message: "Inquiry received successfully",
-              }),
-            );
+                  data: {
+                    id: trackingId,
+                    trackingId,
+                    status: "new",
+                    createdAt: new Date().toISOString(),
+                  },
+                  message: "Inquiry Received Successfully",
+                }),
+              );
+            } catch {
+              res.statusCode = 400;
+              res.setHeader("Content-Type", "application/json");
+              res.end(
+                JSON.stringify({
+                  success: false,
+                  message: "Invalid inquiry request",
+                }),
+              );
+            }
           });
         } else {
           res.statusCode = 405;
