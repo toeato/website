@@ -2,12 +2,12 @@ import { apiSlice } from "./apiSlice";
 
 export interface ContactInquiryPayload {
   name: string;
-  email: string;
   phone: string;
-  city: string;
-  subject: string;
-  organization?: string;
   message: string;
+  email?: string;
+  city?: string;
+  subject?: string;
+  organization?: string;
 }
 
 export interface ContactInquiryResponse {

@@ -26,6 +26,8 @@ function apiDevMiddleware(): Plugin {
           req.on("end", () => {
             try {
               const parsed = JSON.parse(body || "{}");
+              const trimmedName = String(parsed.name || "").trim();
+              const trimmedMessage = String(parsed.message || "").trim();
               const rawPhone = String(parsed.phone || "")
                 .trim()
                 .replace(/[\s\-()]/g, "");
@@ -35,6 +37,18 @@ function apiDevMiddleware(): Plugin {
                   ? rawPhone.slice(3)
                   : rawPhone;
 
+              if (!trimmedName || trimmedName.length < 2) {
+                res.statusCode = 400;
+                res.setHeader("Content-Type", "application/json");
+                res.end(
+                  JSON.stringify({
+                    success: false,
+                    message: "Please enter your full name",
+                  }),
+                );
+                return;
+              }
+
               if (!/^\d{10}$/.test(normalizedPhone)) {
                 res.statusCode = 400;
                 res.setHeader("Content-Type", "application/json");
@@ -42,6 +56,18 @@ function apiDevMiddleware(): Plugin {
                   JSON.stringify({
                     success: false,
                     message: "Enter a valid 10-digit mobile number",
+                  }),
+                );
+                return;
+              }
+
+              if (!trimmedMessage) {
+                res.statusCode = 400;
+                res.setHeader("Content-Type", "application/json");
+                res.end(
+                  JSON.stringify({
+                    success: false,
+                    message: "Please enter your inquiry message",
                   }),
                 );
                 return;
@@ -57,6 +83,9 @@ function apiDevMiddleware(): Plugin {
                   data: {
                     id: trackingId,
                     trackingId,
+                    name: trimmedName,
+                    phone: normalizedPhone,
+                    message: trimmedMessage,
                     status: "new",
                     createdAt: new Date().toISOString(),
                   },
