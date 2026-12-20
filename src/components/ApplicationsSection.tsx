@@ -19,7 +19,7 @@ export const ApplicationsSection: React.FC = () => {
       className="py-20 md:py-28 bg-white border-b border-slate-100"
       id="applications"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#fe3c5b] mb-3">
             Apps &amp; Access
@@ -88,7 +88,9 @@ export const ApplicationsSection: React.FC = () => {
                   <li>Available in both English and Nepali</li>
                   <li>Filter for pure vegetarian and local cuisine options</li>
                   <li>Save home, office, and other delivery addresses</li>
-                  <li>Order directly in your browser without downloading an app</li>
+                  <li>
+                    Order directly in your browser without downloading an app
+                  </li>
                 </ul>
               </div>
               <div className="space-y-2.5">
@@ -158,7 +160,9 @@ export const ApplicationsSection: React.FC = () => {
                   Day-to-Day Use
                 </p>
                 <ul className="space-y-2">
-                  <li>Accept new orders and share estimated preparation times</li>
+                  <li>
+                    Accept new orders and share estimated preparation times
+                  </li>
                   <li>Mark items unavailable whenever ingredients run out</li>
                   <li>Runs on everyday phones, tablets, or laptops</li>
                   <li>Dedicated local onboarding and support team</li>

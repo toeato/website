@@ -4,6 +4,9 @@ import { apiSlice } from "./api/apiSlice";
 import "./api/partnerRegistrationApi";
 import "./api/contactInquiryApi";
 import "./api/accountDeletionApi";
+import "./api/categoryApi";
+import "./api/cityApi";
+import "./api/locationApi";
 import "./api/chatApi";
 
 export const store = configureStore({

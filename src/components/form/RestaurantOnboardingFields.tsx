@@ -1,6 +1,7 @@
-import React, { useState } from "react";
-import { AlertCircle, FileText, Upload, X } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { AlertCircle, FileText, Loader2, Upload, X } from "lucide-react";
 import type { PartnerFormData } from "../../config/types";
+import { useGetCategoriesQuery } from "../../store/api/categoryApi";
 
 const MAX_IMAGE_BYTES = 0.5 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
@@ -10,21 +11,6 @@ const ALLOWED_MENU_TYPES = [
   "image/png",
   "image/jpeg",
   "image/webp",
-];
-
-const CUISINE_OPTIONS = [
-  "Nepali",
-  "Momo",
-  "Indian",
-  "Biryani",
-  "Chinese",
-  "Pizza",
-  "Fast Food",
-  "Thali",
-  "Tandoori",
-  "Bakery",
-  "Cafe",
-  "Continental",
 ];
 
 interface RestaurantOnboardingFieldsProps {
@@ -38,15 +24,23 @@ interface RestaurantOnboardingFieldsProps {
 
 export const RestaurantOnboardingFields: React.FC<
   RestaurantOnboardingFieldsProps
-> = ({
-  formData,
-  errors,
-  touched,
-  onChange,
-  onBlur,
-  onTouchField,
-}) => {
+> = ({ formData, errors, touched, onChange, onBlur, onTouchField }) => {
   const selectedCuisines = formData.cuisines || [];
+  const { data: backendCategories = [], isLoading: isLoadingCategories } =
+    useGetCategoriesQuery(formData.city || "all");
+
+  const cuisineOptions = useMemo(() => {
+    const seen = new Set<string>();
+    const names: string[] = [];
+    for (const cat of backendCategories) {
+      const name = (cat.name || "").trim();
+      if (name && !seen.has(name.toLowerCase())) {
+        seen.add(name.toLowerCase());
+        names.push(name);
+      }
+    }
+    return names;
+  }, [backendCategories]);
 
   const toggleCuisine = (cuisine: string) => {
     onTouchField("cuisines");
@@ -106,8 +100,7 @@ export const RestaurantOnboardingFields: React.FC<
     event.target.value = "";
     if (!file) return;
 
-    const isPdfByExt =
-      !file.type && file.name.toLowerCase().endsWith(".pdf");
+    const isPdfByExt = !file.type && file.name.toLowerCase().endsWith(".pdf");
     const resolvedType = isPdfByExt ? "application/pdf" : file.type;
 
     if (!ALLOWED_MENU_TYPES.includes(resolvedType)) {
@@ -179,7 +172,7 @@ export const RestaurantOnboardingFields: React.FC<
             )}
           </div>
 
-          <div>
+          <div className="sm:col-span-2">
             <label
               htmlFor="restaurant-mobile-input"
               className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono mb-1.5"
@@ -206,23 +199,6 @@ export const RestaurantOnboardingFields: React.FC<
                 <span>{errors.restaurantMobile}</span>
               </p>
             )}
-          </div>
-
-          <div>
-            <label
-              htmlFor="restaurant-street-input"
-              className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono mb-1.5"
-            >
-              Street / Area (Optional)
-            </label>
-            <input
-              id="restaurant-street-input"
-              type="text"
-              value={formData.street || ""}
-              onChange={(e) => onChange("street", e.target.value)}
-              placeholder="e.g., Link Road, Near Chowk"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:border-[#fe3c5b] focus:ring-2 focus:ring-[#fe3c5b]/20 focus:outline-hidden transition-all"
-            />
           </div>
 
           <div className="sm:col-span-2">
@@ -296,26 +272,38 @@ export const RestaurantOnboardingFields: React.FC<
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
               Cuisines Served *
             </label>
-            <div className="flex flex-wrap gap-2">
-              {CUISINE_OPTIONS.map((cuisine) => {
-                const active = selectedCuisines.includes(cuisine);
-                return (
-                  <button
-                    key={cuisine}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => toggleCuisine(cuisine)}
-                    className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
-                      active
-                        ? "border-[#fe3c5b] bg-rose-50 text-[#fe3c5b]"
-                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
-                    }`}
-                  >
-                    {cuisine}
-                  </button>
-                );
-              })}
-            </div>
+            {isLoadingCategories ? (
+              <div className="flex items-center gap-2 text-xs text-slate-500 py-1.5">
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#fe3c5b]" />
+                <span>Loading categories...</span>
+              </div>
+            ) : cuisineOptions.length > 0 ? (
+              <div className="flex flex-wrap gap-2">
+                {cuisineOptions.map((cuisine) => {
+                  const active = selectedCuisines.includes(cuisine);
+                  return (
+                    <button
+                      key={cuisine}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => toggleCuisine(cuisine)}
+                      className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                        active
+                          ? "border-[#fe3c5b] bg-rose-50 text-[#fe3c5b]"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                      }`}
+                    >
+                      {cuisine}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500">
+                No preset categories found for this city. Enter your cuisines
+                below.
+              </p>
+            )}
             <input
               id="restaurant-custom-cuisine-input"
               type="text"
@@ -606,8 +594,8 @@ export const RestaurantOnboardingFields: React.FC<
 
       <p className="text-xs text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
         Logo, exact map location, menu categories, delivery radius and fees,
-        tax/commission terms, bank details, document uploads, and approval are
-        completed with our team after we contact you.
+        document uploads, and approval are completed with our team after we
+        contact you.
       </p>
     </div>
   );

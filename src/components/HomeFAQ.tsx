@@ -49,7 +49,7 @@ export const HomeFAQ: React.FC = () => {
       className="py-20 md:py-28 bg-white border-b border-slate-100"
       id="faq"
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#fe3c5b] mb-3">
             FAQ

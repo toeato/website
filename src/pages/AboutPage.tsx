@@ -79,7 +79,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Story & Headquarters */}
-      <section className="py-16 md:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
           <div className="md:col-span-7 space-y-5">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
@@ -134,7 +134,7 @@ export const AboutPage: React.FC = () => {
 
       {/* Operating Principles */}
       <section className="py-16 md:py-24 bg-slate-50/60 border-t border-slate-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#fe3c5b] mb-3">
               Values

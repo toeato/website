@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "motion/react";
 import {
@@ -19,16 +19,35 @@ import {
 } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { RegisterFaqs } from "../components/faqs/RegisterFaqs";
-import { NEPAL_CITIES } from "../config/constants";
 import { CONTACT_INFO } from "../config/contactInfo";
 import { PartnerFormData, PartnerType } from "../config/types";
 import { RestaurantOnboardingFields } from "../components/form/RestaurantOnboardingFields";
+import { LocationPickerModal } from "../components/form/LocationPickerModal";
+import { useGetCitiesQuery } from "../store/api/cityApi";
 import { useCreatePartnerRegistrationMutation } from "../store/api/partnerRegistrationApi";
 
 export const RegistrationPage: React.FC = () => {
   const [createPartnerRegistration, { isLoading: isApiSubmitting }] =
     useCreatePartnerRegistrationMutation();
+  const { data: backendCities = [], isLoading: isLoadingCities } =
+    useGetCitiesQuery();
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const cityOptions = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const item of backendCities) {
+      const raw = (item.city || "").trim();
+      if (!raw) continue;
+      const formatted =
+        raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+      if (!seen.has(formatted.toLowerCase())) {
+        seen.add(formatted.toLowerCase());
+        list.push(formatted);
+      }
+    }
+    return list;
+  }, [backendCities]);
   const initialRoleParam = searchParams.get("role");
 
   const getInitialType = (param: string | null): PartnerType => {
@@ -41,7 +60,7 @@ export const RegistrationPage: React.FC = () => {
     fullName: "",
     phone: "",
     email: "",
-    city: "Birgunj (Madhesh Province)",
+    city: "",
     address: "",
     vehicleType: "",
     hasLicense: "",
@@ -72,6 +91,15 @@ export const RegistrationPage: React.FC = () => {
     initialFormState(getInitialType(initialRoleParam)),
   );
 
+  // Sync city selection once backend cities load
+  useEffect(() => {
+    if (cityOptions.length === 0) return;
+    setFormData((prev) => {
+      if (cityOptions.includes(prev.city)) return prev;
+      return { ...prev, city: cityOptions[0] };
+    });
+  }, [cityOptions]);
+
   // Sync role with URL query param
   useEffect(() => {
     if (initialRoleParam === "restaurant") {
@@ -94,6 +122,7 @@ export const RegistrationPage: React.FC = () => {
 
   // Submission State
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isMapOpen, setIsMapOpen] = useState(false);
   const [submissionSuccess, setSubmissionSuccess] = useState(false);
   const [trackingId, setTrackingId] = useState("");
   const [copiedTracking, setCopiedTracking] = useState(false);
@@ -349,7 +378,11 @@ export const RegistrationPage: React.FC = () => {
             ownerEmail: formData.email.trim(),
             mobile: (formData.restaurantMobile || formData.phone).trim(),
             address: formData.address.trim(),
-            street: (formData.street || "").trim(),
+            street: formData.address.trim(),
+            ...(formData.latitude != null ? { latitude: formData.latitude } : {}),
+            ...(formData.longitude != null
+              ? { longitude: formData.longitude }
+              : {}),
             city: formData.city,
             type: formData.restaurantType,
             isPureVeg: formData.restaurantType === "veg",
@@ -1043,16 +1076,23 @@ export const RegistrationPage: React.FC = () => {
                           value={formData.city}
                           onChange={(e) => handleChange("city", e.target.value)}
                           onBlur={() => handleBlur("city")}
+                          disabled={isLoadingCities}
                           className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-hidden ${
                             getFieldFeedback("city", formData.city).inputClass
                           }`}
                           id="partner-city-select"
                         >
-                          {NEPAL_CITIES.map((c) => (
-                            <option key={c} value={c}>
-                              {c}
-                            </option>
-                          ))}
+                          {isLoadingCities ? (
+                            <option value="">Loading cities...</option>
+                          ) : cityOptions.length === 0 ? (
+                            <option value="">No cities available</option>
+                          ) : (
+                            cityOptions.map((c) => (
+                              <option key={c} value={c}>
+                                {c}
+                              </option>
+                            ))
+                          )}
                         </select>
                         {getFieldFeedback("city", formData.city).isInvalid && (
                           <motion.p
@@ -1070,18 +1110,30 @@ export const RegistrationPage: React.FC = () => {
 
                       {/* Address */}
                       <div className="sm:col-span-2">
-                        <div className="flex items-center justify-between mb-1.5">
+                        <div className="flex items-center justify-between mb-1.5 gap-2">
                           <label htmlFor="partner-address-input" className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
                             {formData.partnerType === "restaurant"
                               ? "Restaurant Location / Landmark / Ward *"
                               : "Residential Address / Tole / Ward *"}
                           </label>
-                          {getFieldFeedback("address", formData.address)
-                            .isValid && (
-                            <span className="text-[11px] font-medium text-emerald-600 flex items-center gap-1">
-                              <Check className="w-3 h-3" /> Valid
-                            </span>
-                          )}
+                          <div className="flex items-center gap-2">
+                            {formData.partnerType === "restaurant" && (
+                              <button
+                                type="button"
+                                onClick={() => setIsMapOpen(true)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-rose-200 bg-rose-50 text-[#fe3c5b] hover:bg-rose-100 text-[11px] font-bold transition-colors cursor-pointer"
+                              >
+                                <MapPin className="w-3 h-3" />
+                                <span>Select from Map</span>
+                              </button>
+                            )}
+                            {getFieldFeedback("address", formData.address)
+                              .isValid && (
+                              <span className="text-[11px] font-medium text-emerald-600 flex items-center gap-1">
+                                <Check className="w-3 h-3" /> Valid
+                              </span>
+                            )}
+                          </div>
                         </div>
                         <input
                           type="text"
@@ -1102,6 +1154,17 @@ export const RegistrationPage: React.FC = () => {
                           }`}
                           id="partner-address-input"
                         />
+                        {formData.partnerType === "restaurant" &&
+                          formData.latitude != null &&
+                          formData.longitude != null && (
+                            <p className="mt-1.5 text-[11px] font-mono text-emerald-700 flex items-center gap-1.5">
+                              <MapPin className="w-3 h-3 shrink-0" />
+                              <span>
+                                Pin selected: {formData.latitude.toFixed(6)},{" "}
+                                {formData.longitude.toFixed(6)}
+                              </span>
+                            </p>
+                          )}
                         {getFieldFeedback("address", formData.address)
                           .isInvalid && (
                           <motion.p
@@ -1498,10 +1561,9 @@ export const RegistrationPage: React.FC = () => {
                         <p>
                           After submitting, our onboarding team in Birgunj will
                           call you to confirm your details. We'll finalize the
-                          remaining items (such as exact map pin, menu setup,
-                          commission, bank details, and verification documents
-                          for restaurants, or citizenship and bluebook for
-                          riders) and activate your account.
+                          remaining items (such as exact map pin, menu setup, and
+                          verification documents for restaurants, or citizenship
+                          and bluebook for riders) and activate your account.
                         </p>
                       </div>
                     </div>
@@ -1744,6 +1806,24 @@ export const RegistrationPage: React.FC = () => {
           }
         />
       </div>
+
+      <LocationPickerModal
+        isOpen={isMapOpen}
+        onClose={() => setIsMapOpen(false)}
+        initialLatitude={formData.latitude}
+        initialLongitude={formData.longitude}
+        initialAddress={formData.address}
+        city={formData.city}
+        onConfirm={({ latitude, longitude, streetAddress }) => {
+          handleChange("latitude", latitude);
+          handleChange("longitude", longitude);
+          if (streetAddress) {
+            handleChange("address", streetAddress);
+            handleChange("street", streetAddress);
+          }
+          setTouched((prev) => ({ ...prev, address: true }));
+        }}
+      />
     </div>
   );
 };

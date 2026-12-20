@@ -93,8 +93,8 @@ export const ProductPage: React.FC = () => {
           </h1>
           <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Every part of Toeato is designed to stay clear and easy to use—no
-            complicated hardware, no clutter, just straightforward food
-            ordering and delivery.
+            complicated hardware, no clutter, just straightforward food ordering
+            and delivery.
           </p>
         </div>
       </section>
@@ -125,7 +125,7 @@ export const ProductPage: React.FC = () => {
         className="py-16 md:py-24 bg-white border-b border-slate-100"
         id="comparison-matrix"
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#fe3c5b] mb-3">
               Comparison
@@ -169,7 +169,7 @@ export const ProductPage: React.FC = () => {
 
       {/* FAQs */}
       <section className="py-16 md:py-24 bg-slate-50/60" id="product-faqs">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#fe3c5b] mb-3">
               FAQ

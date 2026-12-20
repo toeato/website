@@ -25,6 +25,8 @@ export interface PartnerFormData {
   restaurantDescription?: string;
   restaurantMobile?: string;
   street?: string;
+  latitude?: number;
+  longitude?: number;
   restaurantType?: RestaurantFoodType | "";
   cuisines?: string[];
   customCuisine?: string;

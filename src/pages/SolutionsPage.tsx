@@ -24,7 +24,7 @@ export const SolutionsPage: React.FC = () => {
       </section>
 
       {/* Editorial sections separated by hairlines */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-slate-200">
         {/* For Restaurants */}
         <section
           id="restaurants"
@@ -165,7 +165,9 @@ export const SolutionsPage: React.FC = () => {
             <ul className="space-y-3 border-t border-slate-100 pt-4">
               <li>Browse local restaurants in English or Nepali</li>
               <li>Filter for pure vegetarian and local cuisine choices</li>
-              <li>Cash on Delivery plus eSewa, Khalti, ConnectIPS &amp; Fonepay</li>
+              <li>
+                Cash on Delivery plus eSewa, Khalti, ConnectIPS &amp; Fonepay
+              </li>
               <li>Save home, work, and other delivery addresses</li>
               <li>Direct local support when you need help with an order</li>
             </ul>
