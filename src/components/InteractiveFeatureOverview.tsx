@@ -67,8 +67,8 @@ export const DASHBOARD_FEATURES: DashboardFeatureItem[] = [
       label: "Order Sync Latency",
       value: "< 450ms",
     },
-    ctaText: "Explore Kitchen Suite",
-    ctaLink: "#restaurant-platform",
+    ctaText: "Register Your Restaurant",
+    ctaLink: "/register?role=restaurant",
   },
   {
     id: "dispatch-matrix",
@@ -96,8 +96,8 @@ export const DASHBOARD_FEATURES: DashboardFeatureItem[] = [
       label: "Avg Doorstep Handover",
       value: "21.4 mins",
     },
-    ctaText: "Explore Logistics Fleet",
-    ctaLink: "#delivery-partner",
+    ctaText: "Become a Delivery Partner",
+    ctaLink: "/register?role=rider",
   },
   {
     id: "customer-app",
@@ -126,7 +126,7 @@ export const DASHBOARD_FEATURES: DashboardFeatureItem[] = [
       value: "15,000+",
     },
     ctaText: "Explore Consumer App",
-    ctaLink: "#customer-experience",
+    ctaLink: "#applications",
   },
   {
     id: "menu-86-controls",

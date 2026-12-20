@@ -181,7 +181,7 @@ export const AnalyticsSection: React.FC = () => {
             </div>
 
             <p className="text-xs text-slate-500 leading-relaxed mb-3">
-              Active operational hubs in Birgunj and Kalaiya with connected
+              Active operational hubs in 2 cities with connected
               regional delivery networks.
             </p>
 

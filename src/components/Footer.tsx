@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
-import { TOEATO_INFO } from "../data/mockData";
+import { CONTACT_INFO } from "../config/contactInfo";
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -50,24 +50,24 @@ export const Footer: React.FC = () => {
             <div className="space-y-1.5 text-xs text-slate-500 pt-1">
               <div className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#fe3c5b] shrink-0" />
-                <span>{TOEATO_INFO.headquarters}</span>
+                <span>{CONTACT_INFO.headquarters}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#fe3c5b] shrink-0" />
                 <a
-                  href={`mailto:${TOEATO_INFO.email}`}
+                  href={`mailto:${CONTACT_INFO.email}`}
                   className="hover:text-slate-900 transition-colors"
                 >
-                  {TOEATO_INFO.email}
+                  {CONTACT_INFO.email}
                 </a>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#fe3c5b] shrink-0" />
                 <a
-                  href={`tel:${TOEATO_INFO.phone}`}
+                  href={`tel:${CONTACT_INFO.phoneRaw}`}
                   className="hover:text-slate-900 transition-colors"
                 >
-                  {TOEATO_INFO.phone}
+                  {CONTACT_INFO.phone}
                 </a>
               </div>
             </div>
@@ -148,17 +148,17 @@ export const Footer: React.FC = () => {
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-slate-600">
                     <a
-                      href={TOEATO_INFO.customerWeb}
+                      href={CONTACT_INFO.customerWeb}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-0.5 text-[#fe3c5b] font-semibold hover:text-[#e02847] transition-colors"
                     >
-                      <span>Web (app.toeato.com)</span>
+                      <span>Web ({CONTACT_INFO.customerWeb.replace(/^https?:\/\//, "")})</span>
                       <ArrowUpRight className="w-3 h-3 text-[#fe3c5b]" />
                     </a>
                     <span className="text-slate-400">•</span>
                     <a
-                      href={TOEATO_INFO.apps.userAndroid}
+                      href={CONTACT_INFO.apps.userAndroid}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-0.5 hover:text-slate-900 transition-colors"
@@ -168,7 +168,7 @@ export const Footer: React.FC = () => {
                     </a>
                     <span className="text-slate-400">•</span>
                     <a
-                      href={TOEATO_INFO.apps.userIOS}
+                      href={CONTACT_INFO.apps.userIOS}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-0.5 hover:text-slate-900 transition-colors"
@@ -190,7 +190,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
                 <Link
-                  to="/privacy-policy"
+                  to={CONTACT_INFO.privacyPolicy}
                   className="hover:text-slate-900 transition-colors"
                 >
                   Privacy Policy
@@ -198,7 +198,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  to="/delete_account"
+                  to={CONTACT_INFO.deleteAccount}
                   className="hover:text-slate-900 transition-colors"
                 >
                   Delete Account
@@ -219,8 +219,8 @@ export const Footer: React.FC = () => {
         {/* Bottom bar with dynamic copyright year */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
           <p id="footer-copyright-notice">
-            © {currentYear} Toeato Pvt. Ltd. All rights reserved. Birgunj,
-            Nepal.
+            © {currentYear} {CONTACT_INFO.company} All rights reserved.{" "}
+            {CONTACT_INFO.address.city}, {CONTACT_INFO.address.country}.
           </p>
           <div className="flex items-center gap-2 text-slate-600 text-[11px]">
             <span>
@@ -231,7 +231,7 @@ export const Footer: React.FC = () => {
               Rated <strong>4.5+ ★ (500+ Reviews)</strong>
             </span>
             <span>•</span>
-            <span>Engineered in Nepal</span>
+            <span>Engineered in {CONTACT_INFO.address.country}</span>
           </div>
         </div>
       </div>

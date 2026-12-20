@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -6,7 +6,6 @@ import {
   Store,
   Bike,
   CheckCircle2,
-  Clock,
   MapPin,
   ShieldCheck,
   Flame,
@@ -19,49 +18,7 @@ import { MagneticButton } from "./MagneticButton";
 import { DynamicCounter } from "./DynamicCounter";
 import { PLATFORM_STATS } from "../data/mockData";
 
-const LIFECYCLE_STEPS = [
-  {
-    id: "placed",
-    label: "1. Order Placed",
-    time: "12:30 PM",
-    sub: "Diner ordered via mobile app",
-  },
-  {
-    id: "confirmed",
-    label: "2. Kitchen Confirmed",
-    time: "12:31 PM",
-    sub: "Prep started (20m ETA)",
-  },
-  {
-    id: "dispatched",
-    label: "3. Rider Assigned",
-    time: "12:38 PM",
-    sub: "Rider Ramesh en route to kitchen",
-  },
-  {
-    id: "picked_up",
-    label: "4. Order Picked Up",
-    time: "12:51 PM",
-    sub: "Insulated hot-bag secured",
-  },
-  {
-    id: "delivered",
-    label: "5. Order Delivered",
-    time: "01:04 PM",
-    sub: "Cash on Delivery reconciled",
-  },
-];
-
 export const HeroSection: React.FC = () => {
-  const [activeStep, setActiveStep] = useState(2);
-
-  // Auto-advance the order lifecycle for a lively demonstration
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % LIFECYCLE_STEPS.length);
-    }, 3800);
-    return () => clearInterval(timer);
-  }, []);
 
   return (
     <section
@@ -96,9 +53,8 @@ export const HeroSection: React.FC = () => {
       </svg>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Hero Content */}
-          <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+        {/* Centered Hero Content */}
+        <div className="max-w-4xl mx-auto space-y-6 text-center">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -125,7 +81,7 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2 }}
-              className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal"
+              className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal"
             >
               Toeato (<em>To Eat, Order Us</em>) connects hungry diners,
               high-volume commercial kitchens, and real-time delivery fleets
@@ -138,7 +94,7 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2"
+              className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2"
             >
               <MagneticButton
                 href="#applications"
@@ -155,7 +111,7 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.32 }}
-              className="flex items-center justify-center lg:justify-start"
+              className="flex items-center justify-center"
             >
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-slate-200/90 shadow-xs text-xs">
                 <div className="flex items-center text-amber-400">
@@ -179,7 +135,7 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.35 }}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-[11px]"
+              className="flex flex-wrap items-center justify-center gap-2 pt-1 text-[11px]"
             >
               <span className="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200/70 text-[#FE3C5B] font-medium flex items-center gap-1.5">
                 <Smartphone className="w-3.5 h-3.5" />
@@ -206,7 +162,7 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-6 text-xs text-slate-500"
+              className="pt-2 flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-slate-500"
             >
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -227,215 +183,9 @@ export const HeroSection: React.FC = () => {
                 </span>
               </div>
             </motion.div>
-          </div>
-
-          {/* Right Hero Visual: 3D Isometric Pipeline Simulation */}
-          <div className="lg:col-span-6 relative perspective-1200">
-            {/* 3D Floating Status Pill from dashboard.toeato.com */}
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="absolute -top-5 -right-3 z-30 hidden sm:flex items-center gap-2.5 rounded-full border border-rose-200 bg-white/95 px-4 py-2.5 text-xs font-bold text-[#35485d] shadow-[0_12px_35px_rgba(190,24,93,0.2)] backdrop-blur-xl"
-            >
-              <div className="w-2.5 h-2.5 rounded-full bg-[#FE3C5B] animate-ping" />
-              <span>Live KOT & Dispatch Synced</span>
-              <span className="px-1.5 py-0.5 rounded bg-rose-500/10 text-[#FE3C5B] text-[10px] font-mono font-bold">
-                99.8% ETA
-              </span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative mx-auto max-w-lg lg:max-w-none transform-style-3d hover:rotate-y-2 hover:rotate-x-1 transition-transform duration-500"
-            >
-              {/* Outer decorative card frame with 3D perspective shadow */}
-              <div className="rounded-3xl bg-white/95 backdrop-blur-xl p-5 sm:p-7 shadow-[0_24px_55px_-12px_rgba(53,72,93,0.22)] border border-rose-100/80 ring-1 ring-slate-100">
-                {/* Header bar of the simulation */}
-                <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-[#fe3c5b] shadow-[0_0_8px_#fe3c5b]" />
-                    <div className="w-3 h-3 rounded-full bg-amber-400" />
-                    <div className="w-3 h-3 rounded-full bg-emerald-400" />
-                    <span className="ml-2 text-xs font-mono text-[#35485d] font-bold">
-                      Order #98124 · Live Pipeline
-                    </span>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-md bg-rose-50 text-[#FE3C5B] text-[11px] font-bold border border-rose-200 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FE3C5B] animate-ping" />
-                    Dispatching Active
-                  </span>
-                </div>
-
-                {/* 3 Interactive Cards connected by an SVG Route */}
-                <div className="space-y-4">
-                  {/* Card 1: Customer Order */}
-                  <div
-                    className={`p-3.5 rounded-2xl border transition-all duration-300 ${
-                      activeStep === 0
-                        ? "bg-[#fe3c5b]/5 border-[#fe3c5b]/40 shadow-md ring-1 ring-[#fe3c5b]/30"
-                        : "bg-slate-50/70 border-slate-100"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-[#fe3c5b] border border-slate-100">
-                          <Smartphone className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-slate-900">
-                              Diner App: Birgunj-10
-                            </span>
-                            <span className="text-[10px] font-mono px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded">
-                              COD
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-500">
-                            2x Buff Jhol Momo • Total NPR 360
-                          </p>
-                        </div>
-                      </div>
-                      <span className="text-[11px] font-semibold text-slate-400 font-mono">
-                        12:30 PM
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Connected animated SVG Line */}
-                  <div className="h-6 relative flex items-center justify-center">
-                    <div className="w-0.5 h-full bg-slate-200" />
-                    <motion.div
-                      animate={{ y: [-10, 10] }}
-                      transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        repeatType: "reverse",
-                      }}
-                      className="absolute w-2 h-2 rounded-full bg-[#fe3c5b]"
-                    />
-                  </div>
-
-                  {/* Card 2: Kitchen Tablet Display (KOT) */}
-                  <div
-                    className={`p-3.5 rounded-2xl border transition-all duration-300 ${
-                      activeStep === 1
-                        ? "bg-amber-500/5 border-amber-400/40 shadow-md ring-1 ring-amber-400/30"
-                        : "bg-slate-50/70 border-slate-100"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-amber-600 border border-slate-100">
-                          <Store className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-slate-900">
-                              Himalayan Momo & Sekuwa
-                            </span>
-                            <span className="text-[10px] font-semibold px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded">
-                              KOT Ready
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-500">
-                            Kitchen confirmed prep time: 18 mins
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1 text-[11px] text-amber-700 font-medium">
-                        <Clock className="w-3.5 h-3.5" />
-                        <span>Prep 12:31</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Connected animated SVG Line */}
-                  <div className="h-6 relative flex items-center justify-center">
-                    <div className="w-0.5 h-full bg-slate-200" />
-                    <motion.div
-                      animate={{ y: [-10, 10] }}
-                      transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        repeatType: "reverse",
-                        delay: 0.3,
-                      }}
-                      className="absolute w-2 h-2 rounded-full bg-blue-500"
-                    />
-                  </div>
-
-                  {/* Card 3: Delivery Partner Fleet Telemetry */}
-                  <div
-                    className={`p-3.5 rounded-2xl border transition-all duration-300 ${
-                      activeStep >= 2
-                        ? "bg-emerald-500/5 border-emerald-400/40 shadow-md ring-1 ring-emerald-400/30"
-                        : "bg-slate-50/70 border-slate-100"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-emerald-600 border border-slate-100">
-                          <Bike className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-slate-900">
-                              Rider Ramesh (Fleet #14)
-                            </span>
-                            <span className="text-[10px] font-semibold px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded">
-                              Active GPS
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-500">
-                            Turn-by-turn route • 6 mins away from delivery
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1 text-[11px] text-emerald-700 font-semibold">
-                        <MapPin className="w-3.5 h-3.5" />
-                        <span>ETA 1:04 PM</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Milestone Stepper Selector */}
-                <div className="mt-5 pt-4 border-t border-slate-100">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    Click Milestone to inspect state:
-                  </p>
-                  <div className="grid grid-cols-5 gap-1.5">
-                    {LIFECYCLE_STEPS.map((step, idx) => (
-                      <button
-                        key={step.id}
-                        onClick={() => setActiveStep(idx)}
-                        className={`py-2 px-1 text-center rounded-lg text-[10px] font-semibold transition-all ${
-                          activeStep === idx
-                            ? "bg-[#fe3c5b] text-white shadow-sm"
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                        }`}
-                      >
-                        {step.label.split(".")[1]}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-slate-700 font-medium">
-                      {LIFECYCLE_STEPS[activeStep].sub}
-                    </span>
-                    <span className="font-mono text-slate-400 text-[11px]">
-                      {LIFECYCLE_STEPS[activeStep].time}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
         </div>
+
+
 
         {/* Highlighted Platform Metrics Grid (Total Orders, Users, Cities, Restaurants) */}
         <motion.div
@@ -515,7 +265,7 @@ export const HeroSection: React.FC = () => {
                 />
               </div>
               <p className="text-[11px] text-slate-500 leading-tight">
-                Birgunj & Kalaiya (expanding across Madhesh)
+                2 active cities (expanding across Nepal)
               </p>
               <div className="mt-2.5 flex items-center gap-1 text-[11px] text-emerald-600 font-semibold">
                 <TrendingUp className="w-3 h-3" />

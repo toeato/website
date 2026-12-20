@@ -264,7 +264,7 @@ export const ChatbotWidget: React.FC = () => {
       replyText = matched.answer;
     } else {
       // General comprehensive response
-      replyText = `Thank you for asking about **"${query}"**!\n\nToeato is Nepal’s premier food delivery platform and restaurant software ecosystem based in **Birgunj-10, Nepal**.\n\nHere are some of the most requested topics I can help you with right away:\n• **Rider Registration**: Requirements, per-trip rates, and weekly eSewa payouts.\n• **Restaurant Onboarding**: 0% listing fee, free menu digitization, and KOT tablet setups.\n• **Leadership & Team**: Our Birgunj operations hub and company mission.\n• **App Download**: Available on Google Play Store & iOS.\n\nClick any topic below or ask for more specific details!`;
+      replyText = `Thank you for asking about **"${query}"**!\n\nToeato is Nepal’s premier food delivery platform and restaurant software ecosystem based in **Birgunj, Nepal**.\n\nHere are some of the most requested topics I can help you with right away:\n• **Rider Registration**: Requirements, per-trip rates, and weekly eSewa payouts.\n• **Restaurant Onboarding**: 0% listing fee, free menu digitization, and KOT tablet setups.\n• **Leadership & Team**: Our Birgunj operations hub and company mission.\n• **App Download**: Available on Google Play Store & iOS.\n\nClick any topic below or ask for more specific details!`;
       action = {
         text: "View Partner Portal",
         link: "/register",

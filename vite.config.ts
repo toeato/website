@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig, Plugin } from "vite";
+import { CONTACT_INFO } from "./src/config/contactInfo";
 
 function apiDevMiddleware(): Plugin {
   return {
@@ -210,7 +211,7 @@ function apiDevMiddleware(): Plugin {
             try {
               const { message } = JSON.parse(body || "{}");
               const query = (message || "").toLowerCase();
-              let reply = `Toeato is Nepal’s premier unified food delivery platform and restaurant management software suite headquartered in **Birgunj-10, Nepal**.\n\nWe connect diners with 250+ top restaurants with a 21.4-min average delivery time!\n\nVisit **/register** to join as a rider or restaurant partner, or check out **/about** for our full story!`;
+              let reply = `Toeato is Nepal’s premier unified food delivery platform and restaurant management software suite headquartered in **${CONTACT_INFO.address.city}, ${CONTACT_INFO.address.country}**.\n\nWe connect diners with 150+ top restaurants with a 21.4-min average delivery time!\n\nVisit **/register** to join as a rider or restaurant partner, or check out **/about** for our full story!`;
 
               if (
                 query.includes("hi") ||
@@ -218,7 +219,7 @@ function apiDevMiddleware(): Plugin {
                 query.includes("hey") ||
                 query.includes("namaste")
               ) {
-                reply = `Namaste! 🙏 Welcome to **Toeato**, Nepal's premier food delivery platform & restaurant software suite headquartered in **Birgunj**.\n\nHow can I help you today?\n• 🛵 **Rider Registration & Earnings** (/register?role=rider)\n• 🍳 **Restaurant Onboarding with 0% Listing Fee** (/register?role=restaurant)\n• 👥 **Team & Founders** (/about)\n• 📱 **Customer Mobile App** (Available on Android & iOS)\n• 📞 **Contact Local Hub**: +977 9814245916`;
+                reply = `Namaste! 🙏 Welcome to **${CONTACT_INFO.name}**, Nepal's premier food delivery platform & restaurant software suite headquartered in **${CONTACT_INFO.address.city}**.\n\nHow can I help you today?\n• 🛵 **Rider Registration & Earnings** (/register?role=rider)\n• 🍳 **Restaurant Onboarding with 0% Listing Fee** (/register?role=restaurant)\n• 👥 **Team & Founders** (/about)\n• 📱 **Customer Mobile App** (Available on Android & iOS)\n• 📞 **Contact Local Hub**: ${CONTACT_INFO.phone}`;
               } else if (
                 query.includes("rider") ||
                 query.includes("courier") ||
@@ -247,7 +248,7 @@ function apiDevMiddleware(): Plugin {
                 query.includes("who") ||
                 query.includes("leadership")
               ) {
-                reply = `### Toeato Leadership & Team 👥\n\nOperated by **Toeato Pvt. Ltd.** from our headquarters in **Adarshnagar, Birgunj, Nepal**.\n\n• **Founders & Management**: Passionate innovators committed to digitizing Nepal's culinary culture and creating dignified tech and courier livelihoods.\n• **Support Desk**: Dedicated local support available Monday to Sunday, 8:00 AM – 10:00 PM NPT at **+977 9814245916** or **toeato1@gmail.com**.\n\nRead our full journey at **/about**!`;
+                reply = `### ${CONTACT_INFO.name} Leadership & Team 👥\n\nOperated by **${CONTACT_INFO.company}** from our headquarters in **${CONTACT_INFO.address.locality}, ${CONTACT_INFO.address.city}, ${CONTACT_INFO.address.country}**.\n\n• **Founders & Management**: Passionate innovators committed to digitizing Nepal's culinary culture and creating dignified tech and courier livelihoods.\n• **Support Desk**: Dedicated local support available ${CONTACT_INFO.supportHoursFull} at **${CONTACT_INFO.phone}** or **${CONTACT_INFO.email}**.\n\nRead our full journey at **/about**!`;
               } else if (
                 query.includes("contact") ||
                 query.includes("phone") ||
@@ -256,7 +257,7 @@ function apiDevMiddleware(): Plugin {
                 query.includes("location") ||
                 query.includes("where")
               ) {
-                reply = `### Contact Toeato Hub 📞\n\n• **Headquarters**: Main Road, Adarshnagar, Birgunj-10, Parsa, Nepal (Postal Code: 44300)\n• **Phone Support**: **+977 9814245916**\n• **Email**: **toeato1@gmail.com**\n• **Support Hours**: Mon – Sun, 8:00 AM – 10:00 PM NPT\n• **Cities Served**: Birgunj, Pokhara, Kathmandu\n• **Online**: https://toeato.com`;
+                reply = `### Contact ${CONTACT_INFO.name} Hub 📞\n\n• **Headquarters**: ${CONTACT_INFO.address.full}\n• **Phone Support**: **${CONTACT_INFO.phone}**\n• **Email**: **${CONTACT_INFO.email}**\n• **Support Hours**: ${CONTACT_INFO.supportHoursFull}\n• **Online**: ${CONTACT_INFO.website}`;
               }
 
               res.statusCode = 200;

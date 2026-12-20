@@ -1,4 +1,4 @@
-import { TOEATO_INFO } from "../config/constants";
+import { CONTACT_INFO } from "../config/contactInfo";
 
 export interface RouteSEOConfig {
   title: string;
@@ -71,37 +71,37 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
         },
         {
           "@type": "Organization",
-          "@id": "https://toeato.com/#organization",
-          name: "Toeato Pvt. Ltd.",
-          legalName: "Toeato Pvt. Ltd.",
-          url: "https://toeato.com",
-          logo: "https://toeato.com/logo.png",
+          "@id": `${CONTACT_INFO.website}/#organization`,
+          name: CONTACT_INFO.company,
+          legalName: CONTACT_INFO.company,
+          url: CONTACT_INFO.website,
+          logo: `${CONTACT_INFO.website}/logo.png`,
           sameAs: [
-            "https://app.toeato.com",
-            "https://dashboard.toeato.com",
-            "https://play.google.com/store/apps/details?id=com.toeato.user",
+            CONTACT_INFO.customerWeb,
+            CONTACT_INFO.dashboard,
+            CONTACT_INFO.apps.userAndroid,
           ],
           address: {
             "@type": "PostalAddress",
-            streetAddress: "Birgunj-10",
-            addressLocality: "Birgunj",
-            addressRegion: "Madhesh Province",
-            postalCode: "44300",
-            addressCountry: "NP",
+            streetAddress: CONTACT_INFO.address.street,
+            addressLocality: CONTACT_INFO.address.city,
+            addressRegion: CONTACT_INFO.address.region,
+            postalCode: CONTACT_INFO.address.postalCode,
+            addressCountry: CONTACT_INFO.address.countryCode,
           },
           contactPoint: [
             {
               "@type": "ContactPoint",
-              telephone: TOEATO_INFO.phone,
+              telephone: CONTACT_INFO.phone,
               contactType: "customer support",
-              email: TOEATO_INFO.email,
+              email: CONTACT_INFO.supportEmail,
               availableLanguage: ["en", "ne"],
             },
             {
               "@type": "ContactPoint",
-              telephone: TOEATO_INFO.phone,
+              telephone: CONTACT_INFO.phone,
               contactType: "sales",
-              email: TOEATO_INFO.email,
+              email: CONTACT_INFO.partnerEmail,
               availableLanguage: ["en", "ne"],
             },
           ],
@@ -367,7 +367,7 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
           name: "Restaurant Takeaway Growth & KOT Solution",
           provider: {
             "@type": "Organization",
-            name: "Toeato Pvt. Ltd.",
+            name: CONTACT_INFO.company,
           },
           serviceType: "Food Delivery Software for Restaurants",
           description:
@@ -378,7 +378,7 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
           name: "Delivery Courier Fleet Management Solution",
           provider: {
             "@type": "Organization",
-            name: "Toeato Pvt. Ltd.",
+            name: CONTACT_INFO.company,
           },
           serviceType: "Courier Logistics & Dispatch Software",
           description:
@@ -408,9 +408,9 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
   "/about": {
     title: "About Toeato — Modern Food Delivery Software Built in Nepal",
     description:
-      "Learn how Toeato was created to modernize food delivery and restaurant management in Nepal. Headquartered in Birgunj-10, empowering local eateries and couriers.",
+      "Learn how Toeato was created to modernize food delivery and restaurant management in Nepal. Headquartered in Birgunj, empowering local eateries and couriers.",
     keywords:
-      "about Toeato, food delivery software Nepal, Birgunj tech company, restaurant management platform Nepal, Toeato Pvt Ltd, food logistics startup",
+      `about Toeato, food delivery software Nepal, Birgunj tech company, restaurant management platform Nepal, ${CONTACT_INFO.company}, food logistics startup`,
     canonicalUrl: "https://toeato.com/about",
     ogTitle: "About Toeato — Modern Food Delivery Software Built in Nepal",
     ogDescription:
@@ -430,15 +430,15 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
             "The story and mission behind Toeato, Nepal’s community-centered food delivery software and restaurant management platform.",
           mainEntity: {
             "@type": "Organization",
-            name: "Toeato Pvt. Ltd.",
-            url: "https://toeato.com",
+            name: CONTACT_INFO.company,
+            url: CONTACT_INFO.website,
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Birgunj-10",
-              addressLocality: "Birgunj",
-              addressRegion: "Madhesh Province",
-              postalCode: "44300",
-              addressCountry: "NP",
+              streetAddress: CONTACT_INFO.address.street,
+              addressLocality: CONTACT_INFO.address.city,
+              addressRegion: CONTACT_INFO.address.region,
+              postalCode: CONTACT_INFO.address.postalCode,
+              addressCountry: CONTACT_INFO.address.countryCode,
             },
           },
         },
@@ -487,16 +487,16 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
           url: "https://toeato.com/contact",
           mainEntity: {
             "@type": "Organization",
-            name: TOEATO_INFO.company,
-            telephone: TOEATO_INFO.phone,
-            email: TOEATO_INFO.email,
+            name: CONTACT_INFO.company,
+            telephone: CONTACT_INFO.phone,
+            email: CONTACT_INFO.email,
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Birgunj-10",
-              addressLocality: "Birgunj",
-              addressRegion: "Madhesh Province",
-              postalCode: "44300",
-              addressCountry: "NP",
+              streetAddress: CONTACT_INFO.address.street,
+              addressLocality: CONTACT_INFO.address.city,
+              addressRegion: CONTACT_INFO.address.region,
+              postalCode: CONTACT_INFO.address.postalCode,
+              addressCountry: CONTACT_INFO.address.countryCode,
             },
           },
         },

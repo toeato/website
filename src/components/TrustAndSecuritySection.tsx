@@ -10,7 +10,7 @@ import {
   MapPin,
   ArrowUpRight,
 } from "lucide-react";
-import { TOEATO_INFO } from "../data/mockData";
+import { CONTACT_INFO } from "../config/contactInfo";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -84,7 +84,7 @@ export const TrustAndSecuritySection: React.FC = () => {
               their account, saved addresses, and profile data anytime.
             </p>
             <Link
-              to={TOEATO_INFO.deleteAccount}
+              to={CONTACT_INFO.deleteAccount}
               className="inline-flex items-center gap-1 text-xs font-bold text-[#fe3c5b] hover:text-[#e02847] transition-colors"
             >
               <span>Visit Account Deletion Portal</span>
@@ -109,7 +109,7 @@ export const TrustAndSecuritySection: React.FC = () => {
               cycles and never sold or shared with third-party advertisers.
             </p>
             <Link
-              to={TOEATO_INFO.privacyPolicy}
+              to={CONTACT_INFO.privacyPolicy}
               className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors"
             >
               <span>Read Official Privacy Policy</span>
@@ -126,21 +126,21 @@ export const TrustAndSecuritySection: React.FC = () => {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold text-slate-900">
-              Toeato Pvt. Ltd. Registered Entity
+              {CONTACT_INFO.company} Registered Entity
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Incorporated and registered in Nepal, operating with full merchant
-              tax compliance, transparent kitchen commissions, and verified
-              delivery rider fair-wage compensation.
+              Incorporated and registered in {CONTACT_INFO.address.country},
+              operating with full merchant tax compliance, transparent kitchen
+              commissions, and verified delivery rider fair-wage compensation.
             </p>
             <div className="pt-1 text-xs text-slate-500 space-y-1">
               <div className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                <span>{TOEATO_INFO.headquarters}</span>
+                <span>{CONTACT_INFO.headquarters}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                <span>{TOEATO_INFO.email}</span>
+                <span>{CONTACT_INFO.email}</span>
               </div>
             </div>
           </motion.div>
@@ -153,26 +153,27 @@ export const TrustAndSecuritySection: React.FC = () => {
               Have a legal, partnership, or technical inquiry?
             </h4>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Our core operations team in Birgunj responds to partner restaurant
-              and rider inquiries within 24 hours.
+              Our core operations team in {CONTACT_INFO.address.city} responds to
+              partner restaurant and rider inquiries within 24 hours.{" "}
+              {CONTACT_INFO.responseSLA}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={`mailto:${TOEATO_INFO.email}`}
+              href={`mailto:${CONTACT_INFO.email}`}
               className="flex items-center gap-2 px-4 py-2.5 bg-[#fe3c5b] hover:bg-[#e02847] text-white rounded-xl text-xs font-bold transition-colors"
             >
               <Mail className="w-4 h-4" />
-              <span>{TOEATO_INFO.email}</span>
+              <span>{CONTACT_INFO.email}</span>
             </a>
 
             <a
-              href={`tel:${TOEATO_INFO.phone}`}
+              href={`tel:${CONTACT_INFO.phoneRaw}`}
               className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-colors"
             >
               <Phone className="w-4 h-4 text-emerald-400" />
-              <span>{TOEATO_INFO.phone}</span>
+              <span>{CONTACT_INFO.phone}</span>
             </a>
           </div>
         </div>

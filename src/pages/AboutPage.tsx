@@ -2,7 +2,8 @@ import React from "react";
 import { Heart, ShieldCheck, MapPin, Sparkles, Flame } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { DynamicCounter } from "../components/DynamicCounter";
-import { TOEATO_INFO, PLATFORM_STATS } from "../data/mockData";
+import { PLATFORM_STATS } from "../data/mockData";
+import { CONTACT_INFO } from "../config/contactInfo";
 
 export const AboutPage: React.FC = () => {
   return (
@@ -148,18 +149,37 @@ export const AboutPage: React.FC = () => {
                 <MapPin className="w-5 h-5" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 font-display">
-                Headquartered in Birgunj
+                Headquartered in {CONTACT_INFO.address.city}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Registered as{" "}
-                <strong className="text-slate-900">Toeato Pvt. Ltd.</strong> in
-                Birgunj-10, Nepal. We believe local tech companies building for
-                local communities create the most durable economic impact.
+                <strong className="text-slate-900">
+                  {CONTACT_INFO.company}
+                </strong>{" "}
+                in {CONTACT_INFO.headquarters}. We believe local tech companies
+                building for local communities create the most durable economic
+                impact.
               </p>
               <div className="pt-2 border-t border-slate-200 text-xs text-slate-600 space-y-1">
-                <p>📍 {TOEATO_INFO.address.full}</p>
-                <p>📞 {TOEATO_INFO.phone}</p>
-                <p>✉️ {TOEATO_INFO.email}</p>
+                <p>📍 {CONTACT_INFO.address.full}</p>
+                <p>
+                  📞{" "}
+                  <a
+                    href={`tel:${CONTACT_INFO.phoneRaw}`}
+                    className="hover:text-slate-900 hover:underline transition-colors"
+                  >
+                    {CONTACT_INFO.phone}
+                  </a>
+                </p>
+                <p>
+                  ✉️{" "}
+                  <a
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className="hover:text-slate-900 hover:underline transition-colors"
+                  >
+                    {CONTACT_INFO.email}
+                  </a>
+                </p>
               </div>
             </div>
           </div>

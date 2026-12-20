@@ -1,6 +1,6 @@
-import { Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
+import { Clock, Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
-import { TOEATO_INFO } from "../data/mockData";
+import { CONTACT_INFO } from "../config/contactInfo";
 import { ContactForm } from "../components/form/ContactForm";
 
 export const ContactPage: React.FC = () => {
@@ -34,10 +34,11 @@ export const ContactPage: React.FC = () => {
               <div className="p-6 sm:p-8 rounded-3xl bg-white text-slate-800 border border-slate-200/90 shadow-sm space-y-6">
                 <div>
                   <h3 className="text-xl font-bold font-display text-slate-900">
-                    Toeato Headquarters
+                    {CONTACT_INFO.name} Headquarters
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Toeato Pvt. Ltd. (Registered in Nepal)
+                    {CONTACT_INFO.company} (Registered in{" "}
+                    {CONTACT_INFO.address.country})
                   </p>
                 </div>
 
@@ -50,7 +51,7 @@ export const ContactPage: React.FC = () => {
                       <strong className="block text-slate-900 text-xs uppercase tracking-wider font-mono">
                         Location
                       </strong>
-                      <span>{TOEATO_INFO.headquarters}</span>
+                      <span>{CONTACT_INFO.address.full}</span>
                     </div>
                   </div>
 
@@ -63,10 +64,10 @@ export const ContactPage: React.FC = () => {
                         Official Email
                       </strong>
                       <a
-                        href={`mailto:${TOEATO_INFO.email}`}
+                        href={`mailto:${CONTACT_INFO.email}`}
                         className="hover:text-slate-900 text-slate-600 transition-colors"
                       >
-                        {TOEATO_INFO.email}
+                        {CONTACT_INFO.email}
                       </a>
                     </div>
                   </div>
@@ -80,20 +81,30 @@ export const ContactPage: React.FC = () => {
                         Support Hotline
                       </strong>
                       <a
-                        href={`tel:${TOEATO_INFO.phone}`}
+                        href={`tel:${CONTACT_INFO.phoneRaw}`}
                         className="hover:text-slate-900 text-slate-600 transition-colors"
                       >
-                        {TOEATO_INFO.phone}
+                        {CONTACT_INFO.phone}
                       </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center shrink-0 text-amber-600 border border-amber-100">
+                      <Clock className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <strong className="block text-slate-900 text-xs uppercase tracking-wider font-mono">
+                        Support Hours
+                      </strong>
+                      <span>{CONTACT_INFO.supportHoursFull}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  <span>
-                    Responses typically provided within 24 business hours.
-                  </span>
+                  <span>{CONTACT_INFO.responseSLA}</span>
                 </div>
               </div>
             </ScrollReveal>

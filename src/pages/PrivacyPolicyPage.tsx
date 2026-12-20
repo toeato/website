@@ -24,7 +24,7 @@ import {
   Building,
 } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
-import { TOEATO_INFO } from "../data/mockData";
+import { CONTACT_INFO } from "../config/contactInfo";
 
 export const PrivacyPolicyPage: React.FC = () => {
 
@@ -60,7 +60,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 Privacy policy
               </h1>
               <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-4">
-                Toeato Pvt. Ltd. is committed to protecting your privacy and
+                {CONTACT_INFO.company} is committed to protecting your privacy and
                 handling personal data transparently. This comprehensive policy
                 describes our data collection, security safeguards, and privacy
                 rights across our platform.
@@ -95,7 +95,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 </div>
                 <p>
                   This Privacy Policy applies to all digital properties, mobile
-                  applications, and services operated by <strong>Toeato Pvt. Ltd.</strong>,
+                  applications, and services operated by <strong>{CONTACT_INFO.company}</strong>,
                   including:
                 </p>
                 <ul className="space-y-1.5 pl-4 list-disc text-slate-700">
@@ -103,18 +103,30 @@ export const PrivacyPolicyPage: React.FC = () => {
                     The Toeato Customer Android Mobile App published on Google
                     Play as{" "}
                     <a
-                      href="https://play.google.com/store/apps/details?id=com.toeato.toeato"
+                      href={CONTACT_INFO.apps.userAndroid}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-mono font-semibold text-[#fe3c5b] hover:underline"
                     >
-                      <span>com.toeato.toeato</span>
+                      <span>{CONTACT_INFO.appPackage}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>.
                   </li>
                   <li>The Toeato iOS Customer Mobile App distributed via the Apple App Store.</li>
-                  <li>The Web Ordering Application hosted at <strong>app.toeato.com</strong>.</li>
-                  <li>Our corporate and documentation portals at <strong>toeato.com</strong>.</li>
+                  <li>
+                    The Web Ordering Application hosted at{" "}
+                    <strong>
+                      {CONTACT_INFO.customerWeb.replace(/^https?:\/\//, "")}
+                    </strong>
+                    .
+                  </li>
+                  <li>
+                    Our corporate and documentation portals at{" "}
+                    <strong>
+                      {CONTACT_INFO.website.replace(/^https?:\/\//, "")}
+                    </strong>
+                    .
+                  </li>
                   <li>
                     The Kitchen Order Ticketing (KOT) OS and Courier Delivery
                     Dispatch interfaces.
@@ -136,30 +148,32 @@ export const PrivacyPolicyPage: React.FC = () => {
                   </h2>
                 </div>
                 <p>
-                  <strong>Toeato Pvt. Ltd.</strong> is a technology and logistics
-                  company legally registered under the laws of Nepal (Company
-                  Registration No. registered in Parsa District, Nepal), with our
-                  central operations headquarters located at:
+                  <strong>{CONTACT_INFO.company}</strong> is a technology and
+                  logistics company legally registered under the laws of{" "}
+                  {CONTACT_INFO.address.country} (Company Registration No.
+                  registered in {CONTACT_INFO.address.district} District,{" "}
+                  {CONTACT_INFO.address.country}), with our central operations
+                  headquarters located at:
                 </p>
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
                   <Building className="w-5 h-5 text-[#fe3c5b] shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-slate-900 font-semibold">
-                      Toeato Pvt. Ltd. Headquarters
+                      {CONTACT_INFO.company} Headquarters
                     </strong>
                     <span className="text-slate-600 text-xs">
-                      {TOEATO_INFO.headquarters} (Postal Code: 44300)
+                      {CONTACT_INFO.address.full}
                     </span>
-                    <div className="mt-1 flex items-center gap-4 text-xs text-slate-500">
-                      <span>Phone: {TOEATO_INFO.phone}</span>
-                      <span>Email: {TOEATO_INFO.email}</span>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                      <span>Phone: {CONTACT_INFO.phone}</span>
+                      <span>Email: {CONTACT_INFO.email}</span>
                     </div>
                   </div>
                 </div>
                 <p>
-                  For the purposes of applicable data protection legislation in
-                  Nepal, Toeato Pvt. Ltd. is the Data Controller responsible for your
-                  personal data.
+                  For the purposes of applicable data protection legislation in{" "}
+                  {CONTACT_INFO.address.country}, {CONTACT_INFO.company} is the
+                  Data Controller responsible for your personal data.
                 </p>
               </section>
 
@@ -774,10 +788,10 @@ export const PrivacyPolicyPage: React.FC = () => {
                       Privacy Inquiries
                     </strong>
                     <a
-                      href={`mailto:${TOEATO_INFO.email}`}
+                      href={`mailto:${CONTACT_INFO.email}`}
                       className="text-xs text-[#fe3c5b] hover:underline font-medium break-all"
                     >
-                      {TOEATO_INFO.email}
+                      {CONTACT_INFO.email}
                     </a>
                   </div>
 
@@ -789,10 +803,10 @@ export const PrivacyPolicyPage: React.FC = () => {
                       Hub Hotline
                     </strong>
                     <a
-                      href={`tel:${TOEATO_INFO.phone}`}
+                      href={`tel:${CONTACT_INFO.phoneRaw}`}
                       className="text-xs text-slate-700 hover:text-slate-900 font-medium"
                     >
-                      {TOEATO_INFO.phone}
+                      {CONTACT_INFO.phone}
                     </a>
                   </div>
 
@@ -804,7 +818,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                       Registered Address
                     </strong>
                     <span className="text-xs text-slate-600">
-                      {TOEATO_INFO.headquarters}
+                      {CONTACT_INFO.address.full}
                     </span>
                   </div>
                 </div>

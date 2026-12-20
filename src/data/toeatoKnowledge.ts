@@ -1,4 +1,5 @@
-import { TOEATO_INFO, PLATFORM_STATS } from "./mockData";
+import { PLATFORM_STATS } from "./mockData";
+import { CONTACT_INFO } from "../config/contactInfo";
 
 export interface KnowledgeTopic {
   id: string;
@@ -25,12 +26,12 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
     badge: "Overview",
     summary:
       "Nepal’s premier food delivery platform and restaurant software ecosystem.",
-    answer: `**Toeato** is Nepal’s premier unified food delivery software and restaurant management platform, founded and headquartered in **Birgunj-10, Madhesh Province, Nepal**.
+    answer: `**${CONTACT_INFO.name}** is Nepal’s premier unified food delivery software and restaurant management platform, founded and headquartered in **${CONTACT_INFO.headquarters}**.
 
 ### Key Highlights:
 • **Mission**: Build an ultra-reliable culinary network where hungry diners receive hot meals in an average of **${PLATFORM_STATS.avgDeliveryMinutes.count} minutes**, restaurants expand with modern kitchen tech, and couriers earn steady, fair weekly wages.
 • **Scale**: Over **${PLATFORM_STATS.totalOrders.count.toLocaleString()}+** completed orders, **${PLATFORM_STATS.activeUsers.count.toLocaleString()}+** active users, and **${PLATFORM_STATS.partnerRestaurants.count}+** verified restaurants.
-• **Cities**: Currently live in **2 cities (Birgunj, Kalaiya)** across Madhesh Province.
+• **Cities**: Currently live in **2 cities** and expanding rapidly across Nepal.
 • **Core Innovation**: Seamless integration between customer mobile apps, commercial kitchen order ticketing (KOT) tablets, algorithmic street dispatch, and an executive administration console.`,
     action: {
       text: "Read Our Story",
@@ -56,7 +57,7 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
     badge: "People & Culture",
     summary:
       "Passionate engineers, logistics operators, and culinary specialists based in Birgunj.",
-    answer: `Toeato is operated by **Toeato Pvt. Ltd.** with our main operational hub located in **Adarshnagar, Birgunj, Nepal**.
+    answer: `${CONTACT_INFO.name} is operated by **${CONTACT_INFO.company}** with our main operational hub located in **${CONTACT_INFO.address.locality}, ${CONTACT_INFO.address.city}, ${CONTACT_INFO.address.country}**.
 
 ### The Team Behind Toeato:
 • **Executive Leadership**: Visionary founders dedicated to modernizing Nepal's culinary culture and building home-grown tech solutions for emerging cities.
@@ -101,7 +102,7 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
 • **Zero-Flicker Performance**: Engineered for rapid loading on mobile and desktop devices across Nepal.`,
     action: {
       text: "Order on Web (app.toeato.com)",
-      link: TOEATO_INFO.customerWeb,
+      link: CONTACT_INFO.customerWeb,
       isExternal: true,
     },
     keywords: [
@@ -161,7 +162,7 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
     badge: "Logistics Fleet",
     summary:
       "Algorithmic proximity dispatch with 100% tipping pass-through and weekly settlements.",
-    answer: `Toeato’s logistics network powers over **20+ active delivery couriers** across Birgunj and Kalaiya.
+    answer: `Toeato’s logistics network powers over **20+ active delivery couriers** across 2 active cities.
 
 ### Courier Advantages:
 • **Algorithmic Proximity Routing**: Couriers receive dispatch alerts based on live street proximity and kitchen stove readiness, eliminating cold food wait time.
@@ -306,7 +307,7 @@ Visit **/register?role=restaurant** and complete the simple 3-step wizard in und
 • **Seamless Payouts**: 0% hassle Cash on Delivery (COD), eSewa, and Khalti options.`,
     action: {
       text: "Download Customer App",
-      link: TOEATO_INFO.apps.userAndroid,
+      link: CONTACT_INFO.apps.userAndroid,
       isExternal: true,
     },
     keywords: [
@@ -329,16 +330,16 @@ Visit **/register?role=restaurant** and complete the simple 3-step wizard in und
     iconName: "Headphones",
     question: "How can I contact Toeato or visit your operational office?",
     badge: "Contact Info",
-    summary: "Direct phone, email, and headquarters address in Birgunj, Nepal.",
-    answer: `Our partner support and customer happiness team is based at our headquarters in Birgunj:
+    summary: `Direct phone, email, and headquarters address in ${CONTACT_INFO.address.city}, ${CONTACT_INFO.address.country}.`,
+    answer: `Our partner support and customer happiness team is based at our headquarters in ${CONTACT_INFO.address.city}:
 
 ### Contact Details:
-• **Physical Address**: Toeato Operational Hub, Main Road, Adarshnagar, Birgunj-10, Madhesh Province, Nepal (44300)
-• **Phone Support**: **${TOEATO_INFO.phone}**
-• **Email**: **${TOEATO_INFO.email}**
-• **Website**: ${TOEATO_INFO.website}
-• **Operational Hours**: Monday through Sunday, 8:00 AM – 10:00 PM NPT
-• **Social & App**: Find "Toeato" on the Google Play Store or message us directly via WhatsApp/phone!`,
+• **Physical Address**: ${CONTACT_INFO.name} Operational Hub, ${CONTACT_INFO.address.full}
+• **Phone Support**: **${CONTACT_INFO.phone}**
+• **Email**: **${CONTACT_INFO.email}**
+• **Website**: ${CONTACT_INFO.website}
+• **Operational Hours**: ${CONTACT_INFO.supportHoursFull}
+• **Social & App**: Find "${CONTACT_INFO.name}" on the Google Play Store or message us directly via WhatsApp/phone!`,
     action: {
       text: "Visit Contact Page",
       link: "/contact",
@@ -388,7 +389,7 @@ Visit **/register?role=restaurant** and complete the simple 3-step wizard in und
     badge: "Account",
     summary:
       "Submit an account deletion request for your Toeato user account and associated data.",
-    answer: `### Requesting Toeato Account Deletion 🗑️\n\nUsers can request permanent deletion of their Toeato account and associated records in accordance with our data-safety commitments.\n\n• **Submit Online Form**: Complete the request at **/delete_account** with your registered Name, Mobile Number, and Email.\n• **Verification**: Our support team will verify your identity before processing.\n• **Permanent Action**: Account deletion is permanent once completed.\n• **Support Desk**: You can also email us directly at **${TOEATO_INFO.email}** or call **${TOEATO_INFO.phone}**.`,
+    answer: `### Requesting ${CONTACT_INFO.name} Account Deletion 🗑️\n\nUsers can request permanent deletion of their ${CONTACT_INFO.name} account and associated records in accordance with our data-safety commitments.\n\n• **Submit Online Form**: Complete the request at **${CONTACT_INFO.deleteAccount}** with your registered Name, Mobile Number, and Email.\n• **Verification**: Our support team will verify your identity before processing.\n• **Permanent Action**: Account deletion is permanent once completed.\n• **Support Desk**: You can also email us directly at **${CONTACT_INFO.email}** or call **${CONTACT_INFO.phone}**.`,
     action: {
       text: "Open Deletion Form",
       link: "/delete_account",

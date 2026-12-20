@@ -7,10 +7,6 @@ import {
   ChevronDown,
   XCircle,
 } from "lucide-react";
-import { CustomerShowcase } from "../components/CustomerShowcase";
-import { RestaurantSuite } from "../components/RestaurantSuite";
-import { DeliveryExperience } from "../components/DeliveryExperience";
-import { AdminDashboardPreview } from "../components/AdminDashboardPreview";
 import { ApplicationsSection } from "../components/ApplicationsSection";
 import { InteractiveFeatureOverview } from "../components/InteractiveFeatureOverview";
 import { ScrollReveal } from "../components/ScrollReveal";
@@ -79,9 +75,6 @@ const COMPARISON_ROWS = [
 ];
 
 export const ProductPage: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<
-    "all" | "customer" | "restaurant" | "delivery" | "admin"
-  >("all");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
@@ -103,52 +96,6 @@ export const ProductPage: React.FC = () => {
               environment—whether on a bustling city street, a humid kitchen
               counter, or a back-office operations desk.
             </p>
-
-            {/* Quick Jump Filter Bar */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
-              {[
-                {
-                  id: "all",
-                  label: "All Product Suites",
-                  color: "bg-slate-900",
-                },
-                {
-                  id: "customer",
-                  label: "Consumer App (Android & iOS)",
-                  color: "bg-[#fe3c5b]",
-                },
-                {
-                  id: "restaurant",
-                  label: "Kitchen KOT Suite",
-                  color: "bg-amber-600",
-                },
-                {
-                  id: "delivery",
-                  label: "Rider Fleet App",
-                  color: "bg-emerald-600",
-                },
-                {
-                  id: "admin",
-                  label: "Admin Operations",
-                  color: "bg-blue-600",
-                },
-              ].map((btn) => (
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeSection === btn.id}
-                  key={btn.id}
-                  onClick={() => setActiveSection(btn.id as any)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                    activeSection === btn.id
-                      ? `${btn.color} text-white shadow-md ring-2 ring-slate-900/10`
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  {btn.label}
-                </button>
-              ))}
-            </div>
           </div>
         </section>
       </ScrollReveal>
@@ -157,61 +104,6 @@ export const ProductPage: React.FC = () => {
       <ScrollReveal direction="up" distance={35} delay={0.05}>
         <InteractiveFeatureOverview />
       </ScrollReveal>
-
-      {/* Component Sections depending on active filter */}
-      <AnimatePresence mode="wait">
-        {(activeSection === "all" || activeSection === "customer") && (
-          <ScrollReveal
-            direction="up"
-            distance={35}
-            delay={0.05}
-            key="customer-section"
-          >
-            <div id="customer">
-              <CustomerShowcase />
-            </div>
-          </ScrollReveal>
-        )}
-
-        {(activeSection === "all" || activeSection === "restaurant") && (
-          <ScrollReveal
-            direction="up"
-            distance={35}
-            delay={0.05}
-            key="restaurant-section"
-          >
-            <div id="restaurant">
-              <RestaurantSuite />
-            </div>
-          </ScrollReveal>
-        )}
-
-        {(activeSection === "all" || activeSection === "delivery") && (
-          <ScrollReveal
-            direction="up"
-            distance={35}
-            delay={0.05}
-            key="delivery-section"
-          >
-            <div id="delivery">
-              <DeliveryExperience />
-            </div>
-          </ScrollReveal>
-        )}
-
-        {(activeSection === "all" || activeSection === "admin") && (
-          <ScrollReveal
-            direction="up"
-            distance={35}
-            delay={0.05}
-            key="admin-section"
-          >
-            <div id="admin">
-              <AdminDashboardPreview />
-            </div>
-          </ScrollReveal>
-        )}
-      </AnimatePresence>
 
       {/* Comparison Matrix: Modern Food Delivery Software vs Legacy Systems */}
       <ScrollReveal direction="up" distance={40} delay={0.1}>

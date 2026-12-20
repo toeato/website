@@ -21,6 +21,7 @@ export interface ContactInfo {
   mission: string;
   phone: string;
   phoneRaw: string;
+  countryDialCode: string;
   email: string;
   supportEmail: string;
   partnerEmail: string;
@@ -37,6 +38,7 @@ export interface ContactInfo {
     full: string;
   };
   supportHours: string;
+  supportHoursFull: string;
   responseSLA: string;
   social: {
     twitter: string;

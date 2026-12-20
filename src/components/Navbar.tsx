@@ -317,7 +317,7 @@ export const Navbar: React.FC = () => {
                               4.5+ ★ (500+ Reviews)
                             </span>
                           </div>
-                          Order local food in Birgunj & Kalaiya on mobile or
+                          Order local food across 2 cities on mobile or
                           directly on the web at{" "}
                           <strong className="text-slate-800">
                             app.toeato.com

@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { ScrollReveal } from "../components/ScrollReveal";
-import { TOEATO_INFO } from "../data/mockData";
+import { CONTACT_INFO } from "../config/contactInfo";
 import { useCreateAccountDeletionMutation } from "../store/api/accountDeletionApi";
 
 const DELETION_FAQS = [
@@ -36,7 +36,7 @@ const DELETION_FAQS = [
   {
     question: "Can I cancel my account deletion request after submitting?",
     answer:
-      `Yes. If you submitted the request by mistake or changed your mind, you can cancel it within 48 hours by emailing ${TOEATO_INFO.email} or calling our Birgunj hub at ${TOEATO_INFO.phone} with your Reference ID.`,
+      `Yes. If you submitted the request by mistake or changed your mind, you can cancel it within 48 hours by emailing ${CONTACT_INFO.email} or calling our ${CONTACT_INFO.address.city} hub at ${CONTACT_INFO.phone} with your Reference ID.`,
   },
   {
     question: "What happens to active orders or pending deliveries?",
@@ -413,7 +413,7 @@ export const DeleteAccountPage: React.FC = () => {
                           required
                           value={mobile}
                           onChange={(e) => setMobile(e.target.value)}
-                          placeholder="e.g. 9814245916"
+                          placeholder="e.g. 98XXXXXXXX"
                           className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] transition-all"
                         />
                       </div>
@@ -534,17 +534,17 @@ export const DeleteAccountPage: React.FC = () => {
                   </span>
                   <div className="flex items-center gap-3">
                     <a
-                      href={`mailto:${TOEATO_INFO.email}`}
+                      href={`mailto:${CONTACT_INFO.email}`}
                       className="text-[#fe3c5b] hover:underline font-medium"
                     >
-                      {TOEATO_INFO.email}
+                      {CONTACT_INFO.email}
                     </a>
                     <span>•</span>
                     <a
-                      href={`tel:${TOEATO_INFO.phone}`}
+                      href={`tel:${CONTACT_INFO.phoneRaw}`}
                       className="text-slate-700 hover:text-slate-900 font-medium"
                     >
-                      {TOEATO_INFO.phone}
+                      {CONTACT_INFO.phone}
                     </a>
                   </div>
                 </div>
@@ -621,10 +621,10 @@ export const DeleteAccountPage: React.FC = () => {
                 </p>
                 <div className="pt-1">
                   <a
-                    href={`tel:${TOEATO_INFO.phone}`}
+                    href={`tel:${CONTACT_INFO.phoneRaw}`}
                     className="inline-flex items-center gap-1.5 text-xs text-amber-900 font-bold hover:underline"
                   >
-                    <span>Contact Merchant Desk: {TOEATO_INFO.phone}</span>
+                    <span>Contact Merchant Desk: {CONTACT_INFO.phone}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
@@ -678,18 +678,21 @@ export const DeleteAccountPage: React.FC = () => {
                 <div className="pt-1 space-y-1.5 text-xs">
                   <div className="flex items-center gap-2 text-slate-700">
                     <Phone className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                    <a href={`tel:${TOEATO_INFO.phone}`} className="hover:underline font-semibold">
-                      {TOEATO_INFO.phone}
+                    <a href={`tel:${CONTACT_INFO.phoneRaw}`} className="hover:underline font-semibold">
+                      {CONTACT_INFO.phone}
                     </a>
                   </div>
                   <div className="flex items-center gap-2 text-slate-700">
                     <Mail className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                    <a href={`mailto:${TOEATO_INFO.email}`} className="hover:underline font-semibold">
-                      {TOEATO_INFO.email}
+                    <a href={`mailto:${CONTACT_INFO.email}`} className="hover:underline font-semibold">
+                      {CONTACT_INFO.email}
                     </a>
                   </div>
                   <div className="text-[11px] text-slate-500 pt-1">
-                    Hours: Monday – Sunday, 8:00 AM – 10:00 PM NPT
+                    {CONTACT_INFO.address.full}
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    Hours: {CONTACT_INFO.supportHoursFull}
                   </div>
                 </div>
               </div>

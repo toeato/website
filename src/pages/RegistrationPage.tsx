@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { RegisterFaqs } from "../components/faqs/RegisterFaqs";
-import { NEPAL_CITIES, TOEATO_INFO } from "../config/constants";
+import { NEPAL_CITIES } from "../config/constants";
+import { CONTACT_INFO } from "../config/contactInfo";
 import { PartnerFormData, PartnerType } from "../config/types";
 import { useCreatePartnerRegistrationMutation } from "../store/api/partnerRegistrationApi";
 
@@ -997,27 +998,28 @@ export const RegistrationPage: React.FC = () => {
                 Need Help Registering?
               </h4>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Prefer to speak with our local team in Birgunj right away? Call
-                or message us directly:
+                Prefer to speak with our local team in{" "}
+                {CONTACT_INFO.address.city} right away? Call or message us
+                directly:
               </p>
               <div className="pt-1 space-y-2 text-xs font-mono">
                 <a
-                  href={`tel:${TOEATO_INFO.phoneRaw}`}
+                  href={`tel:${CONTACT_INFO.phoneRaw}`}
                   className="flex items-center gap-2 text-slate-200 hover:text-white transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                  <span>{TOEATO_INFO.phone}</span>
+                  <span>{CONTACT_INFO.phone}</span>
                 </a>
                 <a
-                  href={`mailto:${TOEATO_INFO.partnerEmail || TOEATO_INFO.email}`}
+                  href={`mailto:${CONTACT_INFO.partnerEmail || CONTACT_INFO.email}`}
                   className="flex items-center gap-2 text-slate-200 hover:text-white transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                  <span>{TOEATO_INFO.partnerEmail || TOEATO_INFO.email}</span>
+                  <span>{CONTACT_INFO.partnerEmail || CONTACT_INFO.email}</span>
                 </a>
                 <div className="flex items-center gap-2 text-slate-400 text-[11px]">
                   <MapPin className="w-3.5 h-3.5 text-[#fe3c5b]" />
-                  <span>{TOEATO_INFO.headquarters}</span>
+                  <span>{CONTACT_INFO.headquarters}</span>
                 </div>
               </div>
             </div>

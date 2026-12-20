@@ -2,10 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { HeroSection } from "../components/HeroSection";
 import { EcosystemDiagram } from "../components/EcosystemDiagram";
-import { CustomerShowcase } from "../components/CustomerShowcase";
-import { RestaurantSuite } from "../components/RestaurantSuite";
-import { DeliveryExperience } from "../components/DeliveryExperience";
-import { AdminDashboardPreview } from "../components/AdminDashboardPreview";
 import { ApplicationsSection } from "../components/ApplicationsSection";
 import { AnalyticsSection } from "../components/AnalyticsSection";
 import { HomeFAQ } from "../components/HomeFAQ";
@@ -34,7 +30,7 @@ export const HomePage: React.FC = () => {
             </span>
             <span className="text-slate-300" aria-hidden="true">·</span>
             <span className="flex items-center gap-1.5">
-              <strong className="text-slate-900 font-mono tabular-nums font-bold">2</strong> Cities (Birgunj, Kalaiya)
+              <strong className="text-slate-900 font-mono tabular-nums font-bold">2</strong> Cities
             </span>
             <span className="text-slate-300" aria-hidden="true">·</span>
             <span className="flex items-center gap-1.5">
@@ -66,27 +62,7 @@ export const HomePage: React.FC = () => {
         <EcosystemDiagram />
       </ScrollReveal>
 
-      {/* 3. Customer Experience Showcase */}
-      <ScrollReveal direction="up" distance={35} delay={0.05}>
-        <CustomerShowcase />
-      </ScrollReveal>
-
-      {/* 4. Restaurant Partner Kitchen Suite (KOT) */}
-      <ScrollReveal direction="up" distance={35} delay={0.05}>
-        <RestaurantSuite />
-      </ScrollReveal>
-
-      {/* 5. Delivery Partner Logistics Fleet */}
-      <ScrollReveal direction="up" distance={35} delay={0.05}>
-        <DeliveryExperience />
-      </ScrollReveal>
-
-      {/* 6. Admin Management Dashboard Preview */}
-      <ScrollReveal direction="up" distance={35} delay={0.05}>
-        <AdminDashboardPreview />
-      </ScrollReveal>
-
-      {/* 7. Toeato Applications Multi-Platform Interactive Suite */}
+      {/* 4. Toeato Applications Multi-Platform Interactive Suite */}
       <ScrollReveal direction="up" distance={35} delay={0.05}>
         <ApplicationsSection />
       </ScrollReveal>

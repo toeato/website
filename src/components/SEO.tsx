@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { SEO_DATA, RouteSEOConfig } from "../data/seoData";
-import { TOEATO_INFO } from "../config/constants";
+import { CONTACT_INFO as TOEATO_INFO } from "../config/contactInfo";
 
 interface SEOProps {
   config?: Partial<RouteSEOConfig>;

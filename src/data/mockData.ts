@@ -1,5 +1,5 @@
 import { Restaurant, MenuItem, EcosystemNode, AdminRole } from "../types";
-export { TOEATO_INFO, CONTACT_INFO } from "../config/constants";
+export { TOEATO_INFO, CONTACT_INFO } from "../config/contactInfo";
 
 export const PLATFORM_STATS = {
   totalOrders: {
@@ -34,8 +34,8 @@ export const PLATFORM_STATS = {
     count: 2,
     label: "Cities Served",
     suffix: "",
-    subtext: "Birgunj & Kalaiya (expanding across Madhesh Province)",
-    growth: "Birgunj & Kalaiya",
+    subtext: "2 active cities (expanding across Nepal)",
+    growth: "2 active cities",
   },
   activeRiders: {
     count: 20,
@@ -67,7 +67,7 @@ export const SAMPLE_RESTAURANTS: Restaurant[] = [
     featuredDish: "Steamed Buff Jhol Momo",
     isVegFriendly: true,
     city: "Birgunj",
-    address: "Ghantaghar Chowk, Birgunj-10",
+    address: "Ghantaghar Chowk, Birgunj",
     status: "open",
     image:
       "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=200&auto=format&fit=crop&q=70&fm=webp",
