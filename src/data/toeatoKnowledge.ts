@@ -25,11 +25,11 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
     question: "What is Toeato and what is its mission in Nepal?",
     badge: "Overview",
     summary:
-      "A local food delivery platform connecting diners, restaurants, and riders in Nepal.",
-    answer: `**${CONTACT_INFO.name}** is a local food delivery platform founded and headquartered in **${CONTACT_INFO.headquarters}**.
+      "An online food delivery platform connecting diners, restaurants, and riders in Nepal.",
+    answer: `**${CONTACT_INFO.name}** is an online food delivery platform founded and headquartered in **${CONTACT_INFO.headquarters}**.
 
 ### Key Highlights:
-• **Mission**: Connect local diners with neighborhood kitchens for reliable doorstep delivery and offer fair terms for restaurants and riders.
+• **Mission**: Connect diners with nearby restaurants for reliable doorstep delivery and offer fair terms for restaurants and riders.
 • **Scale**: Over **${PLATFORM_STATS.totalOrders.count.toLocaleString()}+** completed orders, **${PLATFORM_STATS.activeUsers.count.toLocaleString()}+** active users, and **${PLATFORM_STATS.partnerRestaurants.count}+** partner restaurants.
 • **Cities**: Currently serving **2 active cities** in Nepal.
 • **Easy Access**: Order online through Android, iOS, or web at **app.toeato.com**.`,
@@ -56,15 +56,15 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
     question: "Who is the team behind Toeato?",
     badge: "People",
     summary:
-      "Local operations, support, and product teams based in Nepal.",
+      "Operations, support, and product teams based in Nepal.",
     answer: `${CONTACT_INFO.name} is operated by **${CONTACT_INFO.company}** with our main office in **${CONTACT_INFO.address.locality}, ${CONTACT_INFO.address.city}, ${CONTACT_INFO.address.country}**.
 
 ### Our Teams:
-• **Leadership & Operations**: Dedicated to building dependable local food delivery for everyday communities in Nepal.
+• **Leadership & Operations**: Dedicated to building dependable online food delivery across Nepal.
 • **Product & Engineering**: Building simple, reliable Android, iOS, and web experiences for diners, restaurants, and riders.
 • **Rider Operations**: Handling courier onboarding, verification, thermal delivery gear, and weekly payouts.
-• **Restaurant Onboarding**: Helping local kitchens list online with free menu setup assistance.
-• **Customer Support**: Local support available in English, Nepali, and Bhojpuri.`,
+• **Restaurant Onboarding**: Helping partner restaurants list online with free menu setup assistance.
+• **Customer Support**: Direct support available in English, Nepali, and Bhojpuri.`,
     action: {
       text: "View About Page",
       link: "/about",
@@ -96,7 +96,7 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
 • **Web Ordering (app.toeato.com)**: Browse menus and order directly from your browser with no download required.
 • **Community Rating**: 4.5+ ★ rating across Google Play and Apple App Store with 500+ reviews.
 • **Bilingual Experience**: Switch easily between English and Nepali.
-• **Dietary Filters**: Find pure vegetarian and local cuisine options quickly.
+• **Dietary Filters**: Find pure vegetarian and regional cuisine options quickly.
 • **Flexible Payments**: Cash on Delivery (COD), eSewa, Khalti, ConnectIPS, and Fonepay.`,
     action: {
       text: "Order on Web (app.toeato.com)",
@@ -186,7 +186,7 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
     question:
       "How do I register as a Toeato Delivery Rider and what are the requirements?",
     badge: "Rider Signup",
-    summary: "Simple online registration with quick local verification.",
+    summary: "Simple online registration with quick verification.",
     answer: `Joining Toeato as a delivery rider is free and completely online.
 
 ### Requirements:
@@ -198,7 +198,7 @@ export const TOEATO_KNOWLEDGE_BASE: KnowledgeTopic[] = [
 
 ### How to Apply:
 • Visit **/register?role=rider** and submit your details and payout account.
-• Our local team will contact you to verify documents and hand over your delivery gear.`,
+• Our operations team will contact you to verify documents and hand over your delivery gear.`,
     action: {
       text: "Start Rider Registration",
       link: "/register?role=rider",
@@ -261,7 +261,7 @@ Visit **/register?role=restaurant** to apply online.`,
     answer: `The **Toeato Customer App** holds a **4.5+ ★ rating** on the **Google Play Store and Apple App Store**, supported by **500+ reviews**.
 
 ### What Diners Appreciate:
-• Reliable doorstep delivery across local neighborhoods.
+• Reliable doorstep delivery across active cities.
 • Easy Cash on Delivery (COD), eSewa, and Khalti checkout.
 • Simple veg and non-veg filtering in English and Nepali.`,
     action: {

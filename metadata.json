@@ -1,6 +1,6 @@
 {
   "name": "Toeato — Local Food Delivery in Nepal",
-  "description": "Toeato connects local diners, neighborhood restaurants, and delivery riders across Nepal with simple mobile and web ordering, Cash on Delivery, and digital wallets.",
+  "description": "Toeato connects diners, partner restaurants, and delivery riders across Nepal with simple mobile and web ordering, Cash on Delivery, and digital wallets.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

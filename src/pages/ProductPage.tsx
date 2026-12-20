@@ -8,7 +8,7 @@ const PRODUCT_OVERVIEW = [
     title: "Customer Ordering",
     platforms: "Android, iOS & Web",
     description:
-      "Simple browsing and ordering for local diners. View nearby restaurants, filter by veg or non-veg preferences, save addresses, and pay online or with Cash on Delivery.",
+      "Simple browsing and ordering for diners. View nearby restaurants, filter by veg or non-veg preferences, save addresses, and pay online or with Cash on Delivery.",
   },
   {
     index: "02",
@@ -30,7 +30,7 @@ const FAQ_ITEMS = [
   {
     question: "What is Toeato?",
     answer:
-      "Toeato is a local food delivery platform connecting diners, neighborhood restaurants, and delivery riders across 2 active cities in Nepal.",
+      "Toeato is an online food delivery platform connecting diners, partner restaurants, and delivery riders across 2 active cities in Nepal.",
   },
   {
     question: "What device do restaurants need to accept orders?",
@@ -50,7 +50,7 @@ const FAQ_ITEMS = [
   {
     question: "Can restaurants with more than one branch join?",
     answer:
-      "Yes. Multi-branch restaurants can list each outlet on Toeato with its own menu, opening hours, and local delivery coverage.",
+      "Yes. Multi-branch restaurants can list each outlet on Toeato with its own menu, opening hours, and delivery coverage.",
   },
 ];
 
@@ -66,7 +66,7 @@ const COMPARISON_ROWS = [
     withToeato: "Update prices and mark items unavailable anytime",
   },
   {
-    topic: "Local Delivery",
+    topic: "Delivery",
     without: "Hiring and managing your own full-time delivery staff",
     withToeato: "On-demand delivery handled by Toeato riders",
   },
@@ -165,7 +165,7 @@ export const ProductPage: React.FC = () => {
       </section>
 
       {/* Apps & Access */}
-      <ApplicationsSection />
+      <ApplicationsSection showPartnerApps />
 
       {/* FAQs */}
       <section className="py-16 md:py-24 bg-slate-50/60" id="product-faqs">

@@ -6,21 +6,17 @@ import { CONTACT_INFO } from "../config/contactInfo";
 export const TrustAndSecuritySection: React.FC = () => {
   return (
     <section
-      className="py-20 md:py-28 bg-slate-50/60 border-b border-slate-100"
+      className="py-14 md:py-20 bg-slate-50/50 border-b border-slate-100"
       id="trust-security"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#fe3c5b] mb-3">
-            Trust &amp; Privacy
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 font-display text-balance">
-            Built on clear policies and honest local support.
+        <div className="max-w-xl mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 font-display text-balance">
+            Trust &amp; privacy
           </h2>
-          <p className="mt-4 text-base text-slate-600 leading-relaxed">
-            We publish straightforward privacy commitments, offer simple account
-            deletion, and remain reachable directly from our office in{" "}
-            {CONTACT_INFO.address.city}.
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            Clear privacy commitments, simple account deletion, and direct
+            contact with our office in {CONTACT_INFO.address.city}.
           </p>
         </div>
 

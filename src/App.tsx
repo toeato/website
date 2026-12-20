@@ -1,8 +1,9 @@
-import { useEffect, lazy, Suspense } from "react";
+import React, { useEffect, lazy, Suspense, ComponentType } from "react";
 import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation,
 } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
@@ -10,38 +11,89 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { SEO } from "./components/SEO";
 
+function lazyWithRetry<T extends ComponentType<any>>(
+  factory: () => Promise<{ default: T }>,
+) {
+  return lazy(async () => {
+    try {
+      return await factory();
+    } catch (error) {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      return await factory();
+    }
+  });
+}
+
+class RouteErrorBoundary extends React.Component<
+  { children: React.ReactNode; resetKey: string },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.hasError) {
+      this.setState({ hasError: false });
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-[50vh] flex flex-col items-center justify-center px-4 py-20 text-center">
+          <h1 className="text-xl font-bold text-slate-900 font-display">
+            Unable to load this page
+          </h1>
+          <p className="mt-2 text-sm text-slate-600 max-w-md">
+            The page could not be fetched. Please reload to continue.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-5 px-4 py-2 rounded-lg bg-[#fe3c5b] hover:bg-[#e02847] text-white text-sm font-semibold transition-colors"
+          >
+            Reload page
+          </button>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 // Lazy-loaded routes and non-critical interactive widgets for optimal initial page-load performance & TBT
-const HomePage = lazy(() =>
+const HomePage = lazyWithRetry(() =>
   import("./pages/HomePage").then((m) => ({ default: m.HomePage })),
 );
-const ChatbotWidget = lazy(() =>
+const ChatbotWidget = lazyWithRetry(() =>
   import("./components/ChatbotWidget").then((m) => ({
     default: m.ChatbotWidget,
   })),
 );
-const ProductPage = lazy(() =>
+const ProductPage = lazyWithRetry(() =>
   import("./pages/ProductPage").then((m) => ({ default: m.ProductPage })),
 );
-const SolutionsPage = lazy(() =>
-  import("./pages/SolutionsPage").then((m) => ({ default: m.SolutionsPage })),
-);
-const AboutPage = lazy(() =>
+const AboutPage = lazyWithRetry(() =>
   import("./pages/AboutPage").then((m) => ({ default: m.AboutPage })),
 );
-const ContactPage = lazy(() =>
+const ContactPage = lazyWithRetry(() =>
   import("./pages/ContactPage").then((m) => ({ default: m.ContactPage })),
 );
-const RegistrationPage = lazy(() =>
+const RegistrationPage = lazyWithRetry(() =>
   import("./pages/RegistrationPage").then((m) => ({
     default: m.RegistrationPage,
   })),
 );
-const PrivacyPolicyPage = lazy(() =>
+const PrivacyPolicyPage = lazyWithRetry(() =>
   import("./pages/PrivacyPolicyPage").then((m) => ({
     default: m.PrivacyPolicyPage,
   })),
 );
-const DeleteAccountPage = lazy(() =>
+const DeleteAccountPage = lazyWithRetry(() =>
   import("./pages/DeleteAccountPage").then((m) => ({
     default: m.DeleteAccountPage,
   })),
@@ -90,47 +142,49 @@ function MainAppLayout() {
             }}
             className="flex-1 flex flex-col"
           >
-            <Suspense
-              fallback={
-                <div
-                  className="min-h-[50vh] flex items-center justify-center"
-                  role="status"
-                  aria-label="Loading page"
-                >
-                  <div className="w-8 h-8 border-3 border-[#fe3c5b] border-t-transparent rounded-full animate-spin" />
-                </div>
-              }
-            >
-              <Routes location={location}>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/product" element={<ProductPage />} />
-                <Route path="/solutions" element={<SolutionsPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/register" element={<RegistrationPage />} />
-                <Route
-                  path="/partner-registration"
-                  element={<RegistrationPage />}
-                />
-                <Route
-                  path="/privacy-policy"
-                  element={<PrivacyPolicyPage />}
-                />
-                <Route
-                  path="/privacy"
-                  element={<PrivacyPolicyPage />}
-                />
-                <Route
-                  path="/delete_account"
-                  element={<DeleteAccountPage />}
-                />
-                <Route
-                  path="/delete-account"
-                  element={<DeleteAccountPage />}
-                />
-                <Route path="*" element={<HomePage />} />
-              </Routes>
-            </Suspense>
+            <RouteErrorBoundary resetKey={location.pathname}>
+              <Suspense
+                fallback={
+                  <div
+                    className="min-h-[50vh] flex items-center justify-center"
+                    role="status"
+                    aria-label="Loading page"
+                  >
+                    <div className="w-8 h-8 border-3 border-[#fe3c5b] border-t-transparent rounded-full animate-spin" />
+                  </div>
+                }
+              >
+                <Routes location={location}>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/product" element={<ProductPage />} />
+                  <Route path="/solutions" element={<Navigate to="/" replace />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/register" element={<RegistrationPage />} />
+                  <Route
+                    path="/partner-registration"
+                    element={<RegistrationPage />}
+                  />
+                  <Route
+                    path="/privacy-policy"
+                    element={<PrivacyPolicyPage />}
+                  />
+                  <Route
+                    path="/privacy"
+                    element={<PrivacyPolicyPage />}
+                  />
+                  <Route
+                    path="/delete_account"
+                    element={<DeleteAccountPage />}
+                  />
+                  <Route
+                    path="/delete-account"
+                    element={<DeleteAccountPage />}
+                  />
+                  <Route path="*" element={<HomePage />} />
+                </Routes>
+              </Suspense>
+            </RouteErrorBoundary>
           </motion.div>
         </AnimatePresence>
       </div>

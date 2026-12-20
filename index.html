@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Toeato — Local Food Delivery in Nepal</title>
+    <title>Toeato — Order Food Online Across Nepal</title>
     <meta
       name="description"
-      content="Toeato connects local diners, neighborhood restaurants, and delivery riders across Nepal with simple mobile and web ordering, Cash on Delivery, and digital wallets."
+      content="Order meals from nearby restaurants across Nepal on Android, iOS, or web with Toeato. Pay via Cash on Delivery, eSewa, Khalti, or Fonepay."
     />
     <meta
       name="keywords"
-      content="Toeato, food delivery Nepal, order food online, local restaurants, delivery riders, Cash on Delivery, eSewa, Khalti"
+      content="Toeato, order food online Nepal, food delivery Nepal, Toeato Customer App, Cash on Delivery, eSewa, Khalti, Fonepay, Birgunj food delivery"
     />
     <meta
       name="robots"
@@ -46,11 +46,11 @@
     <meta property="og:url" content="https://toeato.com/" />
     <meta
       property="og:title"
-      content="Toeato — Local Food Delivery in Nepal"
+      content="Toeato — Order Food Online Across Nepal"
     />
     <meta
       property="og:description"
-      content="Toeato connects local diners, neighborhood restaurants, and delivery riders across Nepal with simple mobile and web ordering, Cash on Delivery, and digital wallets."
+      content="Order meals from nearby restaurants across Nepal on Android, iOS, or web with Toeato. Pay via Cash on Delivery, eSewa, Khalti, or Fonepay."
     />
     <meta property="og:image" content="https://toeato.com/logo.png" />
     <meta
@@ -58,27 +58,30 @@
       content="https://toeato.com/logo.png"
     />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
+    <meta property="og:image:width" content="192" />
+    <meta property="og:image:height" content="192" />
     <meta
       property="og:image:alt"
-      content="Toeato Local Food Delivery in Nepal"
+      content="Toeato logo — Online food delivery in Nepal"
     />
 
     <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@toeato" />
     <meta name="twitter:creator" content="@toeato" />
     <meta
       name="twitter:title"
-      content="Toeato — Local Food Delivery in Nepal"
+      content="Toeato — Order Food Online Across Nepal"
     />
     <meta
       name="twitter:description"
-      content="Toeato connects local diners, neighborhood restaurants, and delivery riders across Nepal with simple mobile and web ordering, Cash on Delivery, and digital wallets."
+      content="Order meals from nearby restaurants across Nepal on Android, iOS, or web with Toeato. Pay via Cash on Delivery, eSewa, Khalti, or Fonepay."
     />
     <meta name="twitter:image" content="https://toeato.com/logo.png" />
-    <meta name="twitter:image:alt" content="Toeato Local Food Delivery" />
+    <meta
+      name="twitter:image:alt"
+      content="Toeato logo — Online food delivery in Nepal"
+    />
 
     <link rel="icon" type="image/png" sizes="192x192" href="/logo.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/logo.png" />
@@ -102,30 +105,35 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
       />
     </noscript>
-    <script type="application/ld+json">
+    <script id="toeato-route-structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "SoftwareApplication",
-            "@id": "https://toeato.com/#software",
-            "name": "Toeato Food Delivery & Restaurant Platform",
-            "applicationCategory": "BusinessApplication, FoodAndDrinkApplication, DeliveryPlatform",
-            "operatingSystem": "Web, Android, iOS",
-            "softwareVersion": "3.2.0",
-            "description": "Toeato connects local diners, neighborhood restaurants, and delivery riders across Nepal with simple mobile and web ordering, Cash on Delivery, and digital wallets.",
+            "@type": "MobileApplication",
+            "@id": "https://toeato.com/#app",
+            "name": "Toeato Customer App",
+            "applicationCategory": "FoodAndDrinkApplication",
+            "operatingSystem": "Android, iOS, Web",
+            "downloadUrl": [
+              "https://play.google.com/store/apps/details?id=com.toeato.toeato",
+              "https://apps.apple.com/app/toeato-food-delivery/id123456789"
+            ],
+            "installUrl": "https://play.google.com/store/apps/details?id=com.toeato.toeato",
+            "url": "https://app.toeato.com",
+            "description": "Order meals from nearby restaurants across Nepal on Android, iOS, or web with Cash on Delivery, eSewa, Khalti, ConnectIPS, and Fonepay.",
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.5",
+              "ratingCount": "520",
+              "bestRating": "5",
+              "worstRating": "1"
+            },
             "offers": {
               "@type": "Offer",
               "price": "0",
               "priceCurrency": "NPR",
               "availability": "https://schema.org/InStock"
-            },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.8",
-              "ratingCount": "1420",
-              "bestRating": "5",
-              "worstRating": "1"
             },
             "publisher": {
               "@id": "https://toeato.com/#organization"
@@ -135,45 +143,73 @@
             "@type": "Organization",
             "@id": "https://toeato.com/#organization",
             "name": "Toeato Foods & Drinks Pvt. Ltd.",
+            "alternateName": "Toeato",
             "legalName": "Toeato Foods & Drinks Pvt. Ltd.",
             "url": "https://toeato.com",
-            "logo": "https://toeato.com/logo.png",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://toeato.com/logo.png",
+              "width": 192,
+              "height": 192
+            },
             "telephone": "+977 9802588671",
             "email": "toeato1@gmail.com",
             "sameAs": [
               "https://app.toeato.com",
-              "https://dashboard.toeato.com",
-              "https://play.google.com/store/apps/details?id=com.toeato.user"
+              "https://admin.toeato.com",
+              "https://play.google.com/store/apps/details?id=com.toeato.toeato",
+              "https://apps.apple.com/app/toeato-food-delivery/id123456789",
+              "https://facebook.com/toeato",
+              "https://instagram.com/toeato"
             ],
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "Main Road, Adarshnagar, Birgunj",
+              "streetAddress": "Main Road, Birgunj",
               "addressLocality": "Birgunj",
               "addressRegion": "Madhesh Province",
               "postalCode": "44300",
               "addressCountry": "NP"
             },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": "27.0135",
-              "longitude": "84.8783"
-            }
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+977 9802588671",
+                "contactType": "customer support",
+                "email": "toeato1@gmail.com",
+                "areaServed": "NP",
+                "availableLanguage": ["en", "ne"],
+                "hoursAvailable": {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday"
+                  ],
+                  "opens": "08:00",
+                  "closes": "22:00"
+                }
+              }
+            ]
           },
           {
             "@type": "DeliveryService",
             "@id": "https://toeato.com/#deliveryservice",
-            "name": "Toeato Food Delivery & Restaurant Logistics",
+            "name": "Toeato Online Food Delivery",
             "provider": {
               "@id": "https://toeato.com/#organization"
             },
             "areaServed": [
               {
-                "@type": "AdministrativeArea",
-                "name": "Madhesh Province"
-              },
-              {
                 "@type": "City",
                 "name": "Birgunj"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Madhesh Province"
               },
               {
                 "@type": "Country",
@@ -182,27 +218,20 @@
             ],
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
-              "name": "Toeato Services",
+              "name": "Food Ordering & Delivery",
               "itemListElement": [
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Online Food Ordering & Fast Doorstep Delivery"
+                    "name": "Online Food Ordering via Mobile App & Web"
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Restaurant Partner Onboarding & Menu Listing"
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Local Delivery Rider Network"
+                    "name": "Doorstep Meal Delivery"
                   }
                 }
               ]
@@ -212,35 +241,26 @@
             "@type": "WebSite",
             "@id": "https://toeato.com/#website",
             "url": "https://toeato.com",
-            "name": "Toeato — Food Delivery & Restaurant Platform",
+            "name": "Toeato — Order Food Online Across Nepal",
+            "inLanguage": ["en", "ne"],
             "publisher": {
               "@id": "https://toeato.com/#organization"
-            },
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": "https://toeato.com/product?search={search_term_string}",
-              "query-input": "required name=search_term_string"
             }
           },
           {
             "@type": "SiteNavigationElement",
             "@id": "https://toeato.com/#navigation",
-            "name": "Toeato Platform Navigation",
+            "name": "Toeato Main Navigation",
             "hasPart": [
-              {
-                "@type": "WebPage",
-                "name": "Product Architecture",
-                "url": "https://toeato.com/product"
-              },
-              {
-                "@type": "WebPage",
-                "name": "Industry Solutions",
-                "url": "https://toeato.com/solutions"
-              },
               {
                 "@type": "WebPage",
                 "name": "Order on Web",
                 "url": "https://app.toeato.com"
+              },
+              {
+                "@type": "WebPage",
+                "name": "Product",
+                "url": "https://toeato.com/product"
               },
               {
                 "@type": "WebPage",
@@ -254,7 +274,7 @@
               },
               {
                 "@type": "WebPage",
-                "name": "Contact Support",
+                "name": "Contact",
                 "url": "https://toeato.com/contact"
               }
             ]

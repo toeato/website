@@ -10,19 +10,19 @@ export interface FAQItem {
 
 export const HOME_FAQ_DATA: FAQItem[] = [
   {
-    question: "What is Toeato and which apps are available?",
+    question: "What is Toeato and where can I order?",
     answer:
-      "Toeato is a local food delivery service in Nepal. Customers can order via Android, iOS, or web at app.toeato.com. Restaurant partners manage orders on web or Android devices, and delivery riders use the Toeato Rider app on Android.",
+      "Toeato is an online food delivery service in Nepal. You can browse nearby restaurants and place orders using the Toeato Customer App on Android (Google Play), iOS (App Store), or directly in your browser at app.toeato.com.",
   },
   {
-    question: "How do restaurants receive and manage incoming orders?",
+    question: "Do I need to download an app to place an order?",
     answer:
-      "Restaurant partners receive new orders directly on their Android phone, tablet, or web browser. Staff can confirm orders, share estimated preparation times, and mark dishes unavailable anytime ingredients run out.",
+      "No. You can browse menus, save delivery addresses, and check out straight from your mobile or desktop browser at app.toeato.com without installing an app.",
   },
   {
-    question: "How are orders delivered to customers?",
+    question: "How are orders delivered to my doorstep?",
     answer:
-      "Once a restaurant accepts an order and starts preparing the meal, a nearby Toeato delivery rider picks it up and brings it directly to the customer address.",
+      "Once a neighborhood restaurant confirms your order and prepares the meal, a nearby Toeato delivery rider picks it up and brings it directly to your chosen address.",
   },
   {
     question: "What payment options does Toeato accept?",
@@ -30,14 +30,19 @@ export const HOME_FAQ_DATA: FAQItem[] = [
       "Toeato supports Cash on Delivery (COD) as well as digital payments including eSewa, Khalti, ConnectIPS, and Fonepay.",
   },
   {
-    question: "How can a restaurant or cloud kitchen partner with Toeato?",
+    question: "Can I use Toeato in Nepali or filter for vegetarian food?",
     answer:
-      "Restaurants can apply online through our registration page or contact our local team. Onboarding is free, and we help set up your menu and get started on any standard phone, tablet, or laptop.",
+      "Yes. The customer ordering experience works in both English and Nepali, and includes filters for pure vegetarian and regional cuisine options.",
   },
   {
-    question: "How are delivery riders paid?",
+    question: "How do Refer & Earn credits and order reward points work?",
     answer:
-      "Delivery riders earn a base trip pay plus distance allowance, along with 100% of customer tips. Earnings are paid out weekly to eSewa, Khalti, or a Nepali bank account.",
+      "Once you have at least Rs 1,000 in prior orders, you can generate a unique referral code. When someone uses your code, you both receive 10 referral credits (1 credit = Rs 1). If an account deletes its profile and later signs up again with the same mobile number or email address, it cannot use another referral code. You also earn 1% of the item total on every order (excluding delivery charges and tips—for example, Rs 1 on a Rs 100 item total even if the payable total is Rs 150). Both referral credits and order points can be redeemed together on any order with no minimum order required.",
+  },
+  {
+    question: "How do I get help with an order or delete my account?",
+    answer:
+      "You can contact our support team by phone or email anytime during support hours, or request permanent account deletion through our online form at /delete_account.",
   },
 ];
 
@@ -46,20 +51,16 @@ export const HomeFAQ: React.FC = () => {
 
   return (
     <section
-      className="py-20 md:py-28 bg-white border-b border-slate-100"
+      className="py-14 md:py-20 bg-white border-b border-slate-100"
       id="faq"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#fe3c5b] mb-3">
-            FAQ
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
+        <div className="mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
             Common questions
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            Straightforward answers about ordering, partnering as a restaurant,
-            and delivering with Toeato.
+          <p className="mt-2 text-sm text-slate-600">
+            Quick answers about ordering, payments, and delivery.
           </p>
         </div>
 

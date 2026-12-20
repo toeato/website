@@ -9,7 +9,6 @@ import {
   MessageSquare,
   Phone,
   Send,
-  Sparkles,
   User,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -244,7 +243,7 @@ export const ContactForm: React.FC = () => {
 
   return (
     <ScrollReveal direction="up" distance={35} delay={0.05}>
-      <div className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200/80 shadow-sm space-y-6">
+      <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 space-y-6">
         {/* Form Header */}
         <div className="border-b border-slate-100 pb-4">
           <div className="flex items-center justify-between gap-3 mb-1">
@@ -330,15 +329,10 @@ export const ContactForm: React.FC = () => {
             initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="p-6 sm:p-8 text-center rounded-2xl bg-gradient-to-b from-emerald-50 to-white border border-emerald-200 space-y-5"
+            className="p-6 sm:p-8 text-center rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-5"
           >
-            <div className="relative w-14 h-14 mx-auto">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-md shadow-emerald-500/25">
-                <CheckCircle2 className="w-7 h-7" />
-              </div>
-              <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-white border border-emerald-200 text-emerald-600 flex items-center justify-center shadow-xs">
-                <Sparkles className="w-3.5 h-3.5" />
-              </span>
+            <div className="w-12 h-12 mx-auto rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+              <CheckCircle2 className="w-6 h-6" />
             </div>
 
             <div className="space-y-2">

@@ -1,20 +1,26 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { SEO_DATA, RouteSEOConfig } from "../data/seoData";
-import { CONTACT_INFO as TOEATO_INFO } from "../config/contactInfo";
+import { CONTACT_INFO } from "../config/contactInfo";
 
 interface SEOProps {
   config?: Partial<RouteSEOConfig>;
 }
 
+const DEFAULT_ROBOTS =
+  "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+
 export const SEO: React.FC<SEOProps> = ({ config }) => {
   const location = useLocation();
-  const currentPath = location.pathname;
+  const normalizedPath =
+    location.pathname !== "/"
+      ? location.pathname.replace(/\/+$/, "") || "/"
+      : "/";
 
   // Fallback to root if path not explicitly mapped
   const routeConfig = config
     ? { ...SEO_DATA["/"], ...config }
-    : SEO_DATA[currentPath] || SEO_DATA["/"];
+    : SEO_DATA[normalizedPath] || SEO_DATA["/"];
 
   useEffect(() => {
     // 1. Title
@@ -53,7 +59,13 @@ export const SEO: React.FC<SEOProps> = ({ config }) => {
       'meta[name="robots"]',
       "name",
       "robots",
-      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      routeConfig.robots || DEFAULT_ROBOTS,
+    );
+    setMetaTag(
+      'meta[name="author"]',
+      "name",
+      "author",
+      CONTACT_INFO.company,
     );
 
     // 3. Open Graph Meta Tags
@@ -97,31 +109,31 @@ export const SEO: React.FC<SEOProps> = ({ config }) => {
       'meta[property="og:image:type"]',
       "property",
       "og:image:type",
-      "image/png",
+      routeConfig.ogImageType,
     );
     setMetaTag(
       'meta[property="og:image:width"]',
       "property",
       "og:image:width",
-      "1200",
+      routeConfig.ogImageWidth,
     );
     setMetaTag(
       'meta[property="og:image:height"]',
       "property",
       "og:image:height",
-      "630",
+      routeConfig.ogImageHeight,
     );
     setMetaTag(
       'meta[property="og:image:alt"]',
       "property",
       "og:image:alt",
-      routeConfig.ogTitle,
+      routeConfig.ogImageAlt,
     );
     setMetaTag(
       'meta[property="og:site_name"]',
       "property",
       "og:site_name",
-      "Toeato",
+      CONTACT_INFO.name,
     );
     setMetaTag('meta[property="og:locale"]', "property", "og:locale", "en_US");
     setMetaTag(
@@ -136,7 +148,7 @@ export const SEO: React.FC<SEOProps> = ({ config }) => {
       'meta[name="twitter:card"]',
       "name",
       "twitter:card",
-      "summary_large_image",
+      routeConfig.twitterCard,
     );
     setMetaTag(
       'meta[name="twitter:title"]',
@@ -160,19 +172,19 @@ export const SEO: React.FC<SEOProps> = ({ config }) => {
       'meta[name="twitter:image:alt"]',
       "name",
       "twitter:image:alt",
-      routeConfig.twitterTitle,
+      routeConfig.ogImageAlt,
     );
     setMetaTag(
       'meta[name="twitter:site"]',
       "name",
       "twitter:site",
-      TOEATO_INFO.social.twitter,
+      CONTACT_INFO.social.twitter,
     );
     setMetaTag(
       'meta[name="twitter:creator"]',
       "name",
       "twitter:creator",
-      TOEATO_INFO.social.twitter,
+      CONTACT_INFO.social.twitter,
     );
 
     // 5. Regional & Geographic Meta Tags (Local SEO for Nepal / Madhesh Province / Birgunj)
@@ -181,7 +193,7 @@ export const SEO: React.FC<SEOProps> = ({ config }) => {
       'meta[name="geo.placename"]',
       "name",
       "geo.placename",
-      "Birgunj, Parsa, Nepal",
+      `${CONTACT_INFO.address.city}, ${CONTACT_INFO.address.district}, ${CONTACT_INFO.address.country}`,
     );
     setMetaTag(
       'meta[name="geo.position"]',
@@ -194,7 +206,7 @@ export const SEO: React.FC<SEOProps> = ({ config }) => {
     // 6. Canonical & Alternate Hreflang Links
     let canonicalLink = document.querySelector(
       'link[rel="canonical"]',
-    ) as HTMLLinkElement;
+    ) as HTMLLinkElement | null;
     if (!canonicalLink) {
       canonicalLink = document.createElement("link");
       canonicalLink.setAttribute("rel", "canonical");
@@ -205,7 +217,7 @@ export const SEO: React.FC<SEOProps> = ({ config }) => {
     const setLinkAlternate = (hreflang: string, href: string) => {
       let link = document.querySelector(
         `link[rel="alternate"][hreflang="${hreflang}"]`,
-      ) as HTMLLinkElement;
+      ) as HTMLLinkElement | null;
       if (!link) {
         link = document.createElement("link");
         link.setAttribute("rel", "alternate");
@@ -219,21 +231,19 @@ export const SEO: React.FC<SEOProps> = ({ config }) => {
     setLinkAlternate("en", routeConfig.canonicalUrl);
     setLinkAlternate("ne", routeConfig.canonicalUrl);
 
-    // 7. Schema.org Structured Data (JSON-LD)
+    // 7. Schema.org Structured Data (reuses the single head script to avoid duplicate @graph nodes)
     const scriptId = "toeato-route-structured-data";
-    let scriptTag = document.getElementById(scriptId) as HTMLScriptElement;
+    let scriptTag = document.getElementById(
+      scriptId,
+    ) as HTMLScriptElement | null;
     if (!scriptTag) {
       scriptTag = document.createElement("script");
       scriptTag.id = scriptId;
       scriptTag.type = "application/ld+json";
       document.head.appendChild(scriptTag);
     }
-    scriptTag.textContent = JSON.stringify(routeConfig.structuredData, null, 2);
-
-    return () => {
-      // Optional cleanup if needed
-    };
-  }, [currentPath, routeConfig]);
+    scriptTag.textContent = JSON.stringify(routeConfig.structuredData);
+  }, [normalizedPath, routeConfig]);
 
   return null;
 };

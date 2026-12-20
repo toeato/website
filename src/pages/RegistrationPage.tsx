@@ -479,7 +479,7 @@ export const RegistrationPage: React.FC = () => {
               </h1>
               <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
                 Register in less than a minute. Provide your basic contact and
-                location details below, and our local operations team in Birgunj
+                location details below, and our operations team in Birgunj
                 will call you to finalize your onboarding.
               </p>
 
@@ -1771,7 +1771,7 @@ export const RegistrationPage: React.FC = () => {
                 Need Help Registering?
               </h4>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Prefer to speak with our local team in{" "}
+                Prefer to speak with our team in{" "}
                 {CONTACT_INFO.address.city} right away? Call or message us
                 directly:
               </p>

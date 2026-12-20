@@ -5,24 +5,18 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  Store,
-  Bike,
   ChevronDown,
   Smartphone,
   Apple,
   Globe,
 } from "lucide-react";
 import { TOEATO_INFO } from "../data/mockData";
-import { NAV_ITEMS, SOLUTION_ITEMS } from "../config/navigations";
+import { NAV_ITEMS } from "../config/navigations";
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [appsOpen, setAppsOpen] = useState(false);
-  const [activeAppRole, setActiveAppRole] = useState<
-    "customer" | "restaurant" | "delivery"
-  >("customer");
   const appsDropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
@@ -36,7 +30,6 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    setSolutionsOpen(false);
     setAppsOpen(false);
   }, [location]);
 
@@ -64,27 +57,27 @@ export const Navbar: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Brand Logo matching dashboard.toeato.com */}
+          {/* Brand Logo */}
           <Link
             to="/"
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-2.5 group"
             id="navbar-brand-logo"
           >
-            <div className="w-9 h-9 overflow-hidden rounded-xl bg-white shadow-md shadow-rose-600/30 ring-1 ring-rose-100 group-hover:scale-105 transition-transform flex-shrink-0">
+            <div className="w-8 h-8 overflow-hidden rounded-lg bg-white ring-1 ring-slate-200 flex-shrink-0">
               <img
                 src="/logo.png"
                 alt="Toeato"
-                width="36"
-                height="36"
+                width="32"
+                height="32"
                 decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-extrabold text-base tracking-tight text-[#35485d] flex items-center gap-1.5 font-display">
+              <span className="font-bold text-base tracking-tight text-slate-900 font-display leading-none">
                 Toeato
               </span>
-              <span className="text-[10px] text-slate-500 font-medium tracking-tight">
+              <span className="text-[10px] text-slate-500 font-medium tracking-tight mt-0.5">
                 TO EAT, ORDER US
               </span>
             </div>
@@ -102,68 +95,6 @@ export const Navbar: React.FC = () => {
             >
               Product
             </Link>
-
-            {/* Solutions Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setSolutionsOpen(true)}
-              onMouseLeave={() => setSolutionsOpen(false)}
-            >
-              <button
-                type="button"
-                aria-expanded={solutionsOpen}
-                aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
-                  location.pathname.startsWith("/solutions")
-                    ? "text-[#fe3c5b] bg-[#fe3c5b]/5"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
-                }`}
-                onClick={() => setSolutionsOpen(!solutionsOpen)}
-                id="solutions-dropdown-btn"
-              >
-                <span>Solutions</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${solutionsOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-
-              <AnimatePresence>
-                {solutionsOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.18 }}
-                    className="absolute top-full left-0 w-80 mt-1 p-2 bg-white rounded-2xl shadow-xl border border-slate-100 z-50"
-                  >
-                    <div className="space-y-1">
-                      {SOLUTION_ITEMS.map((item) => {
-                        const Icon = item.icon;
-                        return (
-                          <Link
-                            key={item.title}
-                            to={item.to}
-                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors group"
-                          >
-                            <div className="p-2 rounded-lg bg-slate-100 text-slate-700 group-hover:bg-[#fe3c5b]/10 group-hover:text-[#fe3c5b] transition-colors shrink-0 mt-0.5">
-                              <Icon className="w-4 h-4" />
-                            </div>
-                            <div>
-                              <p className="text-xs font-semibold text-slate-900 group-hover:text-[#fe3c5b] transition-colors">
-                                {item.title}
-                              </p>
-                              <p className="text-[11px] text-slate-500 leading-snug mt-0.5">
-                                {item.desc}
-                              </p>
-                            </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
 
             <Link
               to="/about"
@@ -189,35 +120,34 @@ export const Navbar: React.FC = () => {
 
             <Link
               to="/register"
-              className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
                 location.pathname === "/register"
-                  ? "text-[#fe3c5b] bg-[#fe3c5b]/10"
-                  : "text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50/70"
+                  ? "text-[#fe3c5b] bg-[#fe3c5b]/5"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
               }`}
               id="nav-partner-register-link"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Partner Register</span>
+              Partner Register
             </Link>
           </nav>
 
           {/* Action CTAs */}
           <div className="hidden sm:flex items-center gap-2 xl:gap-3">
-            {/* Applications Popover Dropdown - Kept right in the navbar! */}
+            {/* Customer App Popover Dropdown */}
             <div className="relative" ref={appsDropdownRef}>
               <button
                 onClick={() => setAppsOpen(!appsOpen)}
-                aria-label="Toggle Toeato applications menu"
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
+                aria-label="Toggle Toeato customer app menu"
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
                   appsOpen
-                    ? "bg-[#e02847] text-white shadow-lg ring-2 ring-rose-300"
-                    : "bg-[#fe3c5b] hover:bg-[#e02847] text-white shadow-md shadow-[#fe3c5b]/20 hover:shadow-lg hover:shadow-[#fe3c5b]/30"
+                    ? "bg-slate-800 text-white"
+                    : "bg-slate-900 hover:bg-slate-800 text-white"
                 }`}
                 id="nav-get-app-btn"
                 aria-expanded={appsOpen}
               >
                 <Smartphone className="w-3.5 h-3.5" />
-                <span>Toeato Applications</span>
+                <span>Get Customer App</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${appsOpen ? "rotate-180" : ""}`}
                 />
@@ -230,7 +160,7 @@ export const Navbar: React.FC = () => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.96 }}
                     transition={{ duration: 0.18 }}
-                    className="absolute top-full right-0 w-[390px] mt-2 p-4 bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-50 text-slate-900"
+                    className="absolute top-full right-0 w-[340px] mt-2 p-4 bg-white rounded-xl shadow-lg border border-slate-200 z-50 text-slate-900"
                   >
                     {/* Popover Header */}
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
@@ -248,193 +178,73 @@ export const Navbar: React.FC = () => {
                         </div>
                         <div>
                           <p className="text-xs font-bold text-slate-900 font-display">
-                            Toeato Applications
+                            Toeato Customer App
                           </p>
                           <p className="text-[10px] text-slate-500">
-                            Multi-platform software suite
+                            Android, iOS &amp; Web
                           </p>
                         </div>
                       </div>
-                      <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-50 text-[#FE3C5B] border border-rose-100">
-                        Multi-Platform
+                      <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
+                        4.5+ ★
                       </span>
                     </div>
 
-                    {/* Role tabs */}
-                    <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 mb-3 text-xs font-bold">
-                      <button
-                        onClick={() => setActiveAppRole("customer")}
-                        className={`py-1.5 px-2 rounded-lg flex flex-col items-center gap-0.5 transition-all ${
-                          activeAppRole === "customer"
-                            ? "bg-white text-[#FE3C5B] shadow-xs"
-                            : "text-slate-600 hover:text-slate-900"
-                        }`}
-                      >
-                        <span className="text-[11px]">Customer</span>
-                        <span className="text-[8px] font-mono font-normal opacity-80">
-                          Android, iOS & Web
-                        </span>
-                      </button>
+                    <div className="space-y-2.5">
+                      <div className="p-2.5 rounded-xl bg-rose-50/70 border border-rose-100 text-[11px] text-slate-600 leading-snug">
+                        Order food online across 2 cities on mobile or directly
+                        on the web at{" "}
+                        <strong className="text-slate-800">
+                          app.toeato.com
+                        </strong>{" "}
+                        with Cash on Delivery and digital wallets.
+                      </div>
 
-                      <button
-                        onClick={() => setActiveAppRole("restaurant")}
-                        className={`py-1.5 px-2 rounded-lg flex flex-col items-center gap-0.5 transition-all ${
-                          activeAppRole === "restaurant"
-                            ? "bg-white text-amber-700 shadow-xs"
-                            : "text-slate-600 hover:text-slate-900"
-                        }`}
+                      <a
+                        href={TOEATO_INFO.customerWeb}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between px-3 py-2 bg-[#fe3c5b] hover:bg-[#e02847] text-white rounded-xl font-bold text-[11px] shadow-sm transition-all"
                       >
-                        <span className="text-[11px]">Restaurant</span>
-                        <span className="text-[8px] font-mono font-normal opacity-80">
-                          Web & Android
-                        </span>
-                      </button>
-
-                      <button
-                        onClick={() => setActiveAppRole("delivery")}
-                        className={`py-1.5 px-2 rounded-lg flex flex-col items-center gap-0.5 transition-all ${
-                          activeAppRole === "delivery"
-                            ? "bg-white text-emerald-700 shadow-xs"
-                            : "text-slate-600 hover:text-slate-900"
-                        }`}
-                      >
-                        <span className="text-[11px]">Delivery</span>
-                        <span className="text-[8px] font-mono font-normal opacity-80">
-                          Android
-                        </span>
-                      </button>
-                    </div>
-
-                    {/* Active tab content */}
-                    {activeAppRole === "customer" && (
-                      <div className="space-y-2.5">
-                        <div className="p-2.5 rounded-xl bg-rose-50/70 border border-rose-100 text-[11px] text-slate-600 leading-snug">
-                          <div className="flex items-center justify-between mb-0.5">
-                            <p className="font-semibold text-slate-800 text-xs text-[#FE3C5B]">
-                              Customer Discovery & Ordering
-                            </p>
-                            <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
-                              4.5+ ★ (500+ Reviews)
-                            </span>
-                          </div>
-                          Order local food across 2 cities on mobile or
-                          directly on the web at{" "}
-                          <strong className="text-slate-800">
-                            app.toeato.com
-                          </strong>{" "}
-                          with live GPS map tracking and Cash on Delivery.
+                        <div className="flex items-center gap-1.5">
+                          <Globe className="w-3.5 h-3.5" />
+                          <span>Order on Web (app.toeato.com)</span>
                         </div>
+                        <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+                      </a>
 
-                        {/* Customer Web Direct Action */}
+                      <div className="grid grid-cols-2 gap-2 pt-0.5">
                         <a
-                          href={TOEATO_INFO.customerWeb}
+                          href={TOEATO_INFO.apps.userAndroid}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between px-3 py-2 bg-gradient-to-r from-[#FE3C5B] to-rose-600 hover:from-[#E02847] hover:to-rose-700 text-white rounded-xl font-bold text-[11px] shadow-sm transition-all"
+                          className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-[11px] shadow-sm transition-all"
                         >
-                          <div className="flex items-center gap-1.5">
-                            <Globe className="w-3.5 h-3.5" />
-                            <span>Order on Web (app.toeato.com)</span>
-                          </div>
-                          <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+                          <Smartphone className="w-3.5 h-3.5" />
+                          <span>Google Play</span>
                         </a>
-
-                        <div className="grid grid-cols-2 gap-2 pt-0.5">
-                          <a
-                            href={TOEATO_INFO.apps.userAndroid}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-[11px] shadow-sm transition-all"
-                          >
-                            <Smartphone className="w-3.5 h-3.5" />
-                            <span>Google Play</span>
-                          </a>
-                          <a
-                            href={TOEATO_INFO.apps.userIOS}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-bold text-[11px] shadow-sm transition-all"
-                          >
-                            <Apple className="w-3.5 h-3.5" />
-                            <span>App Store</span>
-                          </a>
-                        </div>
+                        <a
+                          href={TOEATO_INFO.apps.userIOS}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-bold text-[11px] shadow-sm transition-all"
+                        >
+                          <Apple className="w-3.5 h-3.5" />
+                          <span>App Store</span>
+                        </a>
                       </div>
-                    )}
+                    </div>
 
-                    {activeAppRole === "restaurant" && (
-                      <div className="space-y-2.5">
-                        <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-slate-600 leading-snug">
-                          <p className="font-semibold text-slate-800 mb-0.5 text-xs text-amber-800">
-                            Restaurant Partner Portal
-                          </p>
-                          Accept incoming orders, update menus, and view weekly
-                          payouts from any phone, tablet, or browser.
-                        </div>
-                        <div className="grid grid-cols-2 gap-2 pt-1">
-                          <a
-                            href={TOEATO_INFO.apps.restaurant}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-1.5 py-2.5 bg-[#FE3C5B] text-white rounded-xl text-xs font-bold shadow-xs"
-                          >
-                            <Smartphone className="w-3.5 h-3.5" />
-                            <span>Restaurant App</span>
-                          </a>
-                          <Link
-                            to="/register?role=restaurant"
-                            onClick={() => setAppsOpen(false)}
-                            className="flex items-center justify-center gap-1.5 px-3 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-[11px] shadow-sm transition-all"
-                          >
-                            <Store className="w-3.5 h-3.5 text-amber-400" />
-                            <span>Kitchen Partner</span>
-                          </Link>
-                        </div>
-                      </div>
-                    )}
-
-                    {activeAppRole === "delivery" && (
-                      <div className="space-y-2.5">
-                        <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-[11px] text-slate-600 leading-snug">
-                          <p className="font-semibold text-slate-800 mb-0.5 text-xs text-emerald-800">
-                            Courier Logistics App
-                          </p>
-                          Proximity dispatch, battery-efficient navigation,
-                          customer phone call masking, and COD ledger.
-                        </div>
-                        <div className="grid grid-cols-2 gap-2 pt-1">
-                          <a
-                            href={TOEATO_INFO.apps.delivery}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#FE3C5B] hover:bg-[#E02847] text-white rounded-xl font-bold text-[11px] shadow-sm transition-all"
-                          >
-                            <Smartphone className="w-3.5 h-3.5" />
-                            <span>Rider Android</span>
-                          </a>
-                          <Link
-                            to="/register?role=rider"
-                            onClick={() => setAppsOpen(false)}
-                            className="flex items-center justify-center gap-1.5 px-3 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-[11px] shadow-sm transition-all"
-                          >
-                            <Bike className="w-3.5 h-3.5 text-emerald-400" />
-                            <span>Apply to Deliver</span>
-                          </Link>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Bottom link to full applications section */}
                     <div className="pt-2.5 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
                       <a
                         href="/#applications"
                         onClick={() => setAppsOpen(false)}
                         className="text-[#FE3C5B] hover:underline font-semibold inline-flex items-center gap-1"
                       >
-                        <span>View full specs & download links</span>
+                        <span>View customer app details</span>
                         <ArrowUpRight className="w-3 h-3" />
                       </a>
-                      <span className="text-slate-400">Toeato Suite</span>
+                      <span className="text-slate-400">500+ Reviews</span>
                     </div>
                   </motion.div>
                 )}
@@ -471,175 +281,65 @@ export const Navbar: React.FC = () => {
           >
             <div className="max-w-7xl mx-auto px-4 pt-4 pb-6 space-y-3">
               <div className="grid grid-cols-2 gap-2">
-                {NAV_ITEMS.map((item, i) => (
+                {NAV_ITEMS.map((item) => (
                   <Link
-                    key={`${item.to + i}`}
+                    key={item.to}
                     to={item.to}
-                    className={
-                      item.className ??
-                      "px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100"
-                    }
+                    className="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100"
                   >
-                    {item.showIndicator && (
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    )}
                     {item.label}
                   </Link>
                 ))}
               </div>
 
               <div className="pt-3 border-t border-slate-100 space-y-2">
-                {/* Inline Toeato Applications Suite inside mobile menu drawer */}
+                {/* Inline Toeato Customer App inside mobile menu drawer */}
                 <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#35485d] flex items-center gap-1.5">
                       <Smartphone className="w-3.5 h-3.5 text-[#FE3C5B]" />
-                      Toeato Applications
+                      Toeato Customer App
                     </span>
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-rose-100 text-[#FE3C5B] font-bold">
-                      Multi-Platform
+                    <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
+                      4.5+ ★
                     </span>
                   </div>
 
-                  {/* Mobile Role Tabs */}
-                  <div className="grid grid-cols-3 gap-1 bg-white p-1 rounded-xl border border-slate-200 text-[11px] font-semibold" role="tablist" aria-label="Mobile Application Roles">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeAppRole === "customer"}
-                      onClick={() => setActiveAppRole("customer")}
-                      className={`py-1.5 rounded-lg transition-all ${
-                        activeAppRole === "customer"
-                          ? "bg-[#FE3C5B] text-white shadow-xs"
-                          : "text-slate-600 hover:bg-slate-100"
-                      }`}
+                  <p className="text-[11px] text-slate-600">
+                    Order on{" "}
+                    <strong>Android, iOS &amp; Web (app.toeato.com)</strong> •
+                    Rated <strong>4.5+ ★ (500+ reviews)</strong>.
+                  </p>
+                  <a
+                    href={TOEATO_INFO.customerWeb}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 py-2.5 bg-[#FE3C5B] hover:bg-[#e02847] text-white rounded-xl text-xs font-bold shadow-xs"
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>Order on Web (app.toeato.com)</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={TOEATO_INFO.apps.userAndroid}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-1.5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold shadow-xs"
                     >
-                      Customer
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeAppRole === "restaurant"}
-                      onClick={() => setActiveAppRole("restaurant")}
-                      className={`py-1.5 rounded-lg transition-all ${
-                        activeAppRole === "restaurant"
-                          ? "bg-amber-600 text-white shadow-xs"
-                          : "text-slate-600 hover:bg-slate-100"
-                      }`}
+                      <Smartphone className="w-3.5 h-3.5" />
+                      <span>Google Play</span>
+                    </a>
+                    <a
+                      href={TOEATO_INFO.apps.userIOS}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-1.5 py-2.5 bg-slate-800 text-white rounded-xl text-xs font-bold shadow-xs"
                     >
-                      Restaurant
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeAppRole === "delivery"}
-                      onClick={() => setActiveAppRole("delivery")}
-                      className={`py-1.5 rounded-lg transition-all ${
-                        activeAppRole === "delivery"
-                          ? "bg-emerald-600 text-white shadow-xs"
-                          : "text-slate-600 hover:bg-slate-100"
-                      }`}
-                    >
-                      Delivery
-                    </button>
+                      <Apple className="w-3.5 h-3.5" />
+                      <span>App Store</span>
+                    </a>
                   </div>
-
-                  {/* Mobile Tab Content */}
-                  {activeAppRole === "customer" && (
-                    <div className="space-y-2 pt-1">
-                      <p className="text-[11px] text-slate-600">
-                        Available on{" "}
-                        <strong>Android, iOS & Web (app.toeato.com)</strong> •
-                        Rated <strong>4.5+ ★ (500+ reviews)</strong>.
-                      </p>
-                      <a
-                        href={TOEATO_INFO.customerWeb}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1.5 py-2.5 bg-gradient-to-r from-[#FE3C5B] to-rose-600 text-white rounded-xl text-xs font-bold shadow-xs"
-                      >
-                        <Globe className="w-3.5 h-3.5" />
-                        <span>Order on Web (app.toeato.com)</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                      <div className="grid grid-cols-2 gap-2">
-                        <a
-                          href={TOEATO_INFO.apps.userAndroid}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-1.5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold shadow-xs"
-                        >
-                          <Smartphone className="w-3.5 h-3.5" />
-                          <span>Google Play</span>
-                        </a>
-                        <a
-                          href={TOEATO_INFO.apps.userIOS}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-1.5 py-2.5 bg-slate-800 text-white rounded-xl text-xs font-bold shadow-xs"
-                        >
-                          <Apple className="w-3.5 h-3.5" />
-                          <span>App Store</span>
-                        </a>
-                      </div>
-                    </div>
-                  )}
-
-                  {activeAppRole === "restaurant" && (
-                    <div className="space-y-2 pt-1">
-                      <p className="text-[11px] text-slate-600">
-                        Manage restaurant orders on{" "}
-                        <strong>Web &amp; Android</strong>.
-                      </p>
-                      <div className="grid grid-cols-2 gap-2">
-                        <a
-                          href={TOEATO_INFO.apps.restaurant}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-1.5 py-2.5 bg-[#FE3C5B] text-white rounded-xl text-xs font-bold shadow-xs"
-                        >
-                          <Smartphone className="w-3.5 h-3.5" />
-                          <span>Restaurant App</span>
-                        </a>
-                        <Link
-                          to="/register?role=restaurant"
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-center gap-1.5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold shadow-xs"
-                        >
-                          <Store className="w-3.5 h-3.5 text-amber-400" />
-                          <span>Register</span>
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-
-                  {activeAppRole === "delivery" && (
-                    <div className="space-y-2 pt-1">
-                      <p className="text-[11px] text-slate-600">
-                        Fleet proximity dispatch and turn-by-turn routing for{" "}
-                        <strong>Android</strong> couriers.
-                      </p>
-                      <div className="grid grid-cols-2 gap-2">
-                        <a
-                          href={TOEATO_INFO.apps.delivery}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-1.5 py-2.5 bg-[#FE3C5B] text-white rounded-xl text-xs font-bold shadow-xs"
-                        >
-                          <Smartphone className="w-3.5 h-3.5" />
-                          <span>Rider App</span>
-                        </a>
-                        <Link
-                          to="/register?role=rider"
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-center gap-1.5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold shadow-xs"
-                        >
-                          <Bike className="w-3.5 h-3.5 text-emerald-400" />
-                          <span>Apply</span>
-                        </Link>
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
             </div>

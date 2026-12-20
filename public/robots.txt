@@ -1,18 +1,16 @@
 # https://www.robotstxt.org/robotstxt.html
-# Toeato Food Delivery Software & Restaurant Management Platform Robots Configuration
+# Toeato — Online Food Delivery in Nepal
 
 User-agent: *
 Allow: /
 Allow: /product
-Allow: /solutions
 Allow: /about
 Allow: /contact
 Allow: /register
-Allow: /partner-registration
 Allow: /privacy-policy
 Allow: /delete_account
 
-# Disallow internal API endpoints and utility assets from search index
+# Disallow internal API endpoints from search index
 Disallow: /api/
 
 # Sitemap Location

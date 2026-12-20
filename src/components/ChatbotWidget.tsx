@@ -5,7 +5,6 @@ import {
   MessageCircle,
   X,
   Send,
-  Sparkles,
   Bot,
   RotateCcw,
   Check,
@@ -35,14 +34,15 @@ interface ChatMessage {
 const INITIAL_GREETING: ChatMessage = {
   id: "msg-welcome",
   role: "assistant",
-  content: `Namaste! I'm your **Toeato Assistant**.\n\nI can answer questions about Toeato — our mission, ordering on web or mobile, partner restaurant onboarding, delivery riders, and contact details.\n\nPick a topic below or type any question:`,
+  content: `Namaste! I'm your **Toeato Assistant**.\n\nI can help with the **Toeato Customer App** — ordering on web or mobile, payment methods, delivery areas, privacy, and contact details.\n\nPick a topic below or type any question:`,
   timestamp: new Date().toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
   }),
   action: {
-    text: "Explore Platform Features",
-    link: "/product",
+    text: "Order on Web",
+    link: CONTACT_INFO.customerWeb,
+    isExternal: true,
   },
 };
 
@@ -52,7 +52,6 @@ export const ChatbotWidget: React.FC = () => {
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
-  const [hasUnread, setHasUnread] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const [sendChatMessage] = useSendChatMessageMutation();
@@ -84,7 +83,6 @@ export const ChatbotWidget: React.FC = () => {
 
   useEffect(() => {
     if (isOpen) {
-      setHasUnread(false);
       scrollToBottom(true);
       setTimeout(() => inputRef.current?.focus(), 200);
     }
@@ -265,10 +263,11 @@ export const ChatbotWidget: React.FC = () => {
       replyText = matched.answer;
     } else {
       // General comprehensive response
-      replyText = `Thank you for asking about **"${query}"**!\n\nToeato is a local food delivery platform based in **${CONTACT_INFO.address.city}, ${CONTACT_INFO.address.country}**.\n\nHere are some helpful topics I can answer right away:\n• **Rider Registration**: Requirements, trip pay, and weekly eSewa payouts.\n• **Restaurant Onboarding**: Free signup, menu setup help, and weekly bank payouts.\n• **About Toeato**: Our local operations hub and mission.\n• **App Download**: Available on Google Play Store, App Store, and web.\n\nClick any topic below or ask a question!`;
+      replyText = `Thank you for asking about **"${query}"**!\n\nToeato is an online food delivery service based in **${CONTACT_INFO.address.city}, ${CONTACT_INFO.address.country}**.\n\nHere are some helpful topics I can answer right away:\n• **Customer App & Web**: Order on Android, iOS, or app.toeato.com.\n• **Payments**: Cash on Delivery, eSewa, Khalti, ConnectIPS & Fonepay.\n• **About Toeato**: Our operations and support details.\n• **Privacy & Account Help**: Data protection and account deletion.\n\nClick any topic below or ask a question!`;
       action = {
-        text: "View Partner Portal",
-        link: "/register",
+        text: "Order on Web",
+        link: CONTACT_INFO.customerWeb,
+        isExternal: true,
       };
     }
 
@@ -310,111 +309,48 @@ export const ChatbotWidget: React.FC = () => {
     <>
       {/* Floating Launcher / Close Button */}
       <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50">
-        <div className="relative">
-          {/* Pop-up Hint Tooltip on Load (only when closed) */}
-          <AnimatePresence>
-            {!isOpen && hasUnread && (
-              <motion.div
-                initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 5, scale: 0.9 }}
-                className="absolute bottom-full right-0 mb-3 w-52 p-3 bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200 text-xs cursor-pointer select-none"
-                onClick={() => setIsOpen(true)}
-              >
-                <div className="flex items-center gap-2 mb-1 text-[#fe3c5b] font-bold">
-                  <Sparkles className="w-3.5 h-3.5 fill-[#fe3c5b]" />
-                  <span>Ask Toeato AI</span>
-                </div>
-                <p className="text-[11px] text-slate-600 leading-snug">
-                  Have questions about ordering, our team, or partner
-                  registration? Chat now!
-                </p>
-                <div className="absolute right-6 -bottom-1.5 w-3 h-3 bg-white border-r border-b border-slate-200 transform rotate-45" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <button
-            type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
-            className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#fe3c5b] hover:bg-[#e02847] text-white shadow-lg shadow-rose-600/35 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-hidden focus:ring-4 focus:ring-rose-500/20"
-            aria-label={
-              isOpen ? "Close Toeato AI Chatbot" : "Open Toeato AI Chatbot"
-            }
-            id="chatbot-launcher-btn"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {isOpen ? (
-                <motion.div
-                  key="close-icon"
-                  initial={{ rotate: -90, opacity: 0, scale: 0.7 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: 90, opacity: 0, scale: 0.7 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-center justify-center"
-                >
-                  <X className="w-6 h-6" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="chat-icon"
-                  initial={{ rotate: 90, opacity: 0, scale: 0.7 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: -90, opacity: 0, scale: 0.7 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-center justify-center"
-                >
-                  <MessageCircle className="w-6 h-6" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Live status badge (only when closed) */}
-            {!isOpen && (
-              <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse" />
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-md transition-colors focus:outline-hidden focus:ring-2 focus:ring-slate-900/20"
+          aria-label={isOpen ? "Close help chat" : "Open help chat"}
+          id="chatbot-launcher-btn"
+        >
+          {isOpen ? (
+            <X className="w-5 h-5" />
+          ) : (
+            <MessageCircle className="w-5 h-5" />
+          )}
+        </button>
       </div>
 
       {/* Expandable Chat Modal Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-22 right-4 sm:bottom-24 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[410px] h-[550px] max-h-[calc(100vh-7.5rem)] bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden"
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-20 right-4 sm:bottom-22 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[390px] h-[520px] max-h-[calc(100vh-7rem)] bg-white rounded-2xl shadow-xl border border-slate-200 flex flex-col overflow-hidden"
             id="chatbot-widget-window"
           >
             {/* Header */}
             <div className="p-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#fe3c5b] to-rose-400 flex items-center justify-center text-white shadow-xs">
-                  <Bot className="w-5 h-5" />
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-white">
+                  <Bot className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <h3 className="text-sm font-bold text-white font-display">
-                      Toeato AI Guide
-                    </h3>
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        isTyping
-                          ? "bg-rose-400 animate-ping"
-                          : isLoading
-                          ? "bg-amber-400 animate-pulse"
-                          : "bg-emerald-400 animate-pulse"
-                      }`}
-                    />
-                  </div>
-                  <p className="text-[11px] text-slate-400 font-mono">
+                  <h3 className="text-sm font-semibold text-white font-display">
+                    Toeato Help
+                  </h3>
+                  <p className="text-[11px] text-slate-400">
                     {isTyping
                       ? "Writing response..."
                       : isLoading
-                      ? "Thinking..."
-                      : "Birgunj Hub • Instant Q&A"}
+                        ? "Thinking..."
+                        : `${CONTACT_INFO.address.city} Support`}
                   </p>
                 </div>
               </div>

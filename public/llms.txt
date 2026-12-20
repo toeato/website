@@ -1,17 +1,22 @@
-# Toeato — Local Food Delivery in Nepal
+# Toeato — Online Food Delivery in Nepal
 
-> Toeato (To Eat, Order Us) is a local food delivery platform headquartered in Birgunj, Parsa, Nepal. It connects diners, neighborhood restaurants, and delivery riders through simple mobile and web ordering.
+> Toeato (To Eat, Order Us) is an online food delivery service in Nepal operated by Toeato Foods & Drinks Pvt. Ltd. from Birgunj, Parsa. Diners can order meals from nearby restaurants on Android, iOS, or web with Cash on Delivery and digital wallets (eSewa, Khalti, ConnectIPS, and Fonepay).
 
-## Platform Pages
+## Customer Ordering
 
-- [Home](https://toeato.com/): Overview of Toeato food delivery, apps, and common questions.
-- [Product](https://toeato.com/product): Overview of how Toeato supports customers, restaurants, and delivery riders.
-- [Solutions](https://toeato.com/solutions): Tailored information for restaurants, riders, and local diners.
-- [Partner Registration](https://toeato.com/register): Online onboarding for restaurants and delivery riders.
-- [About Toeato](https://toeato.com/about): Company story, values, and headquarters in Birgunj.
-- [Contact Support](https://toeato.com/contact): Direct phone, email, and office contact details.
-- [Privacy Policy](https://toeato.com/privacy-policy): Privacy commitments, data handling, and user rights.
-- [Account Deletion](https://toeato.com/delete_account): Self-service account deletion request form.
+- [Order on Web](https://app.toeato.com): Browse nearby restaurants and place food orders directly in a browser.
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.toeato.toeato): Download the Toeato Customer App for Android (`com.toeato.toeato`).
+- [App Store (iOS)](https://apps.apple.com/app/toeato-food-delivery/id123456789): Download the Toeato Customer App for iPhone and iPad.
+
+## Website Pages
+
+- [Home](https://toeato.com/): Customer food delivery overview, app downloads, coverage highlights, and common questions.
+- [Product](https://toeato.com/product): Overview of how the Customer App, restaurant order tools, and delivery rider app work together.
+- [Partner Registration](https://toeato.com/register): Online registration for restaurants (with optional banner and menu upload) and delivery riders.
+- [About Toeato](https://toeato.com/about): Company background, operating principles, and headquarters in Birgunj.
+- [Contact Support](https://toeato.com/contact): Direct phone, email, support hours, and inquiry form.
+- [Privacy Policy](https://toeato.com/privacy-policy): Data safety commitments, encryption in transit, and user rights.
+- [Account Deletion](https://toeato.com/delete_account): Self-service customer account deletion request form and FAQs.
 
 ## Contact & Location
 
@@ -19,4 +24,5 @@
 - **Address**: Main Road, Adarshnagar, Birgunj, Parsa, Madhesh Province, Nepal 44300
 - **Phone**: +977 9802588671
 - **Email**: toeato1@gmail.com
+- **Support Hours**: Monday – Sunday, 8:00 AM – 10:00 PM NPT
 - **Website**: https://toeato.com

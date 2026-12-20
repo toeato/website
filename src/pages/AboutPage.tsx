@@ -26,7 +26,7 @@ export const AboutPage: React.FC = () => {
     {
       title: "Fair Partner Terms",
       description:
-        "Clear commission schedules and free onboarding that help local, family-run restaurants reach more customers sustainably.",
+        "Clear commission schedules and free onboarding that help independent and family-run restaurants reach more customers sustainably.",
     },
     {
       title: "Rider Transparency",
@@ -36,7 +36,7 @@ export const AboutPage: React.FC = () => {
     {
       title: "Built for Everyday Use",
       description:
-        "Simple mobile and web experiences designed for everyday connections, Cash on Delivery habits, and local neighborhoods.",
+        "Simple mobile and web experiences designed for everyday ordering, Cash on Delivery habits, and fast city delivery.",
     },
   ];
 
@@ -49,13 +49,13 @@ export const AboutPage: React.FC = () => {
             About Toeato · To Eat, Order Us
           </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight font-display text-balance leading-[1.12]">
-            Local food delivery built for everyday life in Nepal.
+            Food delivery built for everyday life in Nepal.
           </h1>
           <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Toeato is built around one simple promise:{" "}
-            <strong>To Eat, Order Us</strong>. We connect neighborhood
-            restaurants, delivery riders, and hungry diners through reliable
-            ordering and honest local support.
+            <strong>To Eat, Order Us</strong>. We connect partner restaurants,
+            delivery riders, and hungry diners through reliable ordering and
+            dependable customer support.
           </p>
         </div>
       </section>
@@ -86,9 +86,9 @@ export const AboutPage: React.FC = () => {
               Why we started Toeato
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Great local food has always been at the heart of our communities,
-              yet many neighborhood kitchens lacked an easy, affordable way to
-              take online orders and reach customers across town.
+              Great food has always been at the heart of our communities, yet
+              many restaurants lacked an easy, affordable way to take online
+              orders and reach customers across the city.
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               We created Toeato to fit the way people actually order here:

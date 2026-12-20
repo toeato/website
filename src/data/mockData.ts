@@ -27,8 +27,8 @@ export const PLATFORM_STATS = {
     count: 150,
     label: "Verified Restaurants",
     suffix: "+",
-    subtext: "Verified local kitchens, cafes & casual dining",
-    growth: "Local partner kitchens",
+    subtext: "Verified kitchens, cafes & casual dining",
+    growth: "Partner kitchens",
   },
   citiesServed: {
     count: 2,
@@ -41,7 +41,7 @@ export const PLATFORM_STATS = {
     count: 20,
     label: "Active Couriers",
     suffix: "+",
-    subtext: "Dedicated local delivery partners",
+    subtext: "Dedicated delivery partners",
     growth: "Weekly payouts",
   },
   avgDeliveryMinutes: {
@@ -49,7 +49,7 @@ export const PLATFORM_STATS = {
     label: "Avg Delivery Time",
     suffix: " mins",
     subtext: "From order confirmation to doorstep handover",
-    growth: "Reliable local delivery",
+    growth: "Reliable city delivery",
   },
 };
 

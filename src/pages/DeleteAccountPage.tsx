@@ -51,7 +51,7 @@ const DELETION_FAQS = [
   {
     question: "Can I register a new Toeato account in the future?",
     answer:
-      "Yes. Deleting your account completely removes your historical credentials and preferences. You are always welcome to sign up fresh anytime in the future with the same or different phone number.",
+      "Yes. Deleting your account completely removes your historical credentials, preferences, and unredeemed points. You can sign up fresh anytime in the future, however if your mobile number or email address already used the referral program on a previous account, the new account will not be eligible to use another referral code.",
   },
   {
     question: "Does this delete my Restaurant or Delivery Partner profile?",
