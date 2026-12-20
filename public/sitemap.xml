@@ -28,14 +28,6 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- Live Order Lifecycle & Leaflet GIS Simulator -->
-  <url>
-    <loc>https://toeato.com/simulation</loc>
-    <lastmod>2026-09-20T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
   <!-- Partner Onboarding Portal (Restaurant & Rider Registration) -->
   <url>
     <loc>https://toeato.com/register</loc>

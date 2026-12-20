@@ -5,7 +5,6 @@ User-agent: *
 Allow: /
 Allow: /product
 Allow: /solutions
-Allow: /simulation
 Allow: /about
 Allow: /contact
 Allow: /register

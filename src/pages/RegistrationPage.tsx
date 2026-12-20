@@ -22,6 +22,7 @@ import { RegisterFaqs } from "../components/faqs/RegisterFaqs";
 import { NEPAL_CITIES } from "../config/constants";
 import { CONTACT_INFO } from "../config/contactInfo";
 import { PartnerFormData, PartnerType } from "../config/types";
+import { RestaurantOnboardingFields } from "../components/form/RestaurantOnboardingFields";
 import { useCreatePartnerRegistrationMutation } from "../store/api/partnerRegistrationApi";
 
 export const RegistrationPage: React.FC = () => {
@@ -35,14 +36,41 @@ export const RegistrationPage: React.FC = () => {
     return "delivery";
   };
 
-  const [formData, setFormData] = useState<PartnerFormData>({
-    partnerType: getInitialType(initialRoleParam),
+  const initialFormState = (type: PartnerType): PartnerFormData => ({
+    partnerType: type,
     fullName: "",
     phone: "",
     email: "",
     city: "Birgunj (Madhesh Province)",
     address: "",
+    vehicleType: "",
+    hasLicense: "",
+    licenseNumber: "",
+    hasOwnVehicle: "",
+    preferredShift: "",
+    hasSmartphone: "",
+    isAdult: "",
+    restaurantName: "",
+    restaurantDescription: "",
+    restaurantMobile: "",
+    street: "",
+    restaurantType: "",
+    cuisines: [],
+    customCuisine: "",
+    openingTime: "09:00",
+    closingTime: "22:00",
+    avgPreparationTimeMinutes: "",
+    minOrderValue: "",
+    coverImage: "",
+    coverImageFileName: "",
+    menuFile: "",
+    menuFileName: "",
+    menuFileType: "",
   });
+
+  const [formData, setFormData] = useState<PartnerFormData>(
+    initialFormState(getInitialType(initialRoleParam)),
+  );
 
   // Sync role with URL query param
   useEffect(() => {
@@ -120,6 +148,79 @@ export const RegistrationPage: React.FC = () => {
         if (val.length < 5) return "Address must be at least 5 characters";
         return "";
       }
+      case "vehicleType": {
+        if (formData.partnerType !== "delivery") return "";
+        if (!value) return "Please select your vehicle type";
+        return "";
+      }
+      case "hasLicense": {
+        if (formData.partnerType !== "delivery") return "";
+        if (!value) return "Please let us know if you have a driving license";
+        return "";
+      }
+      case "hasOwnVehicle": {
+        if (formData.partnerType !== "delivery") return "";
+        if (!value) return "Please select whether you own the vehicle";
+        return "";
+      }
+      case "preferredShift": {
+        if (formData.partnerType !== "delivery") return "";
+        if (!value) return "Please choose your preferred work schedule";
+        return "";
+      }
+      case "hasSmartphone": {
+        if (formData.partnerType !== "delivery") return "";
+        if (!value) return "Please confirm if you have an Android smartphone";
+        return "";
+      }
+      case "isAdult": {
+        if (formData.partnerType !== "delivery") return "";
+        if (!value) return "Please confirm your age eligibility";
+        return "";
+      }
+      case "restaurantName": {
+        if (formData.partnerType !== "restaurant") return "";
+        const val = (value ?? "").toString().trim();
+        if (!val) return "Restaurant name is required";
+        if (val.length < 2) return "Restaurant name must be at least 2 characters";
+        return "";
+      }
+      case "restaurantMobile": {
+        if (formData.partnerType !== "restaurant") return "";
+        const val = (value ?? "").toString().replace(/[\s-]/g, "");
+        if (!val) return "";
+        if (!/^(\+977)?[9][678]\d{8}$/.test(val)) {
+          return "Enter a valid Nepali mobile number (e.g. 98XXXXXXXX)";
+        }
+        return "";
+      }
+      case "restaurantType": {
+        if (formData.partnerType !== "restaurant") return "";
+        if (!value) return "Please select Pure Veg, Non-Veg, or Both";
+        return "";
+      }
+      case "cuisines": {
+        if (formData.partnerType !== "restaurant") return "";
+        const list = Array.isArray(value) ? value : formData.cuisines || [];
+        const custom = (formData.customCuisine || "")
+          .split(",")
+          .map((c) => c.trim())
+          .filter(Boolean);
+        if (list.length === 0 && custom.length === 0) {
+          return "Select at least one cuisine or enter one below";
+        }
+        return "";
+      }
+      case "openingTime": {
+        if (formData.partnerType !== "restaurant") return "";
+        if (!value) return "Opening time is required";
+        return "";
+      }
+      case "closingTime": {
+        if (formData.partnerType !== "restaurant") return "";
+        if (!value) return "Closing time is required";
+        return "";
+      }
       default:
         return "";
     }
@@ -165,6 +266,23 @@ export const RegistrationPage: React.FC = () => {
       "email",
       "city",
       "address",
+      ...(formData.partnerType === "delivery"
+        ? ([
+            "vehicleType",
+            "hasOwnVehicle",
+            "hasLicense",
+            "preferredShift",
+            "hasSmartphone",
+            "isAdult",
+          ] as (keyof PartnerFormData)[])
+        : ([
+            "restaurantName",
+            "restaurantMobile",
+            "restaurantType",
+            "cuisines",
+            "openingTime",
+            "closingTime",
+          ] as (keyof PartnerFormData)[])),
     ];
     const newErrors: Record<string, string> = {};
     const newlyTouched: Record<string, boolean> = {};
@@ -188,8 +306,85 @@ export const RegistrationPage: React.FC = () => {
     const prefix = formData.partnerType === "restaurant" ? "RES" : "DEL";
     let generatedId = `TOEATO-${prefix}-${Math.floor(10000 + Math.random() * 90000)}`;
 
+    const combinedCuisines = Array.from(
+      new Set([
+        ...(formData.cuisines || []),
+        ...(formData.customCuisine || "")
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean),
+      ]),
+    );
+
+    const payload: Record<string, any> =
+      formData.partnerType === "delivery"
+        ? {
+            partnerType: formData.partnerType,
+            fullName: formData.fullName,
+            phone: formData.phone,
+            email: formData.email,
+            city: formData.city,
+            address: formData.address,
+            vehicleType: formData.vehicleType,
+            hasOwnVehicle: formData.hasOwnVehicle,
+            hasLicense: formData.hasLicense,
+            licenseNumber:
+              formData.hasLicense === "yes"
+                ? (formData.licenseNumber || "").trim()
+                : "",
+            preferredShift: formData.preferredShift,
+            hasSmartphone: formData.hasSmartphone,
+            isAdult: formData.isAdult,
+          }
+        : {
+            partnerType: formData.partnerType,
+            fullName: formData.fullName,
+            phone: formData.phone,
+            email: formData.email,
+            // Canonical Restaurant fields filled by the partner
+            name: (formData.restaurantName || "").trim(),
+            description: (formData.restaurantDescription || "").trim(),
+            ownerName: formData.fullName.trim(),
+            ownerMobile: formData.phone.trim(),
+            ownerEmail: formData.email.trim(),
+            mobile: (formData.restaurantMobile || formData.phone).trim(),
+            address: formData.address.trim(),
+            street: (formData.street || "").trim(),
+            city: formData.city,
+            type: formData.restaurantType,
+            isPureVeg: formData.restaurantType === "veg",
+            cuisines: combinedCuisines,
+            openingTime: formData.openingTime,
+            closingTime: formData.closingTime,
+            ...(formData.avgPreparationTimeMinutes
+              ? {
+                  avgPreparationTimeMinutes: Number(
+                    formData.avgPreparationTimeMinutes,
+                  ),
+                  deliveryTime: Number(formData.avgPreparationTimeMinutes),
+                }
+              : {}),
+            ...(formData.minOrderValue
+              ? {
+                  minOrderValue: Number(formData.minOrderValue),
+                  minimumOrder: Number(formData.minOrderValue),
+                }
+              : {}),
+            ...(formData.coverImage
+              ? { coverImage: formData.coverImage }
+              : {}),
+            ...(formData.menuFile
+              ? {
+                  menuFile: formData.menuFile,
+                  menuFileName: formData.menuFileName,
+                  menuFileType: formData.menuFileType,
+                }
+              : {}),
+            status: "pending_approval",
+          };
+
     try {
-      const response = await createPartnerRegistration(formData).unwrap();
+      const response = await createPartnerRegistration(payload).unwrap();
       if (response?.data?.trackingId || response?.data?.id) {
         generatedId = response.data.trackingId || response.data.id;
       }
@@ -350,7 +545,7 @@ export const RegistrationPage: React.FC = () => {
                           )}
                         </div>
                         <p className="text-[11px] text-slate-500 truncate">
-                          Bike, Scooter or EV Delivery Courier
+                          Bike, Scooter, EV or Cycle
                         </p>
                       </div>
                     </button>
@@ -472,7 +667,7 @@ export const RegistrationPage: React.FC = () => {
                           {formData.city}
                         </span>
                       </div>
-                      <div className="flex items-start justify-between">
+                      <div className="flex items-start justify-between border-b border-slate-100 pb-2">
                         <span className="text-slate-500 font-medium">
                           Address
                         </span>
@@ -480,6 +675,161 @@ export const RegistrationPage: React.FC = () => {
                           {formData.address}
                         </span>
                       </div>
+                      {formData.partnerType === "restaurant" && (
+                        <>
+                          {formData.restaurantName && (
+                            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                              <span className="text-slate-500 font-medium">
+                                Restaurant Name
+                              </span>
+                              <span className="font-bold text-slate-900">
+                                {formData.restaurantName}
+                              </span>
+                            </div>
+                          )}
+                          {formData.restaurantType && (
+                            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                              <span className="text-slate-500 font-medium">
+                                Food Type
+                              </span>
+                              <span className="font-bold text-slate-900">
+                                {formData.restaurantType === "veg"
+                                  ? "Pure Veg"
+                                  : formData.restaurantType === "non_veg"
+                                    ? "Non-Veg"
+                                    : "Both Veg & Non-Veg"}
+                              </span>
+                            </div>
+                          )}
+                          <div className="flex items-start justify-between border-b border-slate-100 pb-2">
+                            <span className="text-slate-500 font-medium">
+                              Cuisines
+                            </span>
+                            <span className="font-bold text-slate-900 text-right max-w-[220px]">
+                              {Array.from(
+                                new Set([
+                                  ...(formData.cuisines || []),
+                                  ...(formData.customCuisine || "")
+                                    .split(",")
+                                    .map((c) => c.trim())
+                                    .filter(Boolean),
+                                ]),
+                              ).join(", ") || "—"}
+                            </span>
+                          </div>
+                          <div
+                            className={`flex items-center justify-between ${
+                              formData.coverImage || formData.menuFile
+                                ? "border-b border-slate-100 pb-2"
+                                : ""
+                            }`}
+                          >
+                            <span className="text-slate-500 font-medium">
+                              Hours
+                            </span>
+                            <span className="font-mono font-bold text-slate-900">
+                              {formData.openingTime || "—"} –{" "}
+                              {formData.closingTime || "—"}
+                            </span>
+                          </div>
+                          {formData.coverImage && (
+                            <div
+                              className={`flex items-center justify-between ${
+                                formData.menuFile
+                                  ? "border-b border-slate-100 pb-2"
+                                  : ""
+                              }`}
+                            >
+                              <span className="text-slate-500 font-medium">
+                                Cover Banner
+                              </span>
+                              <span className="font-bold text-slate-900">
+                                Uploaded
+                              </span>
+                            </div>
+                          )}
+                          {formData.menuFile && (
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-slate-500 font-medium shrink-0">
+                                Menu
+                              </span>
+                              <span className="font-bold text-slate-900 truncate max-w-[220px]">
+                                {formData.menuFileName || "Uploaded"}
+                              </span>
+                            </div>
+                          )}
+                        </>
+                      )}
+                      {formData.partnerType === "delivery" && (
+                        <>
+                          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span className="text-slate-500 font-medium">
+                              Vehicle Type
+                            </span>
+                            <span className="font-bold text-slate-900">
+                              {formData.vehicleType === "bike"
+                                ? "Motorcycle / Bike"
+                                : formData.vehicleType === "scooter"
+                                  ? "Scooter"
+                                  : formData.vehicleType === "ev"
+                                    ? "Electric Scooter / EV"
+                                    : formData.vehicleType === "cycle"
+                                      ? "Bicycle / Cycle"
+                                      : "—"}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span className="text-slate-500 font-medium">
+                              Own Vehicle
+                            </span>
+                            <span className="font-bold text-slate-900">
+                              {formData.hasOwnVehicle === "yes" ? "Yes" : "No"}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span className="text-slate-500 font-medium">
+                              Driving License
+                            </span>
+                            <span className="font-bold text-slate-900">
+                              {formData.hasLicense === "yes"
+                                ? formData.licenseNumber?.trim()
+                                  ? `Yes (${formData.licenseNumber.trim()})`
+                                  : "Yes"
+                                : "No"}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span className="text-slate-500 font-medium">
+                              Preferred Hours
+                            </span>
+                            <span className="font-bold text-slate-900">
+                              {formData.preferredShift === "full-time"
+                                ? "Full-time"
+                                : formData.preferredShift === "part-time"
+                                  ? "Part-time (Peak hours)"
+                                  : formData.preferredShift === "weekends"
+                                    ? "Weekends only"
+                                    : "—"}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span className="text-slate-500 font-medium">
+                              Android Smartphone
+                            </span>
+                            <span className="font-bold text-slate-900">
+                              {formData.hasSmartphone === "yes" ? "Yes" : "No"}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-slate-500 font-medium">
+                              18 Years or Older
+                            </span>
+                            <span className="font-bold text-slate-900">
+                              {formData.isAdult === "yes" ? "Yes" : "No"}
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </div>
 
                     {/* What happens next alert */}
@@ -501,14 +851,9 @@ export const RegistrationPage: React.FC = () => {
                         type="button"
                         onClick={() => {
                           setSubmissionSuccess(false);
-                          setFormData({
-                            partnerType: "restaurant",
-                            fullName: "",
-                            phone: "",
-                            email: "",
-                            city: "Birgunj (Madhesh Province)",
-                            address: "",
-                          });
+                          setFormData(initialFormState(formData.partnerType));
+                          setErrors({});
+                          setTouched({});
                         }}
                         className="px-6 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
                       >
@@ -774,6 +1119,371 @@ export const RegistrationPage: React.FC = () => {
                           </motion.p>
                         )}
                       </div>
+
+                      {/* Delivery Partner Vehicle & Eligibility Details */}
+                      {formData.partnerType === "delivery" && (
+                        <div className="sm:col-span-2 pt-4 mt-2 border-t border-slate-200/80 space-y-5">
+                          <div>
+                            <h4 className="text-sm font-bold text-slate-900 font-display">
+                              Vehicle &amp; Eligibility Details
+                            </h4>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                              Tell us how you plan to deliver so our team can
+                              match you with the right role.
+                            </p>
+                          </div>
+
+                          {/* Vehicle Type */}
+                          <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono mb-2">
+                              Vehicle Type *
+                            </label>
+                            <div
+                              className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+                              role="radiogroup"
+                              aria-label="Vehicle Type"
+                            >
+                              {[
+                                { value: "bike", label: "Motorcycle / Bike" },
+                                { value: "scooter", label: "Scooter" },
+                                { value: "ev", label: "Electric / EV" },
+                                { value: "cycle", label: "Bicycle / Cycle" },
+                              ].map((option) => {
+                                const selected =
+                                  formData.vehicleType === option.value;
+                                return (
+                                  <button
+                                    key={option.value}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={selected}
+                                    onClick={() => {
+                                      setTouched((prev) => ({
+                                        ...prev,
+                                        vehicleType: true,
+                                      }));
+                                      handleChange("vehicleType", option.value);
+                                    }}
+                                    className={`px-3 py-2.5 rounded-xl border text-xs font-semibold transition-colors text-center cursor-pointer ${
+                                      selected
+                                        ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                                    }`}
+                                    id={`rider-vehicle-${option.value}`}
+                                  >
+                                    {option.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                            {touched.vehicleType && errors.vehicleType && (
+                              <p className="text-xs text-rose-600 mt-1.5 flex items-center gap-1 font-medium">
+                                <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                                <span>{errors.vehicleType}</span>
+                              </p>
+                            )}
+                          </div>
+
+                          {/* Own Vehicle & Driving License */}
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono mb-2">
+                                Do you have your own vehicle? *
+                              </label>
+                              <div
+                                className="grid grid-cols-2 gap-2.5"
+                                role="radiogroup"
+                                aria-label="Own vehicle"
+                              >
+                                {[
+                                  { value: "yes", label: "Yes, I do" },
+                                  { value: "no", label: "No" },
+                                ].map((option) => {
+                                  const selected =
+                                    formData.hasOwnVehicle === option.value;
+                                  return (
+                                    <button
+                                      key={option.value}
+                                      type="button"
+                                      role="radio"
+                                      aria-checked={selected}
+                                      onClick={() => {
+                                        setTouched((prev) => ({
+                                          ...prev,
+                                          hasOwnVehicle: true,
+                                        }));
+                                        handleChange(
+                                          "hasOwnVehicle",
+                                          option.value,
+                                        );
+                                      }}
+                                      className={`px-3 py-2.5 rounded-xl border text-xs font-semibold transition-colors text-center cursor-pointer ${
+                                        selected
+                                          ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                                      }`}
+                                      id={`rider-own-vehicle-${option.value}`}
+                                    >
+                                      {option.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              {touched.hasOwnVehicle &&
+                                errors.hasOwnVehicle && (
+                                  <p className="text-xs text-rose-600 mt-1.5 flex items-center gap-1 font-medium">
+                                    <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                                    <span>{errors.hasOwnVehicle}</span>
+                                  </p>
+                                )}
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono mb-2">
+                                Do you have a driving license? *
+                              </label>
+                              <div
+                                className="grid grid-cols-2 gap-2.5"
+                                role="radiogroup"
+                                aria-label="Driving license"
+                              >
+                                {[
+                                  { value: "yes", label: "Yes, I have one" },
+                                  { value: "no", label: "No" },
+                                ].map((option) => {
+                                  const selected =
+                                    formData.hasLicense === option.value;
+                                  return (
+                                    <button
+                                      key={option.value}
+                                      type="button"
+                                      role="radio"
+                                      aria-checked={selected}
+                                      onClick={() => {
+                                        setTouched((prev) => ({
+                                          ...prev,
+                                          hasLicense: true,
+                                        }));
+                                        handleChange(
+                                          "hasLicense",
+                                          option.value,
+                                        );
+                                      }}
+                                      className={`px-3 py-2.5 rounded-xl border text-xs font-semibold transition-colors text-center cursor-pointer ${
+                                        selected
+                                          ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                                      }`}
+                                      id={`rider-license-${option.value}`}
+                                    >
+                                      {option.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              {touched.hasLicense && errors.hasLicense && (
+                                <p className="text-xs text-rose-600 mt-1.5 flex items-center gap-1 font-medium">
+                                  <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                                  <span>{errors.hasLicense}</span>
+                                </p>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Contextual license number or guidance */}
+                          {formData.hasLicense === "yes" && (
+                            <div>
+                              <label
+                                htmlFor="partner-license-number-input"
+                                className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono mb-1.5"
+                              >
+                                Driving License Number (Optional)
+                              </label>
+                              <input
+                                type="text"
+                                value={formData.licenseNumber || ""}
+                                onChange={(e) =>
+                                  handleChange("licenseNumber", e.target.value)
+                                }
+                                placeholder="e.g., 01-06-00123456"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm font-mono focus:border-[#fe3c5b] focus:ring-2 focus:ring-[#fe3c5b]/20 focus:outline-hidden transition-all"
+                                id="partner-license-number-input"
+                              />
+                            </div>
+                          )}
+
+                          {formData.hasLicense === "no" &&
+                            (formData.vehicleType === "bike" ||
+                              formData.vehicleType === "scooter") && (
+                              <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 leading-relaxed">
+                                A valid driving license is required for
+                                motorcycle or scooter deliveries. You can still
+                                submit your application and our team will let
+                                you know about other options such as cycle
+                                delivery.
+                              </p>
+                            )}
+
+                          {/* Preferred Shift */}
+                          <div>
+                            <label
+                              htmlFor="partner-shift-select"
+                              className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono mb-1.5"
+                            >
+                              Preferred Work Hours *
+                            </label>
+                            <select
+                              value={formData.preferredShift || ""}
+                              onChange={(e) => {
+                                setTouched((prev) => ({
+                                  ...prev,
+                                  preferredShift: true,
+                                }));
+                                handleChange("preferredShift", e.target.value);
+                              }}
+                              onBlur={() => handleBlur("preferredShift")}
+                              className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-hidden ${
+                                getFieldFeedback(
+                                  "preferredShift",
+                                  formData.preferredShift,
+                                ).inputClass
+                              }`}
+                              id="partner-shift-select"
+                            >
+                              <option value="">Select preferred hours</option>
+                              <option value="full-time">Full-time</option>
+                              <option value="part-time">
+                                Part-time (Lunch / Dinner peak hours)
+                              </option>
+                              <option value="weekends">Weekends only</option>
+                            </select>
+                            {touched.preferredShift &&
+                              errors.preferredShift && (
+                                <p className="text-xs text-rose-600 mt-1.5 flex items-center gap-1 font-medium">
+                                  <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                                  <span>{errors.preferredShift}</span>
+                                </p>
+                              )}
+                          </div>
+
+                          {/* Smartphone & Age Eligibility */}
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono mb-2">
+                                Android smartphone with GPS? *
+                              </label>
+                              <div
+                                className="grid grid-cols-2 gap-2.5"
+                                role="radiogroup"
+                                aria-label="Android smartphone with GPS"
+                              >
+                                {[
+                                  { value: "yes", label: "Yes" },
+                                  { value: "no", label: "No" },
+                                ].map((option) => {
+                                  const selected =
+                                    formData.hasSmartphone === option.value;
+                                  return (
+                                    <button
+                                      key={option.value}
+                                      type="button"
+                                      role="radio"
+                                      aria-checked={selected}
+                                      onClick={() => {
+                                        setTouched((prev) => ({
+                                          ...prev,
+                                          hasSmartphone: true,
+                                        }));
+                                        handleChange(
+                                          "hasSmartphone",
+                                          option.value,
+                                        );
+                                      }}
+                                      className={`px-3 py-2.5 rounded-xl border text-xs font-semibold transition-colors text-center cursor-pointer ${
+                                        selected
+                                          ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                                      }`}
+                                      id={`rider-smartphone-${option.value}`}
+                                    >
+                                      {option.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              {touched.hasSmartphone &&
+                                errors.hasSmartphone && (
+                                  <p className="text-xs text-rose-600 mt-1.5 flex items-center gap-1 font-medium">
+                                    <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                                    <span>{errors.hasSmartphone}</span>
+                                  </p>
+                                )}
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-mono mb-2">
+                                Are you 18 years or older? *
+                              </label>
+                              <div
+                                className="grid grid-cols-2 gap-2.5"
+                                role="radiogroup"
+                                aria-label="18 years or older"
+                              >
+                                {[
+                                  { value: "yes", label: "Yes" },
+                                  { value: "no", label: "No" },
+                                ].map((option) => {
+                                  const selected =
+                                    formData.isAdult === option.value;
+                                  return (
+                                    <button
+                                      key={option.value}
+                                      type="button"
+                                      role="radio"
+                                      aria-checked={selected}
+                                      onClick={() => {
+                                        setTouched((prev) => ({
+                                          ...prev,
+                                          isAdult: true,
+                                        }));
+                                        handleChange("isAdult", option.value);
+                                      }}
+                                      className={`px-3 py-2.5 rounded-xl border text-xs font-semibold transition-colors text-center cursor-pointer ${
+                                        selected
+                                          ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                                      }`}
+                                      id={`rider-adult-${option.value}`}
+                                    >
+                                      {option.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              {touched.isAdult && errors.isAdult && (
+                                <p className="text-xs text-rose-600 mt-1.5 flex items-center gap-1 font-medium">
+                                  <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                                  <span>{errors.isAdult}</span>
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Restaurant Partner Onboarding Details */}
+                      {formData.partnerType === "restaurant" && (
+                        <RestaurantOnboardingFields
+                          formData={formData}
+                          errors={errors}
+                          touched={touched}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                          onTouchField={(field) =>
+                            setTouched((prev) => ({ ...prev, [field]: true }))
+                          }
+                        />
+                      )}
                     </div>
 
                     {/* How It Works Callout */}
@@ -787,10 +1497,11 @@ export const RegistrationPage: React.FC = () => {
                         </p>
                         <p>
                           After submitting, our onboarding team in Birgunj will
-                          call you to confirm your details. We'll collect any
-                          remaining information (such as your menu for
-                          restaurants or vehicle details for couriers) and
-                          activate your account.
+                          call you to confirm your details. We'll finalize the
+                          remaining items (such as exact map pin, menu setup,
+                          commission, bank details, and verification documents
+                          for restaurants, or citizenship and bluebook for
+                          riders) and activate your account.
                         </p>
                       </div>
                     </div>

@@ -1,4 +1,4 @@
-import { Restaurant, MenuItem, EcosystemNode, AdminRole } from "../types";
+import { Restaurant, MenuItem } from "../types";
 export { TOEATO_INFO, CONTACT_INFO } from "../config/contactInfo";
 
 export const PLATFORM_STATS = {
@@ -27,8 +27,8 @@ export const PLATFORM_STATS = {
     count: 150,
     label: "Verified Restaurants",
     suffix: "+",
-    subtext: "Verified cloud kitchens, local hubs & casual dining",
-    growth: "100% KOT accuracy",
+    subtext: "Verified local kitchens, cafes & casual dining",
+    growth: "Local partner kitchens",
   },
   citiesServed: {
     count: 2,
@@ -41,15 +41,15 @@ export const PLATFORM_STATS = {
     count: 20,
     label: "Active Couriers",
     suffix: "+",
-    subtext: "Dedicated delivery partners with GPS telemetry",
-    growth: "Prompt COD payouts",
+    subtext: "Dedicated local delivery partners",
+    growth: "Weekly payouts",
   },
   avgDeliveryMinutes: {
     count: 21.4,
-    label: "Avg Delivery ETA",
+    label: "Avg Delivery Time",
     suffix: " mins",
-    subtext: "From wok confirmation to doorstep delivery handover",
-    growth: "< 38s dispatch latency",
+    subtext: "From order confirmation to doorstep handover",
+    growth: "Reliable local delivery",
   },
 };
 
@@ -200,203 +200,4 @@ export const SAMPLE_MENU: MenuItem[] = [
       "Slow-simmered Ilam orthodox tea infused with fresh cardamom, cloves, and ginger.",
     rating: 4.8,
   },
-];
-
-export const ECOSYSTEM_NODES: EcosystemNode[] = [
-  {
-    id: "customer",
-    label: "1. Customer Discovery",
-    subtitle: "Mobile App & Web Storefront",
-    description:
-      "Diners explore nearby verified kitchens, filter dietary preferences (Veg/Non-veg), customize dishes, and review transparent delivery ETAs.",
-    role: "Customer",
-    icon: "Smartphone",
-    details: [
-      "Live GPS geolocation radius",
-      "Veg / Non-veg culinary filtering",
-      "Saved multi-address book",
-      "Instant checkout via COD & digital pay",
-    ],
-    metric: "< 2.4s search latency",
-  },
-  {
-    id: "restaurant",
-    label: "2. Kitchen Order Ticket (KOT)",
-    subtitle: "Partner Portal & Tablet Dispatch",
-    description:
-      "The kitchen receives instant acoustic alerts, reviews item modifications, and confirms preparation time (15–30 mins).",
-    role: "Restaurant",
-    icon: "Store",
-    details: [
-      "One-touch order acceptance",
-      "Real-time item 86/out-of-stock toggle",
-      "Kitchen preparation timer sync",
-      "Direct merchant support hotline",
-    ],
-    metric: "98.6% confirmation rate",
-  },
-  {
-    id: "payment",
-    label: "3. Secure Payment Gateway",
-    subtitle: "Automated Escrow & Ledger",
-    description:
-      "Robust transaction verification supporting Cash on Delivery (COD), dynamic digital vouchers, and instant commission deduction.",
-    role: "Platform",
-    icon: "CreditCard",
-    details: [
-      "Cash on Delivery reconciliations",
-      "Custom promotional voucher codes",
-      "Automated merchant fee netting",
-      "Tamper-proof financial ledger",
-    ],
-    metric: "100% audit logging",
-  },
-  {
-    id: "dispatch",
-    label: "4. Intelligent Rider Dispatch",
-    subtitle: "Proximity & Workload Allocation",
-    description:
-      "Algorithms calculate optimal rider availability based on kitchen prep progress, street traffic, and pickup coordinates.",
-    role: "Rider",
-    icon: "Zap",
-    details: [
-      "Predictive prep-completion dispatch",
-      "Battery-efficient background GPS tracking",
-      "Rider proximity grouping",
-      "Automated backup rider fallback",
-    ],
-    metric: "< 45s assignment speed",
-  },
-  {
-    id: "tracking",
-    label: "5. Real-Time Telemetry",
-    subtitle: "Live Map & Status Milestones",
-    description:
-      "End-to-end milestone sync: Order Placed → Restaurant Confirmed → Rider Accepted → Order Picked Up → Delivered.",
-    role: "Platform",
-    icon: "Navigation",
-    details: [
-      "Real-time scooter vector animation",
-      "Turn-by-turn routing instructions",
-      "Direct masked caller bridge",
-      "Push notification alerts at each stage",
-    ],
-    metric: "Sub-second SSE telemetry",
-  },
-  {
-    id: "settlement",
-    label: "6. Settlement & Payouts",
-    subtitle: "SalaryPayments & Merchant Payouts",
-    description:
-      "Automated bi-weekly/monthly merchant remittances and rider salary disbursements with full earnings transparency.",
-    role: "Admin",
-    icon: "Banknote",
-    details: [
-      "Rider monthly salary & distance fee logs",
-      "Restaurant net sales statement exports",
-      "Deduction and TDS tax summaries",
-      "Automated bank clearing files",
-    ],
-    metric: "Zero remittance delay",
-  },
-  {
-    id: "analytics",
-    label: "7. BI Analytics & Expansion",
-    subtitle: "Central Operations Control",
-    description:
-      "Operations managers monitor hourly order volumes, kitchen bottlenecks, rider idle times, and city-wide performance.",
-    role: "Admin",
-    icon: "BarChart3",
-    details: [
-      "Hourly order volume curve analysis",
-      "Cuisine demand vs supply heatmap",
-      "Customer retention and repeat cohorts",
-      "Delivery partner safety & scorecards",
-    ],
-    metric: "Real-time data warehouse",
-  },
-];
-
-export const ADMIN_ROLES: AdminRole[] = [
-  {
-    key: "super_admin",
-    label: "Super Admin",
-    color: "#fe3c5b",
-    permissions: [
-      "Full platform control",
-      "System credentials & DB",
-      "Financial payouts release",
-      "Global city configuration",
-    ],
-    description:
-      "Complete administrative authority over multi-city infrastructure, platform configs, and executive audit trails.",
-  },
-  {
-    key: "operations_admin",
-    label: "Operations Admin",
-    color: "#1e88e5",
-    permissions: [
-      "Live order monitor",
-      "Manual dispatch override",
-      "Rider duty scheduling",
-      "City-wide queue balancing",
-    ],
-    description:
-      "Oversees daily dispatch SLAs, resolves delivery bottlenecks, and coordinates peak-hour logistical readiness.",
-  },
-  {
-    key: "restaurant_manager",
-    label: "Restaurant Manager",
-    color: "#43a047",
-    permissions: [
-      "Merchant onboarding",
-      "Menu catalog approvals",
-      "Opening hours audits",
-      "Quality & hygiene rating review",
-    ],
-    description:
-      "Partners directly with restaurant owners to optimize menus, expand offerings, and verify operational compliance.",
-  },
-  {
-    key: "finance_admin",
-    label: "Finance & Payouts Admin",
-    color: "#fb8c00",
-    permissions: [
-      "Salary payments approval",
-      "Restaurant settlements",
-      "COD reconciliation",
-      "Commission reports",
-    ],
-    description:
-      "Audits daily cash-on-delivery flows, schedules rider payouts, and processes merchant bank transfers.",
-  },
-  {
-    key: "support_admin",
-    label: "Customer & Rider Support",
-    color: "#8b5cf6",
-    permissions: [
-      "Ticket triage",
-      "Order cancellation handling",
-      "Address updates",
-      "Refund authorization",
-    ],
-    description:
-      "Provides rapid assistance to customers and riders during active deliveries, ensuring high satisfaction.",
-  },
-];
-
-export const HOURLY_STATS = [
-  { hour: "10 AM", orders: 120, label: "Early Cravings" },
-  { hour: "11 AM", orders: 260, label: "Pre-Lunch" },
-  { hour: "12 PM", orders: 680, label: "Peak Lunch Rush" },
-  { hour: "1 PM", orders: 840, label: "Heavy Lunch" },
-  { hour: "2 PM", orders: 490, label: "Post-Lunch" },
-  { hour: "3 PM", orders: 210, label: "Tea & Snacks" },
-  { hour: "4 PM", orders: 350, label: "Evening Snacks" },
-  { hour: "5 PM", orders: 480, label: "Momo Hour" },
-  { hour: "6 PM", orders: 620, label: "Pre-Dinner" },
-  { hour: "7 PM", orders: 940, label: "Peak Dinner" },
-  { hour: "8 PM", orders: 1080, label: "Super Peak" },
-  { hour: "9 PM", orders: 750, label: "Late Dinner" },
-  { hour: "10 PM", orders: 320, label: "Night Owl" },
 ];

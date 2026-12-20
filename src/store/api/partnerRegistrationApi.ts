@@ -13,6 +13,13 @@ export interface PartnerRegistrationResponse {
     email: string;
     city: string;
     address?: string;
+    vehicleType?: string;
+    hasLicense?: string;
+    licenseNumber?: string;
+    hasOwnVehicle?: string;
+    preferredShift?: string;
+    hasSmartphone?: string;
+    isAdult?: string;
     status: string;
     createdAt?: string;
   };

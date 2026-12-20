@@ -1,5 +1,9 @@
 export type PartnerRole = "rider" | "restaurant" | "delivery";
 export type PartnerType = "restaurant" | "delivery";
+export type RiderVehicleType = "bike" | "scooter" | "ev" | "cycle";
+export type YesNoOption = "yes" | "no";
+export type RiderWorkShift = "full-time" | "part-time" | "weekends";
+export type RestaurantFoodType = "veg" | "non_veg" | "both";
 
 export interface PartnerFormData {
   partnerType: PartnerType;
@@ -8,6 +12,31 @@ export interface PartnerFormData {
   email: string;
   city: string;
   address: string;
+  // Delivery partner fields
+  vehicleType?: RiderVehicleType | "";
+  hasLicense?: YesNoOption | "";
+  licenseNumber?: string;
+  hasOwnVehicle?: YesNoOption | "";
+  preferredShift?: RiderWorkShift | "";
+  hasSmartphone?: YesNoOption | "";
+  isAdult?: YesNoOption | "";
+  // Restaurant partner fields (mapped to canonical Restaurant interface on submit)
+  restaurantName?: string;
+  restaurantDescription?: string;
+  restaurantMobile?: string;
+  street?: string;
+  restaurantType?: RestaurantFoodType | "";
+  cuisines?: string[];
+  customCuisine?: string;
+  openingTime?: string;
+  closingTime?: string;
+  avgPreparationTimeMinutes?: string;
+  minOrderValue?: string;
+  coverImage?: string;
+  coverImageFileName?: string;
+  menuFile?: string;
+  menuFileName?: string;
+  menuFileType?: string;
 }
 
 export type RiderFormData = PartnerFormData;

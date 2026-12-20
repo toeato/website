@@ -1,6 +1,6 @@
 {
-  "name": "Toeato — Food Delivery & Restaurant Platform",
-  "description": "Comprehensive food delivery software and restaurant management platform featuring kitchen order ticketing (KOT), automated courier dispatch, and multi-unit administrative telemetry.",
+  "name": "Toeato — Local Food Delivery in Nepal",
+  "description": "Toeato connects local diners, neighborhood restaurants, and delivery riders across Nepal with simple mobile and web ordering, Cash on Delivery, and digital wallets.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

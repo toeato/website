@@ -120,9 +120,10 @@ function apiDevMiddleware(): Plugin {
             body += chunk;
           });
           req.on("end", () => {
+            let parsed: Record<string, any> = {};
             let role = "rider";
             try {
-              const parsed = JSON.parse(body || "{}");
+              parsed = JSON.parse(body || "{}");
               if (parsed.partnerType) role = parsed.partnerType;
               else if (parsed.role) role = parsed.role;
             } catch {}
@@ -138,7 +139,52 @@ function apiDevMiddleware(): Plugin {
                   id: trackingId,
                   trackingId,
                   partnerType: role,
-                  status: "pending",
+                  fullName: parsed.fullName,
+                  phone: parsed.phone,
+                  email: parsed.email,
+                  city: parsed.city,
+                  address: parsed.address,
+                  ...(role === "delivery" || role === "rider"
+                    ? {
+                        vehicleType: parsed.vehicleType,
+                        hasLicense: parsed.hasLicense,
+                        licenseNumber: parsed.licenseNumber,
+                        hasOwnVehicle: parsed.hasOwnVehicle,
+                        preferredShift: parsed.preferredShift,
+                        hasSmartphone: parsed.hasSmartphone,
+                        isAdult: parsed.isAdult,
+                      }
+                    : {
+                        name: parsed.name,
+                        description: parsed.description,
+                        ownerName: parsed.ownerName || parsed.fullName,
+                        ownerMobile: parsed.ownerMobile || parsed.phone,
+                        ownerEmail: parsed.ownerEmail || parsed.email,
+                        mobile: parsed.mobile || parsed.phone,
+                        street: parsed.street,
+                        type: parsed.type,
+                        isPureVeg: parsed.isPureVeg,
+                        cuisines: parsed.cuisines,
+                        openingTime: parsed.openingTime,
+                        closingTime: parsed.closingTime,
+                        avgPreparationTimeMinutes:
+                          parsed.avgPreparationTimeMinutes,
+                        deliveryTime: parsed.deliveryTime,
+                        minOrderValue: parsed.minOrderValue,
+                        minimumOrder: parsed.minimumOrder,
+                        ...(parsed.coverImage
+                          ? { coverImage: parsed.coverImage }
+                          : {}),
+                        ...(parsed.menuFile
+                          ? {
+                              menuFile: parsed.menuFile,
+                              menuFileName: parsed.menuFileName,
+                              menuFileType: parsed.menuFileType,
+                            }
+                          : {}),
+                      }),
+                  status:
+                    role === "restaurant" ? "pending_approval" : "pending",
                   createdAt: new Date().toISOString(),
                 },
                 timestamp: new Date().toISOString(),
@@ -231,17 +277,16 @@ function apiDevMiddleware(): Plugin {
                 query.includes("restaurant") ||
                 query.includes("merchant") ||
                 query.includes("kitchen") ||
-                query.includes("kot") ||
                 query.includes("menu")
               ) {
-                reply = `### Onboarding Your Restaurant on Toeato 🍳\n\n• **Zero Listing Fee**: 100% free signup with 0 NPR listing charges.\n• **Complimentary Menu Digitization**: Send us photos of your paper menu and we digitize every dish.\n• **Kitchen Order Ticketing (KOT)**: High-decibel audio chimes alert chefs, and prep dials (15m, 20m, 35m) sync with rider arrival.\n• **Weekly Bank Deposits**: Automated settlement to any commercial bank in Nepal (Nabil, Global IME, NIC Asia, etc.).\n\nRegister in under 3 minutes at **/register?role=restaurant**!`;
+                reply = `### Onboarding Your Restaurant on Toeato 🍳\n\n• **Zero Listing Fee**: Free signup with 0 NPR listing charges.\n• **Menu Setup Help**: Send us photos of your paper menu and our team helps list your dishes.\n• **Easy Order Management**: Accept orders on any standard Android phone, tablet, or browser.\n• **Weekly Bank Deposits**: Clear weekly payouts to Nepali commercial banks.\n\nRegister online at **/register?role=restaurant**!`;
               } else if (
                 query.includes("app") ||
                 query.includes("download") ||
                 query.includes("ios") ||
                 query.includes("android")
               ) {
-                reply = `### Toeato Mobile Applications 📱\n\n• **Toeato Food Discovery App**: Available for **Android (Google Play Store)** and **iOS (App Store)** with real-time GPS courier tracking and multi-gateway payments (COD, eSewa, Khalti, Fonepay).\n• **KOT Tablet OS**: Industrial-grade restaurant tablet suite for rapid order acceptance and instant 86/sold-out menu toggling.\n• **Courier App**: Turn-by-turn geospatial dispatch and instant earnings ledger for riders.`;
+                reply = `### Toeato Mobile Applications 📱\n\n• **Toeato Customer App**: Available on **Android (Google Play Store)**, **iOS (App Store)**, and web (**app.toeato.com**) with Cash on Delivery, eSewa, Khalti, ConnectIPS, and Fonepay.\n• **Restaurant Partner Portal**: Manage menus, availability, and incoming orders from any phone, tablet, or browser.\n• **Rider App**: Flexible delivery shifts and clear weekly earnings for riders.`;
               } else if (
                 query.includes("team") ||
                 query.includes("founder") ||

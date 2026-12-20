@@ -145,29 +145,6 @@ input:disabled {
     linear-gradient(to bottom, rgba(56, 60, 94, 0.3) 1px, transparent 1px);
 }
 
-/* Custom KOT Ticket Perforated Shape */
-.shape-kot-ticket {
-  position: relative;
-  border-radius: 16px;
-}
-.shape-kot-ticket::before,
-.shape-kot-ticket::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #f8f9fd;
-  transform: translateY(-50%);
-}
-.shape-kot-ticket::before {
-  left: -7px;
-}
-.shape-kot-ticket::after {
-  right: -7px;
-}
-
 /* Hide all scrollbars globally across browsers while maintaining full scrolling */
 html,
 body,

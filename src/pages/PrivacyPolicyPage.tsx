@@ -128,8 +128,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                     .
                   </li>
                   <li>
-                    The Kitchen Order Ticketing (KOT) OS and Courier Delivery
-                    Dispatch interfaces.
+                    The Restaurant Partner Portal and Delivery Rider Mobile App.
                   </li>
                 </ul>
                 <p>
@@ -234,7 +233,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                     <div className="flex items-center gap-2 font-bold text-slate-900 text-xs uppercase tracking-wider font-mono">
                       <Smartphone className="w-4 h-4 text-[#fe3c5b]" />
-                      <span>D. Technical Telemetry</span>
+                      <span>D. Device &amp; Technical Data</span>
                     </div>
                     <ul className="space-y-1 text-xs text-slate-600">
                       <li>• Device manufacturer, model, and operating system</li>
@@ -265,8 +264,8 @@ export const PrivacyPolicyPage: React.FC = () => {
                       desc: "Transmitting order line-items to restaurant kitchens and dispatching the nearest courier to pick up and deliver the hot meal directly to your address.",
                     },
                     {
-                      title: "Real-Time Order Telemetry & Alerts",
-                      desc: "Sending acoustic push notifications and SMS updates regarding order confirmation, kitchen preparation dials (15m, 20m, 35m), and rider arrival.",
+                      title: "Order Status Notifications & Alerts",
+                      desc: "Sending push notifications and SMS updates regarding order confirmation, preparation estimates, and rider arrival.",
                     },
                     {
                       title: "Customer Support & Grievance Resolution",

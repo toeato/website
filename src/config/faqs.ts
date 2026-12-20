@@ -24,7 +24,7 @@ export const RESTAURANT_FAQS = [
   },
   {
     q: "What equipment does my kitchen need to receive orders?",
-    a: "Any standard Android smartphone, tablet, or web browser will run the Toeato Kitchen Order Ticketing (KOT) app. The app sounds high-volume acoustic chimes when new orders arrive, printing KOT slips or displaying preparation timers.",
+    a: "Any standard Android smartphone, tablet, or web browser works with the Toeato partner app. You can confirm incoming orders, share preparation times, and update item availability directly from the screen.",
   },
   {
     q: "How are customer payments and COD reconciled to our restaurant?",

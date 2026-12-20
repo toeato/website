@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { TOEATO_KNOWLEDGE_BASE, matchKnowledge } from "../data/toeatoKnowledge";
 import { useSendChatMessageMutation } from "../store/api/chatApi";
+import { CONTACT_INFO } from "../config/contactInfo";
 
 interface ChatMessage {
   id: string;
@@ -34,7 +35,7 @@ interface ChatMessage {
 const INITIAL_GREETING: ChatMessage = {
   id: "msg-welcome",
   role: "assistant",
-  content: `Namaste! 🙏 I'm your **Toeato AI Assistant**.\n\nI can answer anything about Toeato — our mission, leadership team, customer mobile app, Kitchen Order Ticketing (KOT), courier fleet, admin telemetry, and partner registration!\n\nPick a topic below or type any question:`,
+  content: `Namaste! I'm your **Toeato Assistant**.\n\nI can answer questions about Toeato — our mission, ordering on web or mobile, partner restaurant onboarding, delivery riders, and contact details.\n\nPick a topic below or type any question:`,
   timestamp: new Date().toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
@@ -264,7 +265,7 @@ export const ChatbotWidget: React.FC = () => {
       replyText = matched.answer;
     } else {
       // General comprehensive response
-      replyText = `Thank you for asking about **"${query}"**!\n\nToeato is Nepal’s premier food delivery platform and restaurant software ecosystem based in **Birgunj, Nepal**.\n\nHere are some of the most requested topics I can help you with right away:\n• **Rider Registration**: Requirements, per-trip rates, and weekly eSewa payouts.\n• **Restaurant Onboarding**: 0% listing fee, free menu digitization, and KOT tablet setups.\n• **Leadership & Team**: Our Birgunj operations hub and company mission.\n• **App Download**: Available on Google Play Store & iOS.\n\nClick any topic below or ask for more specific details!`;
+      replyText = `Thank you for asking about **"${query}"**!\n\nToeato is a local food delivery platform based in **${CONTACT_INFO.address.city}, ${CONTACT_INFO.address.country}**.\n\nHere are some helpful topics I can answer right away:\n• **Rider Registration**: Requirements, trip pay, and weekly eSewa payouts.\n• **Restaurant Onboarding**: Free signup, menu setup help, and weekly bank payouts.\n• **About Toeato**: Our local operations hub and mission.\n• **App Download**: Available on Google Play Store, App Store, and web.\n\nClick any topic below or ask a question!`;
       action = {
         text: "View Partner Portal",
         link: "/register",
@@ -325,8 +326,8 @@ export const ChatbotWidget: React.FC = () => {
                   <span>Ask Toeato AI</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-snug">
-                  Have questions about our team, KOT, or partner registration?
-                  Chat now!
+                  Have questions about ordering, our team, or partner
+                  registration? Chat now!
                 </p>
                 <div className="absolute right-6 -bottom-1.5 w-3 h-3 bg-white border-r border-b border-slate-200 transform rotate-45" />
               </motion.div>
@@ -634,7 +635,7 @@ export const ChatbotWidget: React.FC = () => {
                       ? "Toeato AI is writing..."
                       : isLoading
                       ? "Waiting for response..."
-                      : "Ask about team, KOT, registration..."
+                      : "Ask about ordering, team, registration..."
                   }
                   className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#fe3c5b]/20 focus:border-[#fe3c5b] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                   id="chatbot-input-field"

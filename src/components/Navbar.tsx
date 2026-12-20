@@ -366,10 +366,10 @@ export const Navbar: React.FC = () => {
                       <div className="space-y-2.5">
                         <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-slate-600 leading-snug">
                           <p className="font-semibold text-slate-800 mb-0.5 text-xs text-amber-800">
-                            Kitchen Order Ticketing (KOT)
+                            Restaurant Partner Portal
                           </p>
-                          Acoustic alert loops, prep time dials, and instant 86
-                          ingredient out-of-stock toggles.
+                          Accept incoming orders, update menus, and view weekly
+                          payouts from any phone, tablet, or browser.
                         </div>
                         <div className="grid grid-cols-2 gap-2 pt-1">
                           <a
@@ -588,8 +588,8 @@ export const Navbar: React.FC = () => {
                   {activeAppRole === "restaurant" && (
                     <div className="space-y-2 pt-1">
                       <p className="text-[11px] text-slate-600">
-                        Kitchen Order Ticketing (KOT) available on{" "}
-                        <strong>Web & Android Tablets</strong>.
+                        Manage restaurant orders on{" "}
+                        <strong>Web &amp; Android</strong>.
                       </p>
                       <div className="grid grid-cols-2 gap-2">
                         <a

@@ -16,21 +16,20 @@ export interface RouteSEOConfig {
 
 export const SEO_DATA: Record<string, RouteSEOConfig> = {
   "/": {
-    title: "Toeato — Food Delivery Software & Restaurant Management Platform",
+    title: "Toeato — Local Food Delivery in Nepal",
     description:
-      "Toeato is the comprehensive food delivery software and restaurant management platform. Featuring real-time kitchen order ticketing (KOT), courier dispatch algorithms, cash on delivery (COD) reconciliation, and operations management.",
+      "Toeato connects local diners, neighborhood restaurants, and delivery riders across Nepal with simple mobile and web ordering, Cash on Delivery, and digital wallets.",
     keywords:
-      "food delivery software, restaurant management platform, kitchen order ticketing system, KOT software, cloud kitchen POS, courier dispatch logistics, takeaway ordering system, food delivery platform Nepal, restaurant billing software, delivery fleet dispatch",
+      "Toeato, food delivery Nepal, order food online, local restaurants, delivery riders, Cash on Delivery, eSewa, Khalti",
     canonicalUrl: "https://toeato.com/",
-    ogTitle: "Toeato — Food Delivery Software & Restaurant Management Platform",
+    ogTitle: "Toeato — Local Food Delivery in Nepal",
     ogDescription:
-      "Empowering modern food delivery with specialized consumer mobile apps, kitchen tablet suites, smart courier dispatch, and real-time operations dashboards.",
+      "Order local meals online, list your restaurant for free, or deliver on a flexible schedule with Toeato.",
     ogImage: "https://toeato.com/og-image-platform.png",
     ogType: "website",
-    twitterTitle:
-      "Toeato — Food Delivery Software & Restaurant Management Platform",
+    twitterTitle: "Toeato — Local Food Delivery in Nepal",
     twitterDescription:
-      "Next-generation food delivery software and restaurant management platform for restaurants, couriers, and high-volume kitchens.",
+      "Simple food ordering and local delivery for diners, restaurants, and riders across Nepal.",
     structuredData: {
       "@context": "https://schema.org",
       "@graph": [
@@ -45,7 +44,7 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
           operatingSystem: "Web, Android, iOS",
           softwareVersion: "3.2.0",
           description:
-            "All-in-one food delivery software and restaurant management platform featuring customer ordering apps, kitchen order ticketing (KOT), automated courier dispatch, and multi-outlet administrative telemetry.",
+            "Toeato connects local diners, neighborhood restaurants, and delivery riders across Nepal with simple mobile and web ordering, Cash on Delivery, and digital wallets.",
           url: "https://toeato.com",
           aggregateRating: {
             "@type": "AggregateRating",
@@ -61,12 +60,10 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
             availability: "https://schema.org/InStock",
           },
           featureList: [
-            "Real-Time Kitchen Order Ticketing (KOT)",
-            "Automated Rider Proximity Dispatch Algorithm",
-            "Cash on Delivery (COD) & Wallet Payment Reconciliation",
-            "Live GPS Telemetry with Privacy Call Masking",
-            "Menu Catalog 86 Availability Toggle",
-            "Multi-Role Administrative Console & SalaryPayments Ledger",
+            "Online food ordering on Android, iOS, and Web",
+            "Cash on Delivery, eSewa, Khalti, ConnectIPS, and Fonepay",
+            "Restaurant partner onboarding with menu setup support",
+            "Flexible delivery rider shifts and weekly payouts",
           ],
         },
         {
@@ -151,50 +148,50 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
           mainEntity: [
             {
               "@type": "Question",
-              name: "What is Toeato and what platforms are supported for each user role?",
+              name: "What is Toeato and which apps are available?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Toeato is an end-to-end food delivery software and restaurant management platform. Platform availability is tailored for each stakeholder: Customer App & Web on Android, iOS, and app.toeato.com; Delivery Rider App on Android with proximity dispatch and turn-by-turn navigation; and Restaurant Suite on Web (dashboard.toeato.com) and Android tablets for kitchen order ticketing (KOT).",
+                text: "Toeato is a local food delivery service in Nepal. Customers can order via Android, iOS, or web at app.toeato.com. Restaurant partners manage orders on web or Android devices, and delivery riders use the Toeato Rider app on Android.",
               },
             },
             {
               "@type": "Question",
-              name: "How do restaurants receive and manage orders through Kitchen Order Ticketing (KOT)?",
+              name: "How do restaurants receive and manage incoming orders?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Restaurant partners use our dedicated kitchen tablet app (Android) or web portal. When a customer places an order, the terminal emits an acoustic chime. Chefs confirm orders with one tap, choose prep times (15, 20, or 35 minutes), and instantly 86 (mark sold-out) ingredients when supplies run low.",
+                text: "Restaurant partners receive new orders directly on their Android phone, tablet, or web browser. Staff can confirm orders, share estimated preparation times, and mark dishes unavailable anytime ingredients run out.",
               },
             },
             {
               "@type": "Question",
-              name: "How does the courier proximity dispatch algorithm work?",
+              name: "How are orders delivered to customers?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Toeato uses an automated geospatial dispatch algorithm that synchronizes the estimated stove completion time with rider GPS coordinates, assigning the closest active delivery courier just as the food is boxed, ensuring hot delivery and zero idle waiting.",
+                text: "Once a restaurant accepts an order and starts preparing the meal, a nearby Toeato delivery rider picks it up and brings it directly to the customer address.",
               },
             },
             {
               "@type": "Question",
-              name: "Does Toeato support Cash on Delivery (COD) in Nepal and how is cash reconciled?",
+              name: "What payment options does Toeato accept?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Yes, Cash on Delivery (COD) is natively supported alongside digital payments (eSewa, Khalti, ConnectIPS, Fonepay). Couriers collect cash at the customer doorstep, and all amounts are logged in real-time in the central operations database and reconciled systematically.",
+                text: "Toeato supports Cash on Delivery (COD) as well as digital payments including eSewa, Khalti, ConnectIPS, and Fonepay.",
               },
             },
             {
               "@type": "Question",
-              name: "How can a restaurant or cloud kitchen partner with Toeato in Birgunj and Madhesh Province?",
+              name: "How can a restaurant or cloud kitchen partner with Toeato?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Restaurants can apply through our online partner portal (toeato.com/register) or contact our local operations office in Birgunj. Our team helps onboard menus, configure Veg/Non-veg dietary tags, provide tablet training, and launch your kitchen with zero hardware lock-in.",
+                text: "Restaurants can apply online through toeato.com/register or contact our local team. Onboarding is free, and we help set up your menu and get started on any standard phone, tablet, or laptop.",
               },
             },
             {
               "@type": "Question",
-              name: "How are delivery couriers paid and what safety protections exist?",
+              name: "How are delivery riders paid?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Delivery partners earn transparent kilometer rates plus delivery incentives. Earnings are tracked in real-time in the rider app and settled on schedule. Couriers benefit from automated phone call masking to safeguard customer and rider privacy.",
+                text: "Delivery riders earn a base trip pay plus distance allowance, along with 100% of customer tips. Earnings are paid out weekly to eSewa, Khalti, or a Nepali bank account.",
               },
             },
           ],
@@ -241,23 +238,20 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
   },
 
   "/product": {
-    title:
-      "Food Delivery Software Suite & Restaurant Management Platform | Toeato",
+    title: "Product Overview | Toeato",
     description:
-      "Discover Toeato’s complete food delivery software suite: consumer ordering apps, kitchen order ticket (KOT) systems, courier dispatch logistics, and multi-unit restaurant management platforms.",
+      "Simple tools for diners, neighborhood restaurants, and delivery riders across Nepal.",
     keywords:
-      "food delivery software, restaurant management platform, kitchen KOT tablet, courier dispatch app, cloud kitchen order management, restaurant POS integration, food delivery software suite, live order tracking software",
+      "Toeato product, food ordering app, restaurant partner portal, delivery rider app, Nepal",
     canonicalUrl: "https://toeato.com/product",
-    ogTitle:
-      "Food Delivery Software Suite & Restaurant Management Platform | Toeato",
+    ogTitle: "Product Overview | Toeato",
     ogDescription:
-      "Explore four synchronized product suites: consumer ordering apps, kitchen KOT management, courier fleet routing, and enterprise analytics.",
+      "See how Toeato supports customers, restaurants, and delivery riders with simple mobile and web tools.",
     ogImage: "https://toeato.com/og-image-product.png",
     ogType: "website",
-    twitterTitle:
-      "Food Delivery Software Suite & Restaurant Management Platform | Toeato",
+    twitterTitle: "Product Overview | Toeato",
     twitterDescription:
-      "Four purpose-built software products engineered for diners, commercial kitchens, couriers, and restaurant operators.",
+      "Simple mobile and web ordering for diners, restaurants, and delivery riders.",
     structuredData: {
       "@context": "https://schema.org",
       "@graph": [
@@ -280,42 +274,42 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
           mainEntity: [
             {
               "@type": "Question",
-              name: "What is Toeato food delivery software?",
+              name: "What is Toeato?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Toeato is an end-to-end food delivery software and restaurant management platform. It combines mobile apps for consumers, a kitchen order ticketing (KOT) suite for restaurants, automated proximity-based courier dispatch, and an operations dashboard for centralized financial and order auditing.",
+                text: "Toeato is a local food delivery platform connecting diners, neighborhood restaurants, and delivery riders across 2 active cities in Nepal.",
               },
             },
             {
               "@type": "Question",
-              name: "How does the restaurant management platform handle kitchen order tickets (KOT)?",
+              name: "What device do restaurants need to accept orders?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Toeato provides a dedicated kitchen tablet suite with instant acoustic alerts for new orders, one-tap preparation timers (15, 20, 35 minutes), real-time 86/sold-out ingredient toggles, and direct order status transitions that automatically notify couriers and customers.",
+                text: "Any standard Android smartphone, tablet, or web browser works. Restaurants do not need to purchase proprietary hardware to get started.",
               },
             },
             {
               "@type": "Question",
-              name: "Does Toeato support Cash on Delivery (COD) in Nepal?",
+              name: "Does Toeato support Cash on Delivery (COD)?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Yes. Toeato was engineered from the ground up to support Cash on Delivery (COD) as well as digital wallets. Couriers reconcile doorstep cash collections systematically through our centralized SalaryPayments and COD ledger audit module.",
+                text: "Yes. Customers can pay with Cash on Delivery as well as eSewa, Khalti, ConnectIPS, and Fonepay.",
               },
             },
             {
               "@type": "Question",
-              name: "How does the courier dispatch algorithm assign delivery riders?",
+              name: "How do restaurants get paid for completed orders?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Our dispatch algorithm evaluates rider proximity, historical street travel speeds, kitchen prep completion times, and order volume to assign the closest active courier right as the meal leaves the stove, minimizing idle food waiting time.",
+                text: "Toeato sends clear weekly sales summaries and transfers payouts directly to the restaurant's registered commercial bank account.",
               },
             },
             {
               "@type": "Question",
-              name: "Can multi-branch restaurants synchronize menus across locations?",
+              name: "Can restaurants with more than one branch join?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Yes. The Toeato restaurant management platform supports enterprise multi-outlet chains with centralized master menu controls, localized pricing, branch-level kitchen terminals, and unified financial analytics.",
+                text: "Yes. Multi-branch restaurants can list each outlet on Toeato with its own menu, opening hours, and local delivery coverage.",
               },
             },
           ],
@@ -364,25 +358,25 @@ export const SEO_DATA: Record<string, RouteSEOConfig> = {
       "@graph": [
         {
           "@type": "Service",
-          name: "Restaurant Takeaway Growth & KOT Solution",
+          name: "Restaurant Partner Onboarding Solution",
           provider: {
             "@type": "Organization",
             name: CONTACT_INFO.company,
           },
-          serviceType: "Food Delivery Software for Restaurants",
+          serviceType: "Food Delivery for Restaurants",
           description:
-            "Empowering regional restaurants and cloud kitchens to accept online takeaway orders, automate kitchen ticketing, and receive predictable weekly bank settlements.",
+            "Helping local restaurants and kitchens accept online takeaway orders and receive regular weekly bank payouts.",
         },
         {
           "@type": "Service",
-          name: "Delivery Courier Fleet Management Solution",
+          name: "Local Delivery Rider Network",
           provider: {
             "@type": "Organization",
             name: CONTACT_INFO.company,
           },
-          serviceType: "Courier Logistics & Dispatch Software",
+          serviceType: "Food Delivery Courier Service",
           description:
-            "Battery-efficient courier dispatch application with transparent per-kilometer rates, turn-by-turn routing, and systematic SalaryPayments auditing.",
+            "Flexible delivery shifts with transparent per-kilometer pay, 100% tips, and weekly digital payouts.",
         },
         {
           "@type": "BreadcrumbList",
