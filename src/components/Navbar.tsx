@@ -86,17 +86,6 @@ export const Navbar: React.FC = () => {
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             <Link
-              to="/product"
-              className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
-                location.pathname === "/product"
-                  ? "text-[#fe3c5b] bg-[#fe3c5b]/5"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
-              }`}
-            >
-              Product
-            </Link>
-
-            <Link
               to="/about"
               className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
                 location.pathname === "/about"
@@ -285,7 +274,7 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100"
+                    className="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100 last:col-span-2 last:text-center"
                   >
                     {item.label}
                   </Link>

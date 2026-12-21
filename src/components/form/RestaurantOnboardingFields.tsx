@@ -300,21 +300,9 @@ export const RestaurantOnboardingFields: React.FC<
               </div>
             ) : (
               <p className="text-xs text-slate-500">
-                No preset categories found for this city. Enter your cuisines
-                below.
+                No preset categories found for this city.
               </p>
             )}
-            <input
-              id="restaurant-custom-cuisine-input"
-              type="text"
-              value={formData.customCuisine || ""}
-              onChange={(e) => {
-                onTouchField("cuisines");
-                onChange("customCuisine", e.target.value);
-              }}
-              placeholder="Other cuisines (comma-separated, e.g., Newari, South Indian)"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:border-[#fe3c5b] focus:ring-2 focus:ring-[#fe3c5b]/20 focus:outline-hidden transition-all"
-            />
             {touched.cuisines && errors.cuisines && (
               <p className="text-xs text-rose-600 flex items-center gap-1 font-medium">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />

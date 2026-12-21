@@ -11,8 +11,7 @@
 ## Website Pages
 
 - [Home](https://toeato.com/): Customer food delivery overview, app downloads, coverage highlights, and common questions.
-- [Product](https://toeato.com/product): Overview of how the Customer App, restaurant order tools, and delivery rider app work together.
-- [Partner Registration](https://toeato.com/register): Online registration for restaurants (with optional banner and menu upload) and delivery riders.
+- [Partner Registration](https://toeato.com/register): Online registration for restaurants (with optional banner and menu upload) and delivery riders, plus links to the Restaurant Partner and Delivery Rider apps on Google Play.
 - [About Toeato](https://toeato.com/about): Company background, operating principles, and headquarters in Birgunj.
 - [Contact Support](https://toeato.com/contact): Direct phone, email, support hours, and inquiry form.
 - [Privacy Policy](https://toeato.com/privacy-policy): Data safety commitments, encryption in transit, and user rights.

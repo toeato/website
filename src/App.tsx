@@ -74,9 +74,6 @@ const ChatbotWidget = lazyWithRetry(() =>
     default: m.ChatbotWidget,
   })),
 );
-const ProductPage = lazyWithRetry(() =>
-  import("./pages/ProductPage").then((m) => ({ default: m.ProductPage })),
-);
 const AboutPage = lazyWithRetry(() =>
   import("./pages/AboutPage").then((m) => ({ default: m.AboutPage })),
 );
@@ -156,7 +153,8 @@ function MainAppLayout() {
               >
                 <Routes location={location}>
                   <Route path="/" element={<HomePage />} />
-                  <Route path="/product" element={<ProductPage />} />
+                  <Route path="/product" element={<Navigate to="/register" replace />} />
+                  <Route path="/products" element={<Navigate to="/register" replace />} />
                   <Route path="/solutions" element={<Navigate to="/" replace />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/contact" element={<ContactPage />} />

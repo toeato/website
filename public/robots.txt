@@ -3,7 +3,6 @@
 
 User-agent: *
 Allow: /
-Allow: /product
 Allow: /about
 Allow: /contact
 Allow: /register

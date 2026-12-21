@@ -115,11 +115,6 @@ const SHARED_NAVIGATION = {
     },
     {
       "@type": "WebPage",
-      name: "Product",
-      url: `${CONTACT_INFO.website}/product`,
-    },
-    {
-      "@type": "WebPage",
       name: "Partner Registration",
       url: `${CONTACT_INFO.website}/register`,
     },
@@ -196,35 +191,6 @@ const HOME_FAQ_ENTITIES = buildFaqEntities([
     question: "How do I get help with an order or delete my account?",
     answer:
       "You can contact our support team by phone or email anytime during support hours, or request permanent account deletion through our online form at /delete_account.",
-  },
-]);
-
-// Synced with FAQ_ITEMS in src/pages/ProductPage.tsx
-const PRODUCT_FAQ_ENTITIES = buildFaqEntities([
-  {
-    question: "What is Toeato?",
-    answer:
-      "Toeato is an online food delivery platform connecting diners, partner restaurants, and delivery riders across 2 active cities in Nepal.",
-  },
-  {
-    question: "What device do restaurants need to accept orders?",
-    answer:
-      "Any standard Android smartphone, tablet, or web browser works. Restaurants do not need to purchase proprietary hardware to get started.",
-  },
-  {
-    question: "Does Toeato support Cash on Delivery (COD)?",
-    answer:
-      "Yes. Customers can pay with Cash on Delivery as well as eSewa, Khalti, ConnectIPS, and Fonepay.",
-  },
-  {
-    question: "How do restaurants get paid for completed orders?",
-    answer:
-      "Toeato sends clear weekly sales summaries and transfers payouts directly to the restaurant's registered commercial bank account.",
-  },
-  {
-    question: "Can restaurants with more than one branch join?",
-    answer:
-      "Yes. Multi-branch restaurants can list each outlet on Toeato with its own menu, opening hours, and delivery coverage.",
   },
 ]);
 
@@ -373,57 +339,6 @@ const BASE_SEO_ROUTES: Record<string, RouteSEOConfig> = {
           mainEntity: HOME_FAQ_ENTITIES,
         },
         SHARED_NAVIGATION,
-      ],
-    },
-  },
-
-  "/product": {
-    title: "Product Overview — Apps & Ordering Tools | Toeato",
-    description:
-      "Explore how the Toeato Customer App, restaurant order tools, and delivery rider app work together on Android, iOS, and web across Nepal.",
-    keywords:
-      "Toeato product, Toeato Customer App, restaurant partner app, delivery rider app, food ordering tools Nepal",
-    canonicalUrl: `${CONTACT_INFO.website}/product`,
-    ogTitle: "Product Overview — Apps & Ordering Tools | Toeato",
-    ogDescription:
-      "Explore how the Toeato Customer App, restaurant order tools, and delivery rider app work together on Android, iOS, and web across Nepal.",
-    ...DEFAULT_IMAGE_META,
-    ogType: "website",
-    twitterTitle: "Product Overview — Apps & Ordering Tools | Toeato",
-    twitterDescription:
-      "Explore how the Toeato Customer App, restaurant order tools, and delivery rider app work together on Android, iOS, and web across Nepal.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "SoftwareApplication",
-          "@id": `${CONTACT_INFO.website}/product#software`,
-          name: "Toeato Food Delivery Suite",
-          applicationCategory: "FoodAndDrinkApplication, BusinessApplication",
-          operatingSystem: "Android, iOS, Web",
-          url: `${CONTACT_INFO.website}/product`,
-          description:
-            "Simple mobile and web ordering tools connecting diners, neighborhood restaurants, and delivery riders across Nepal.",
-          offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "NPR",
-            availability: "https://schema.org/InStock",
-          },
-          publisher: {
-            "@id": `${CONTACT_INFO.website}/#organization`,
-          },
-        },
-        SHARED_ORGANIZATION,
-        {
-          "@type": "FAQPage",
-          "@id": `${CONTACT_INFO.website}/product#faq`,
-          mainEntity: PRODUCT_FAQ_ENTITIES,
-        },
-        buildBreadcrumb(`${CONTACT_INFO.website}/product#breadcrumb`, [
-          { name: "Home", url: `${CONTACT_INFO.website}/` },
-          { name: "Product", url: `${CONTACT_INFO.website}/product` },
-        ]),
       ],
     },
   },

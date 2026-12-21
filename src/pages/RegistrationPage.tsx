@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   AlertCircle,
   ArrowRight,
+  ArrowUpRight,
   Phone,
   Mail,
   Sparkles,
@@ -231,12 +232,8 @@ export const RegistrationPage: React.FC = () => {
       case "cuisines": {
         if (formData.partnerType !== "restaurant") return "";
         const list = Array.isArray(value) ? value : formData.cuisines || [];
-        const custom = (formData.customCuisine || "")
-          .split(",")
-          .map((c) => c.trim())
-          .filter(Boolean);
-        if (list.length === 0 && custom.length === 0) {
-          return "Select at least one cuisine or enter one below";
+        if (list.length === 0) {
+          return "Please select at least one cuisine";
         }
         return "";
       }
@@ -1794,6 +1791,45 @@ export const RegistrationPage: React.FC = () => {
                   <MapPin className="w-3.5 h-3.5 text-[#fe3c5b]" />
                   <span>{CONTACT_INFO.headquarters}</span>
                 </div>
+              </div>
+            </div>
+
+            {/* Partner Mobile Apps */}
+            <div className="p-6 rounded-3xl bg-white border border-slate-200 space-y-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 font-mono">
+                Partner Apps (Android)
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Already approved? Download the dedicated app for your role on
+                Google Play.
+              </p>
+              <div className="space-y-2 pt-1">
+                <a
+                  href={CONTACT_INFO.apps.restaurant}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="register-restaurant-app-link"
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-slate-900 text-xs font-semibold text-slate-900 transition-colors"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Store className="w-3.5 h-3.5 text-slate-500" />
+                    Restaurant Partner App
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+                </a>
+                <a
+                  href={CONTACT_INFO.apps.delivery}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="register-delivery-app-link"
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-slate-900 text-xs font-semibold text-slate-900 transition-colors"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Bike className="w-3.5 h-3.5 text-slate-500" />
+                    Delivery Rider App
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+                </a>
               </div>
             </div>
           </div>
