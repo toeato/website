@@ -6,6 +6,7 @@ import { CONTACT_INFO } from "../config/contactInfo";
 const POLICY_SECTIONS = [
   { id: "scope", label: "Scope" },
   { id: "who", label: "Who We Are" },
+  { id: "app-specific", label: "Customer, Delivery & Restaurant Apps" },
   { id: "information-collected", label: "Information We Collect" },
   { id: "refer-and-points", label: "Refer & Earn and Points" },
   { id: "how-we-use", label: "How We Use Data" },
@@ -51,7 +52,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               personal information across the Toeato apps and website.
             </p>
             <p className="mt-4 text-xs text-slate-500">
-              Last updated: December 20, 2026 &middot; Governing law: Nepal
+              Last updated: December 21, 2026 &middot; Governing law: Nepal
             </p>
           </div>
         </div>
@@ -128,7 +129,8 @@ export const PrivacyPolicyPage: React.FC = () => {
                   partner registration and account deletion forms
                 </li>
                 <li>
-                  The Restaurant Partner portal and Delivery Rider mobile app
+                  The Toeato Restaurant Partner app, Toeato Delivery Rider
+                  mobile app, and internal Admin / Operations dashboards
                 </li>
               </ul>
               <p>
@@ -168,13 +170,93 @@ export const PrivacyPolicyPage: React.FC = () => {
               </p>
             </section>
 
-            {/* 3. Information We Collect */}
+            {/* 3. App-Specific Functionality & Data */}
+            <section id="app-specific" className="scroll-mt-28 py-9 space-y-4">
+              <h2 className="text-lg font-bold text-slate-900 font-display">
+                3. Customer, Delivery &amp; Restaurant Apps
+              </h2>
+              <p>
+                Toeato operates dedicated applications for each role in our
+                marketplace. Depending on which app you use, we process
+                role-specific operational data:
+              </p>
+              <dl className="divide-y divide-slate-100 border-y border-slate-200 text-sm">
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <dt className="sm:col-span-4 font-semibold text-slate-900">
+                    Customer App (Toeato)
+                  </dt>
+                  <dd className="sm:col-span-8 text-slate-600 space-y-1.5">
+                    <p>
+                      Supports phone OTP and email/password login, saved
+                      delivery addresses with map pins, browsing local
+                      restaurants and product variants, applying promotions and
+                      coupons, paying via Cash on Delivery or digital wallets
+                      (eSewa, Khalti, Fonepay), adding optional rider tips
+                      (100% passed to your delivery partner), tracking live
+                      rider ETAs, chatting with your assigned rider, rating or
+                      liking restaurants/dishes/riders, and receiving
+                      deep-linked order notifications. Basic profile and
+                      preference data may be cached locally on your device for
+                      faster app startup.
+                    </p>
+                  </dd>
+                </div>
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <dt className="sm:col-span-4 font-semibold text-slate-900">
+                    Delivery Partner App
+                  </dt>
+                  <dd className="sm:col-span-8 text-slate-600 space-y-1.5">
+                    <p>
+                      Processes rider verification details (identity, vehicle,
+                      driving license, shift), active duty status, real-time
+                      GPS coordinates streamed over secure connections for live
+                      order assignment and customer ETA tracking, order pickup
+                      and delivery completion timestamps, Cash on Delivery (COD)
+                      collection and settlement ledger balances, 100% rider tip
+                      earnings, delivery duration/performance statistics, and
+                      in-app customer chat.
+                    </p>
+                  </dd>
+                </div>
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <dt className="sm:col-span-4 font-semibold text-slate-900">
+                    Restaurant Partner App
+                  </dt>
+                  <dd className="sm:col-span-8 text-slate-600 space-y-1.5">
+                    <p>
+                      Processes outlet profile and verification details (store
+                      name, address, map coordinates, cuisines, food type,
+                      opening/closing hours, cover image, and menu), product and
+                      variant catalogs, restaurant-funded offers and promotion
+                      participation, incoming Kitchen Order Ticket (KOT)
+                      acceptance and preparation status, commission and payout
+                      settlement ledgers, and customer ratings/likes.
+                    </p>
+                  </dd>
+                </div>
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <dt className="sm:col-span-4 font-semibold text-slate-900">
+                    Website &amp; Operations
+                  </dt>
+                  <dd className="sm:col-span-8 text-slate-600 space-y-1.5">
+                    <p>
+                      Processes partner onboarding leads (including restaurant
+                      map pin coordinates), contact inquiries, online account
+                      deletion requests, and role-based operations/settlement
+                      workflows.
+                    </p>
+                  </dd>
+                </div>
+              </dl>
+            </section>
+
+            {/* 4. Information We Collect */}
             <section
               id="information-collected"
               className="scroll-mt-28 py-9 space-y-4"
             >
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                3. Information We Collect
+                4. Information We Collect
               </h2>
               <p>
                 We collect only what is needed to fulfill food orders, support
@@ -226,6 +308,16 @@ export const PrivacyPolicyPage: React.FC = () => {
                 </div>
                 <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
                   <dt className="sm:col-span-4 font-semibold text-slate-900">
+                    Reviews, likes &amp; chat
+                  </dt>
+                  <dd className="sm:col-span-8 text-slate-600">
+                    Ratings, reviews, and favourite/like actions on restaurants,
+                    dishes, and delivery partners, as well as real-time order
+                    chat messages between customers, riders, and support.
+                  </dd>
+                </div>
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <dt className="sm:col-span-4 font-semibold text-slate-900">
                     Partner submissions
                   </dt>
                   <dd className="sm:col-span-8 text-slate-600">
@@ -236,9 +328,9 @@ export const PrivacyPolicyPage: React.FC = () => {
                     >
                       Partner Registration
                     </Link>
-                    , we collect applicant contact details, restaurant banner
-                    images, optional menu PDFs or images, and rider vehicle or
-                    license eligibility information.
+                    , we collect applicant contact details, restaurant map
+                    coordinates, banner images, optional menu PDFs or images,
+                    and rider vehicle or license eligibility information.
                   </dd>
                 </div>
                 <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -254,17 +346,21 @@ export const PrivacyPolicyPage: React.FC = () => {
               </dl>
             </section>
 
-            {/* 4. Refer & Earn and Order Reward Points */}
+            {/* 5. Refer & Earn and Order Reward Points */}
             <section
               id="refer-and-points"
               className="scroll-mt-28 py-9 space-y-4"
             >
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                4. Refer &amp; Earn and Order Reward Points
+                5. Refer &amp; Earn and Order Reward Points
               </h2>
               <p>
-                Toeato offers referral credits and order reward points to
-                returning customers. Below are the current program terms and how
+                Toeato offers referral credits and order reward points{" "}
+                <strong className="text-slate-900">
+                  exclusively to Customer accounts
+                </strong>{" "}
+                (delivery partner and restaurant accounts do not earn loyalty
+                or referral points). Below are the current program terms and how
                 related data is handled:
               </p>
 
@@ -353,10 +449,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </ul>
             </section>
 
-            {/* 5. How We Use Data */}
+            {/* 6. How We Use Data */}
             <section id="how-we-use" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                5. How We Use Information
+                6. How We Use Information
               </h2>
               <ul className="list-disc pl-5 space-y-1.5 text-slate-700">
                 <li>
@@ -385,10 +481,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </ul>
             </section>
 
-            {/* 6. Device Permissions */}
+            {/* 7. Device Permissions */}
             <section id="permissions" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                6. Device Permissions
+                7. Device Permissions
               </h2>
               <p>
                 You can grant or revoke any permission at any time in your
@@ -400,8 +496,11 @@ export const PrivacyPolicyPage: React.FC = () => {
                     Location
                   </dt>
                   <dd className="sm:col-span-8 text-slate-600">
-                    Used while the app is active to show nearby restaurants and
-                    set accurate delivery pins.
+                    In the Customer app, used while active to show nearby
+                    restaurants and set delivery pins. In the Delivery Partner
+                    app, used while on duty and during active deliveries to
+                    assign orders, compute live ETAs, and share delivery
+                    progress.
                   </dd>
                 </div>
                 <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -438,10 +537,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </p>
             </section>
 
-            {/* 7. Data Sharing */}
+            {/* 8. Data Sharing */}
             <section id="sharing" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                7. Data Sharing &amp; Third Parties
+                8. Data Sharing &amp; Third Parties
               </h2>
               <p className="text-slate-900 font-medium">
                 We do not sell, rent, or trade your personal information or
@@ -480,10 +579,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </ul>
             </section>
 
-            {/* 8. Security */}
+            {/* 9. Security */}
             <section id="security" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                8. Security &amp; Data Safety
+                9. Security &amp; Data Safety
               </h2>
               <ul className="list-disc pl-5 space-y-1.5 text-slate-700">
                 <li>
@@ -506,10 +605,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </ul>
             </section>
 
-            {/* 9. Data Retention */}
+            {/* 10. Data Retention */}
             <section id="retention" className="scroll-mt-28 py-9 space-y-4">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                9. Data Retention
+                10. Data Retention
               </h2>
               <div className="overflow-x-auto border-y border-slate-200">
                 <table className="w-full text-left text-xs border-collapse">
@@ -584,10 +683,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </div>
             </section>
 
-            {/* 10. Account Deletion */}
+            {/* 11. Account Deletion */}
             <section id="deletion" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                10. Account Deletion
+                11. Account Deletion
               </h2>
               <p>
                 You can request permanent deletion of your Toeato customer
@@ -609,10 +708,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </div>
             </section>
 
-            {/* 11. Your Rights */}
+            {/* 12. Your Rights */}
             <section id="rights" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                11. Your Rights &amp; Choices
+                12. Your Rights &amp; Choices
               </h2>
               <ul className="list-disc pl-5 space-y-1.5 text-slate-700">
                 <li>
@@ -642,10 +741,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </ul>
             </section>
 
-            {/* 12. Cookies & Storage */}
+            {/* 13. Cookies & Storage */}
             <section id="cookies" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                12. Cookies &amp; Local Storage
+                13. Cookies &amp; Local Storage
               </h2>
               <p>
                 On our website and web ordering app (
@@ -656,10 +755,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </p>
             </section>
 
-            {/* 13. Children's Privacy */}
+            {/* 14. Children's Privacy */}
             <section id="children" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                13. Children's Privacy
+                14. Children's Privacy
               </h2>
               <p>
                 Toeato is intended for general audiences and is not directed to
@@ -669,10 +768,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </p>
             </section>
 
-            {/* 14. Governing Law */}
+            {/* 15. Governing Law */}
             <section id="compliance" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                14. Governing Law &amp; Compliance
+                15. Governing Law &amp; Compliance
               </h2>
               <p>
                 Toeato operates under the laws of Nepal, including the
@@ -681,10 +780,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </p>
             </section>
 
-            {/* 15. Policy Updates */}
+            {/* 16. Policy Updates */}
             <section id="updates" className="scroll-mt-28 py-9 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                15. Policy Updates
+                16. Policy Updates
               </h2>
               <p>
                 We may update this policy when features, legal requirements, or
@@ -695,10 +794,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </p>
             </section>
 
-            {/* 16. Contact */}
+            {/* 17. Contact */}
             <section id="contact" className="scroll-mt-28 pt-9 space-y-4">
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                16. Contact
+                17. Contact
               </h2>
               <p>
                 For privacy questions, data access requests, or complaints,
