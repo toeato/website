@@ -45,6 +45,12 @@ export const Footer: React.FC = () => {
                 {CONTACT_INFO.email}
               </a>
               <a
+                href={`mailto:${CONTACT_INFO.promotionsEmail}`}
+                className="hover:text-slate-900 transition-colors"
+              >
+                {CONTACT_INFO.promotionsEmail}
+              </a>
+              <a
                 href={`tel:${CONTACT_INFO.phoneRaw}`}
                 className="hover:text-slate-900 transition-colors tabular-nums"
               >

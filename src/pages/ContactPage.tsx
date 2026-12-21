@@ -60,6 +60,20 @@ export const ContactPage: React.FC = () => {
 
               <div className="py-4">
                 <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                  Promotions
+                </dt>
+                <dd className="mt-1">
+                  <a
+                    href={`mailto:${CONTACT_INFO.promotionsEmail}`}
+                    className="text-slate-800 hover:text-[#fe3c5b] transition-colors"
+                  >
+                    {CONTACT_INFO.promotionsEmail}
+                  </a>
+                </dd>
+              </div>
+
+              <div className="py-4">
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
                   Phone
                 </dt>
                 <dd className="mt-1">

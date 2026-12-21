@@ -296,6 +296,7 @@ Visit **/register?role=restaurant** to apply online.`,
 • **Address**: ${CONTACT_INFO.address.full}
 • **Phone**: **${CONTACT_INFO.phone}**
 • **Email**: **${CONTACT_INFO.email}**
+• **Promotions**: **${CONTACT_INFO.promotionsEmail}**
 • **Website**: ${CONTACT_INFO.website}
 • **Support Hours**: ${CONTACT_INFO.supportHoursFull}`,
     action: {

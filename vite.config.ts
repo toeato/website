@@ -302,7 +302,7 @@ function apiDevMiddleware(): Plugin {
                 query.includes("location") ||
                 query.includes("where")
               ) {
-                reply = `### Contact ${CONTACT_INFO.name} Hub 📞\n\n• **Headquarters**: ${CONTACT_INFO.address.full}\n• **Phone Support**: **${CONTACT_INFO.phone}**\n• **Email**: **${CONTACT_INFO.email}**\n• **Support Hours**: ${CONTACT_INFO.supportHoursFull}\n• **Online**: ${CONTACT_INFO.website}`;
+                reply = `### Contact ${CONTACT_INFO.name} Hub 📞\n\n• **Headquarters**: ${CONTACT_INFO.address.full}\n• **Phone Support**: **${CONTACT_INFO.phone}**\n• **Email**: **${CONTACT_INFO.email}**\n• **Promotions**: **${CONTACT_INFO.promotionsEmail}**\n• **Support Hours**: ${CONTACT_INFO.supportHoursFull}\n• **Online**: ${CONTACT_INFO.website}`;
               }
 
               res.statusCode = 200;

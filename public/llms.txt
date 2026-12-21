@@ -22,6 +22,7 @@
 - **Company**: Toeato Foods & Drinks Pvt. Ltd.
 - **Address**: Main Road, Adarshnagar, Birgunj, Parsa, Madhesh Province, Nepal 44300
 - **Phone**: +977 9802588671
-- **Email**: toeato1@gmail.com
+- **Email**: info@toeato.com
+- **Promotions**: promotions@toeato.com
 - **Support Hours**: Monday – Sunday, 8:00 AM – 10:00 PM NPT
 - **Website**: https://toeato.com

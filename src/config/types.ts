@@ -56,6 +56,7 @@ export interface ContactInfo {
   email: string;
   supportEmail: string;
   partnerEmail: string;
+  promotionsEmail: string;
   headquarters: string;
   address: {
     street: string;

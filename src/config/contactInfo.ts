@@ -17,9 +17,10 @@ export const CONTACT_INFO: ContactInfo = {
   phone: "+977 9802588671",
   phoneRaw: "+9779802588671", // sanitized for tel: links
   countryDialCode: "+977",
-  email: "toeato1@gmail.com",
-  supportEmail: "toeato1@gmail.com",
-  partnerEmail: "toeato1@gmail.com",
+  email: "info@toeato.com",
+  supportEmail: "info@toeato.com",
+  partnerEmail: "info@toeato.com",
+  promotionsEmail: "promotions@toeato.com",
 
   // Physical Location & Addresses
   headquarters: "Birgunj, Madhesh Province, Nepal",

@@ -89,6 +89,13 @@ const SHARED_ORGANIZATION = {
         closes: "22:00",
       },
     },
+    {
+      "@type": "ContactPoint",
+      contactType: "promotions",
+      email: CONTACT_INFO.promotionsEmail,
+      areaServed: CONTACT_INFO.address.countryCode,
+      availableLanguage: ["en", "ne"],
+    },
   ],
 };
 
