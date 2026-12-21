@@ -8,7 +8,7 @@ const POLICY_SECTIONS = [
   { id: "who", label: "Who We Are" },
   { id: "app-specific", label: "Customer, Delivery & Restaurant Apps" },
   { id: "information-collected", label: "Information We Collect" },
-  { id: "refer-and-points", label: "Refer & Earn and Points" },
+  { id: "refer-and-points", label: "Refer & Earn Credits" },
   { id: "how-we-use", label: "How We Use Data" },
   { id: "permissions", label: "Device Permissions" },
   { id: "sharing", label: "Data Sharing" },
@@ -299,11 +299,8 @@ export const PrivacyPolicyPage: React.FC = () => {
                     Referrals &amp; rewards
                   </dt>
                   <dd className="sm:col-span-8 text-slate-600">
-                    Referral codes or links used, referrer-to-referee links,
-                    prior order eligibility, eligible item totals (excluding
-                    delivery charges and tips), referral credits and reward
-                    points earned, balance, redemption history, and adjustments
-                    for cancelled or refunded orders.
+                    Referral credits earned, balance, redemption history, and
+                    adjustments for cancelled or refunded orders.
                   </dd>
                 </div>
                 <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -346,22 +343,22 @@ export const PrivacyPolicyPage: React.FC = () => {
               </dl>
             </section>
 
-            {/* 5. Refer & Earn and Order Reward Points */}
+            {/* 5. Refer & Earn Credits */}
             <section
               id="refer-and-points"
               className="scroll-mt-28 py-9 space-y-4"
             >
               <h2 className="text-lg font-bold text-slate-900 font-display">
-                5. Refer &amp; Earn and Order Reward Points
+                5. Refer &amp; Earn Credits
               </h2>
               <p>
-                Toeato offers referral credits and order reward points{" "}
+                Toeato offers referral credits{" "}
                 <strong className="text-slate-900">
                   exclusively to Customer accounts
                 </strong>{" "}
-                (delivery partner and restaurant accounts do not earn loyalty
-                or referral points). Below are the current program terms and how
-                related data is handled:
+                (delivery partner and restaurant accounts do not earn referral
+                credits). Below are the current program terms and how related
+                data is handled:
               </p>
 
               <dl className="divide-y divide-slate-100 border-y border-slate-200 text-sm">
@@ -384,33 +381,14 @@ export const PrivacyPolicyPage: React.FC = () => {
                 </div>
                 <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
                   <dt className="sm:col-span-4 font-semibold text-slate-900">
-                    Order reward points
-                  </dt>
-                  <dd className="sm:col-span-8 text-slate-600 space-y-1.5">
-                    <p>
-                      On each order, you earn{" "}
-                      <strong className="text-slate-900">
-                        1% of the item total only
-                      </strong>
-                      —delivery charges and tips are excluded. For example, if
-                      your payable amount is Rs 150 (Rs 100 item total + Rs 35
-                      delivery charge + Rs 15 tip), reward points are calculated
-                      only on the Rs 100 item total, giving you Rs 1 in reward
-                      points.
-                    </p>
-                  </dd>
-                </div>
-                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                  <dt className="sm:col-span-4 font-semibold text-slate-900">
-                    Using credits &amp; points
+                    Using referral credits
                   </dt>
                   <dd className="sm:col-span-8 text-slate-600">
-                    Both referral credits and order reward points can be
-                    redeemed while ordering with{" "}
+                    Referral credits can be redeemed while ordering with{" "}
                     <strong className="text-slate-900">
                       no minimum order value
                     </strong>
-                    , and both can be used together on the same order.
+                    .
                   </dd>
                 </div>
               </dl>
@@ -428,7 +406,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                   <strong className="text-slate-900">
                     Adjustments &amp; abuse prevention:
                   </strong>{" "}
-                  We record credits, points, redemptions, and reversals for
+                  We record referral credits, redemptions, and reversals for
                   cancelled or refunded orders, and may use phone numbers, order
                   status, and basic device or IP signals to detect duplicate
                   accounts, self-referrals, or misuse.
@@ -437,9 +415,9 @@ export const PrivacyPolicyPage: React.FC = () => {
                   <strong className="text-slate-900">
                     Account deletion &amp; re-registration:
                   </strong>{" "}
-                  When your account is permanently deleted, your referral code,
-                  unredeemed referral credits, and order reward points are
-                  removed and cannot be restored. To prevent repeat abuse, we
+                  When your account is permanently deleted, your referral code
+                  and unredeemed referral credits are removed and cannot be
+                  restored. To prevent repeat abuse, we
                   retain a minimal, restricted record indicating that a mobile
                   number or email address has already used the referral program.
                   If you later recreate an account using the same mobile number
@@ -460,8 +438,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                   dispatch nearby delivery riders.
                 </li>
                 <li>
-                  Credit, track, adjust, and redeem Refer &amp; Earn rewards and
-                  order-total loyalty points.
+                  Credit, track, adjust, and redeem Refer &amp; Earn credits.
                 </li>
                 <li>
                   Send order status notifications, OTP logins, and essential
@@ -633,7 +610,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                     </tr>
                     <tr>
                       <td className="py-3 pr-4 font-medium text-slate-900">
-                        Referrals &amp; reward points
+                        Referral credits
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
                         While account is active
@@ -692,8 +669,8 @@ export const PrivacyPolicyPage: React.FC = () => {
                 You can request permanent deletion of your Toeato customer
                 account at any time. Verified requests are typically completed
                 within 3 to 7 business days, after which your profile, login
-                credentials, saved addresses, referral link, and active points
-                balance are removed from active systems. Only legally required
+                credentials, saved addresses, referral link, and active referral
+                credits balance are removed from active systems. Only legally required
                 tax/VAT invoice records and a minimal mobile number/email flag
                 for already-used referral eligibility are retained.
               </p>
@@ -716,7 +693,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               <ul className="list-disc pl-5 space-y-1.5 text-slate-700">
                 <li>
                   <strong className="text-slate-900">Access:</strong> Request a
-                  summary of your profile, past orders, and reward points
+                  summary of your profile, past orders, and referral credits
                   history.
                 </li>
                 <li>

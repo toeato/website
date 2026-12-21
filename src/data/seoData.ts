@@ -190,9 +190,9 @@ const HOME_FAQ_ENTITIES = buildFaqEntities([
       "Yes. The customer ordering experience works in both English and Nepali, and includes filters for pure vegetarian and regional cuisine options.",
   },
   {
-    question: "How do Refer & Earn credits and order reward points work?",
+    question: "How do Refer & Earn credits work?",
     answer:
-      "Once you have at least Rs 1,000 in prior orders, you can generate a unique referral code. When someone uses your code, you both receive 10 referral credits (1 credit = Rs 1). If an account deletes its profile and later signs up again with the same mobile number or email address, it cannot use another referral code. You also earn 1% of the item total on every order (excluding delivery charges and tips—for example, Rs 1 on a Rs 100 item total even if the payable total is Rs 150). Both referral credits and order points can be redeemed together on any order with no minimum order required.",
+      "Once you have at least Rs 1,000 in prior orders, you can generate a unique referral code. When someone uses your code, you both receive 10 referral credits (1 credit = Rs 1). If an account deletes its profile and later signs up again with the same mobile number or email address, it cannot use another referral code. Referral credits can be redeemed on any order with no minimum order required.",
   },
   {
     question: "How do I get help with an order or delete my account?",
@@ -233,7 +233,7 @@ const DELETE_ACCOUNT_FAQ_ENTITIES = buildFaqEntities([
   {
     question: "Can I register a new Toeato account in the future?",
     answer:
-      "Yes. Deleting your account completely removes your historical credentials, preferences, and unredeemed points. You can sign up fresh anytime in the future, however if your mobile number or email address already used the referral program on a previous account, the new account will not be eligible to use another referral code.",
+      "Yes. Deleting your account completely removes your historical credentials, preferences, and unredeemed referral credits. You can sign up fresh anytime in the future, however if your mobile number or email address already used the referral program on a previous account, the new account will not be eligible to use another referral code.",
   },
   {
     question: "Does this delete my Restaurant or Delivery Partner profile?",

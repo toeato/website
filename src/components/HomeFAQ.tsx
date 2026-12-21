@@ -35,9 +35,9 @@ export const HOME_FAQ_DATA: FAQItem[] = [
       "Yes. The customer ordering experience works in both English and Nepali, and includes filters for pure vegetarian and regional cuisine options.",
   },
   {
-    question: "How do Refer & Earn credits and order reward points work?",
+    question: "How do Refer & Earn credits work?",
     answer:
-      "Once you have at least Rs 1,000 in prior orders, you can generate a unique referral code. When someone uses your code, you both receive 10 referral credits (1 credit = Rs 1). If an account deletes its profile and later signs up again with the same mobile number or email address, it cannot use another referral code. You also earn 1% of the item total on every order (excluding delivery charges and tips—for example, Rs 1 on a Rs 100 item total even if the payable total is Rs 150). Both referral credits and order points can be redeemed together on any order with no minimum order required.",
+      "Once you have at least Rs 1,000 in prior orders, you can generate a unique referral code. When someone uses your code, you both receive 10 referral credits (1 credit = Rs 1). If an account deletes its profile and later signs up again with the same mobile number or email address, it cannot use another referral code. Referral credits can be redeemed on any order with no minimum order required.",
   },
   {
     question: "How do I get help with an order or delete my account?",
