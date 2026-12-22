@@ -6,7 +6,7 @@
 
 - [Order on Web](https://app.toeato.com): Browse nearby restaurants and place food orders directly in a browser.
 - [Google Play (Android)](https://play.google.com/store/apps/details?id=com.toeato.toeato): Download the Toeato Customer App for Android (`com.toeato.toeato`).
-- [App Store (iOS)](https://apps.apple.com/app/toeato-food-delivery/id123456789): Download the Toeato Customer App for iPhone and iPad.
+- [App Store (iOS)](https://apps.apple.com/us/app/toeato-food-delivery/id6766454644): Download the Toeato Customer App for iPhone and iPad.
 
 ## Website Pages
 

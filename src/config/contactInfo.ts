@@ -59,7 +59,7 @@ export const CONTACT_INFO: ContactInfo = {
   apps: {
     userAndroid:
       "https://play.google.com/store/apps/details?id=com.toeato.toeato",
-    userIOS: "https://apps.apple.com/app/toeato-food-delivery/id123456789",
+    userIOS: "https://apps.apple.com/us/app/toeato-food-delivery/id6766454644",
     restaurant:
       "https://play.google.com/store/apps/details?id=com.toeato.restaurant",
     delivery:
