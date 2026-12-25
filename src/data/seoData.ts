@@ -21,14 +21,15 @@ export interface RouteSEOConfig {
   structuredData: Record<string, unknown>;
 }
 
-const DEFAULT_IMAGE_URL = `${CONTACT_INFO.website}/logo.png`;
+const ORG_LOGO_URL = `${CONTACT_INFO.website}/logo.png`;
+const DEFAULT_OG_IMAGE_URL = `${CONTACT_INFO.website}/og-image.jpg`;
 const DEFAULT_IMAGE_META = {
-  ogImage: DEFAULT_IMAGE_URL,
-  ogImageWidth: "192",
-  ogImageHeight: "192",
-  ogImageType: "image/png",
-  ogImageAlt: "Toeato logo — Online food delivery in Nepal",
-  twitterCard: "summary" as const,
+  ogImage: DEFAULT_OG_IMAGE_URL,
+  ogImageWidth: "1200",
+  ogImageHeight: "630",
+  ogImageType: "image/jpeg",
+  ogImageAlt: "Toeato — Order Food Online Across Nepal",
+  twitterCard: "summary_large_image" as const,
 };
 
 const SAME_AS_LINKS = [
@@ -58,7 +59,7 @@ const SHARED_ORGANIZATION = {
   url: CONTACT_INFO.website,
   logo: {
     "@type": "ImageObject",
-    url: DEFAULT_IMAGE_URL,
+    url: ORG_LOGO_URL,
     width: 192,
     height: 192,
   },
