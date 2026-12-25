@@ -10,16 +10,44 @@ import { AnimatePresence, motion } from "motion/react";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { SEO } from "./components/SEO";
+import { HomePage } from "./pages/HomePage";
+import { AboutPage } from "./pages/AboutPage";
+import { ContactPage } from "./pages/ContactPage";
+
+const CHUNK_RELOAD_KEY = "toeato-chunk-reload-attempted";
 
 function lazyWithRetry<T extends ComponentType<any>>(
   factory: () => Promise<{ default: T }>,
 ) {
   return lazy(async () => {
     try {
-      return await factory();
+      const mod = await factory();
+      try {
+        window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+      return mod;
     } catch (error) {
-      await new Promise((resolve) => setTimeout(resolve, 250));
-      return await factory();
+      const isFetchError =
+        error instanceof TypeError &&
+        /dynamically imported module|importing a module script|loading chunk/i.test(
+          error.message,
+        );
+      if (isFetchError) {
+        try {
+          const alreadyReloaded =
+            window.sessionStorage.getItem(CHUNK_RELOAD_KEY) === "1";
+          if (!alreadyReloaded) {
+            window.sessionStorage.setItem(CHUNK_RELOAD_KEY, "1");
+            window.location.reload();
+            return await new Promise<{ default: T }>(() => {});
+          }
+        } catch {
+          // Fall through to error boundary if sessionStorage is unavailable
+        }
+      }
+      throw error;
     }
   });
 }
@@ -65,20 +93,11 @@ class RouteErrorBoundary extends React.Component<
   }
 }
 
-// Lazy-loaded routes and non-critical interactive widgets for optimal initial page-load performance & TBT
-const HomePage = lazyWithRetry(() =>
-  import("./pages/HomePage").then((m) => ({ default: m.HomePage })),
-);
+// Lazy-loaded heavier routes and non-critical interactive widgets
 const ChatbotWidget = lazyWithRetry(() =>
   import("./components/ChatbotWidget").then((m) => ({
     default: m.ChatbotWidget,
   })),
-);
-const AboutPage = lazyWithRetry(() =>
-  import("./pages/AboutPage").then((m) => ({ default: m.AboutPage })),
-);
-const ContactPage = lazyWithRetry(() =>
-  import("./pages/ContactPage").then((m) => ({ default: m.ContactPage })),
 );
 const RegistrationPage = lazyWithRetry(() =>
   import("./pages/RegistrationPage").then((m) => ({
